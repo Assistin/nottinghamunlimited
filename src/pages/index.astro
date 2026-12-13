@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { mailtoConnect, site } from '../data/site';
+import { site } from '../data/site';
 ---
 
 <BaseLayout
@@ -21,14 +21,12 @@ import { mailtoConnect, site } from '../data/site';
         height="180"
       />
       <h1 class="hero-title reveal reveal-delay-1">
-        Partnering with founders to build category-defining companies that shape the future.
+        Partnering with founders to build<br />
+        category-defining companies that shape the future.
       </h1>
-      <p class="hero-support reveal reveal-delay-2">
-        Patient capital. Company-building playbooks. {site.location}. Invest. Build. Scale.
-      </p>
+      <p class="hero-support reveal reveal-delay-2">Patient capital. Build. Scale.</p>
       <div class="hero-ctas reveal reveal-delay-3">
         <a class="btn" href="/portfolio">View Portfolio</a>
-        <a class="btn btn-gold" href={mailtoConnect()}>Connect</a>
       </div>
     </div>
   </section>
@@ -72,7 +70,7 @@ import { mailtoConnect, site } from '../data/site';
     display: grid;
     justify-items: center;
     gap: 1rem;
-    width: min(100%, 44rem);
+    width: min(100%, 52rem);
     margin-inline: auto;
   }
 
@@ -86,7 +84,8 @@ import { mailtoConnect, site } from '../data/site';
     margin: 0;
     font-size: clamp(1.25rem, 2.6vw, 2rem);
     text-transform: uppercase;
-    max-width: 22ch;
+    max-width: 28rem;
+    line-height: 1.2;
   }
 
   .hero-support {
