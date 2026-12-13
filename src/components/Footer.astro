@@ -1,0 +1,106 @@
+---
+import { mailtoConnect, site } from '../data/site';
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <a class="footer-brand" href="/" aria-label={`${site.name} home`}>
+      <img src="/images/brand/favicon-gold.png" alt="" width="28" height="28" />
+      <span>Nottingham Unlimited Ventures</span>
+    </a>
+
+    <div class="footer-links">
+      <a href="/about">About</a>
+      <a href="/portfolio">Portfolio</a>
+      <a href="/innovatenow">Venture Studio</a>
+      <a href="/views">Views</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy">Privacy</a>
+    </div>
+
+    <div class="footer-connect">
+      <a class="btn btn-gold" href={mailtoConnect('Connection from NU Ventures Website')}>Connect</a>
+      <a class="email" href={`mailto:${site.email}`}>{site.email}</a>
+    </div>
+  </div>
+  <div class="container legal">
+    <p>© {year} {site.legalName}. All rights reserved. · {site.location}</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid rgba(201, 164, 92, 0.2);
+    padding: 2.5rem 0 2rem;
+    background: rgba(0, 0, 0, 0.35);
+  }
+
+  .footer-inner {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .footer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    text-decoration: none;
+    font-family: var(--font-display);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+  }
+
+  .footer-brand img {
+    width: 1.6rem;
+    height: 1.6rem;
+  }
+
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem 1.25rem;
+  }
+
+  .footer-links a {
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--color-warm-grey);
+  }
+
+  .footer-connect {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .email {
+    color: var(--color-gold-bright);
+    text-decoration: none;
+    font-size: 0.95rem;
+  }
+
+  .legal {
+    margin-top: 1.75rem;
+  }
+
+  .legal p {
+    margin: 0;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  @media (min-width: 860px) {
+    .footer-inner {
+      grid-template-columns: 1.2fr 1.4fr auto;
+      align-items: center;
+    }
+  }
+</style>

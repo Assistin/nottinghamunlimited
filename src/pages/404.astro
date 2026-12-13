@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Page not found"
+  description="The page you requested could not be found on Nottingham Unlimited Ventures."
+>
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">404</p>
+      <h1 class="section-title">We couldn’t find that page</h1>
+      <p class="lead">
+        The link may be outdated, or the page may have moved during our site rebuild. Try one of these
+        destinations:
+      </p>
+      <div class="actions">
+        <a class="btn btn-gold" href="/">Home</a>
+        <a class="btn" href="/portfolio">Portfolio</a>
+        <a class="btn" href="/views">Views</a>
+        <a class="btn" href="/contact">Contact</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    padding: 5rem 0 6rem;
+  }
+
+  .lead {
+    max-width: 36rem;
+    color: var(--color-warm-grey);
+    margin: 0 0 1.75rem;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+</style>

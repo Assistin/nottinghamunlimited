@@ -1,0 +1,90 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+---
+
+<BaseLayout
+  title="Privacy"
+  description="Privacy practices for the Nottingham Unlimited Ventures marketing website."
+>
+  <section class="page-hero">
+    <div class="container prose">
+      <p class="eyebrow">Legal</p>
+      <h1 class="section-title">Privacy</h1>
+      <p>
+        This page describes how {site.name} (“NUV,” “we,” “us”) handles information when you visit{' '}
+        {site.url.replace('https://', '')} or email us.
+      </p>
+
+      <h2>What this site collects</h2>
+      <p>
+        The marketing site is designed to work without a contact form. If you choose to email{' '}
+        <a href={`mailto:${site.email}`}>{site.email}</a>, the contents of your message and your email
+        address are processed so we can respond and, when relevant, route your inquiry to a partner.
+      </p>
+      <p>
+        We may use privacy-friendly web analytics (such as Cloudflare Web Analytics) that provide
+        aggregated traffic insights without advertising cookies. Server and CDN logs may include IP
+        address, user agent, and requested URLs for security, reliability, and abuse prevention.
+      </p>
+
+      <h2>How we use information</h2>
+      <ul>
+        <li>Respond to inquiries and manage founder, investor, or partner conversations</li>
+        <li>Operate, secure, and improve the website</li>
+        <li>Comply with legal obligations and enforce our rights</li>
+      </ul>
+
+      <h2>Sharing</h2>
+      <p>
+        We do not sell personal information. We may share information with service providers who help us
+        host email, DNS, analytics, or security infrastructure (for example, Google Workspace and
+        Cloudflare), or when required by law.
+      </p>
+
+      <h2>Retention</h2>
+      <p>
+        Email correspondence is retained as needed for business relationship management and legal
+        requirements. Aggregate analytics and security logs are retained according to our providers’
+        defaults and our operational needs.
+      </p>
+
+      <h2>Your choices</h2>
+      <p>
+        You can contact us at <a href={`mailto:${site.email}`}>{site.email}</a> to ask questions about
+        this notice or to request updates to information you have provided by email.
+      </p>
+
+      <h2>Children</h2>
+      <p>This site is intended for a professional business audience and is not directed to children.</p>
+
+      <h2>Updates</h2>
+      <p>
+        We may update this page as our practices or infrastructure change. The version published on this
+        site is the current notice.
+      </p>
+
+      <p class="updated">Last updated: December 13, 2026 (America/New_York)</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    padding: 4.5rem 0 5rem;
+  }
+
+  .prose :global(ul) {
+    padding-left: 1.2rem;
+  }
+
+  .prose :global(li) {
+    margin-bottom: 0.45rem;
+  }
+
+  .updated {
+    margin-top: 2rem;
+    color: var(--color-muted);
+    font-size: 0.92rem;
+  }
+</style>

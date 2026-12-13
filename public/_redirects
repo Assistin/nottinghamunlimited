@@ -1,0 +1,21 @@
+# Orphan / staging Squarespace URLs → canonical
+/home / 301
+/home/ / 301
+/home-1 / 301
+/home-1/ / 301
+/about-1 /about 301
+/about-1/ /about 301
+/portfolio-1 /portfolio 301
+/portfolio-1/ /portfolio 301
+/innovatenow-1 /innovatenow 301
+/innovatenow-1/ /innovatenow 301
+
+# Template / copy blog
+/views-copy /views 301
+/views-copy/ /views 301
+/views-copy/* /views 301
+
+# Thin tag archives (not rebuilt)
+/views/tag/* /views 301
+
+# Apex handled at Cloudflare DNS / Pages custom domain rules

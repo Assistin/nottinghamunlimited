@@ -1,0 +1,14 @@
+# Cloudflare Pages project config (static Astro build → dist/)
+# Connect this repo in the Cloudflare dashboard or deploy with:
+#   npx wrangler pages deploy dist --project-name=nottinghamunlimited
+#
+# Do NOT point production DNS until preview is signed off.
+# Leave MX records and crm.nottinghamunlimited.com untouched.
+
+name = "nottinghamunlimited"
+compatibility_date = "2026-12-01"
+pages_build_output_dir = "dist"
+
+# Prefer extensionless URLs without trailing slashes (matches Astro build.format = "file").
+[assets]
+html_handling = "drop-trailing-slash"
