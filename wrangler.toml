@@ -4,11 +4,9 @@
 #
 # Do NOT point production DNS until preview is signed off.
 # Leave MX records and crm.nottinghamunlimited.com untouched.
+#
+# Pages Git builds reject Worker-only keys such as [assets] / html_handling.
 
 name = "nottinghamunlimited"
 compatibility_date = "2026-12-01"
 pages_build_output_dir = "dist"
-
-# Prefer extensionless URLs without trailing slashes (matches Astro build.format = "file").
-[assets]
-html_handling = "drop-trailing-slash"
