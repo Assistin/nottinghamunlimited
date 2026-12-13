@@ -21,8 +21,7 @@ import { site } from '../data/site';
         height="180"
       />
       <h1 class="hero-title reveal reveal-delay-1">
-        Partnering with founders to build<br />
-        category-defining companies that shape the future.
+        Partnering with founders to build category-defining companies that shape the future.
       </h1>
       <p class="hero-support reveal reveal-delay-2">Patient capital. Build. Scale.</p>
       <div class="hero-ctas reveal reveal-delay-3">
@@ -70,7 +69,8 @@ import { site } from '../data/site';
     display: grid;
     justify-items: center;
     gap: 1rem;
-    width: min(100%, 52rem);
+    /* Wide enough for ~2 headline lines at full type size on desktop */
+    width: min(100% - 2rem, 64rem);
     margin-inline: auto;
   }
 
@@ -82,10 +82,13 @@ import { site } from '../data/site';
 
   .hero-title {
     margin: 0;
+    /* Keep type size; widen measure so desktop wraps ~2 lines, phone reflows */
     font-size: clamp(1.25rem, 2.6vw, 2rem);
+    letter-spacing: 0.04em;
     text-transform: uppercase;
-    max-width: 28rem;
+    max-width: min(54rem, 100%);
     line-height: 1.2;
+    text-wrap: balance;
   }
 
   .hero-support {
