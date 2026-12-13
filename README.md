@@ -25,20 +25,19 @@ npm run preview
 
 ## Cloudflare Pages setup
 
-1. In Cloudflare Dashboard → **Workers & Pages** → **Create** → **Pages** → connect `Assistin/nottinghamunlimited`.
+Build settings live in the **Cloudflare dashboard** (no `wrangler.toml` in-repo — Pages rejects Worker-only keys like `[assets]`).
+
+1. Workers & Pages → **Create** → **Pages** → connect `Assistin/nottinghamunlimited`.
 2. Build settings:
    - **Framework preset:** Astro (or None)
    - **Build command:** `npm run build`
    - **Build output directory:** `dist`
    - **Root directory:** `/`
-   - **Node version:** `22` (or set `NODE_VERSION=22` env var)
-3. Deploy a preview from this PR branch. Review the `*.pages.dev` URL.
+   - **Node version:** `22` (`NODE_VERSION=22` and/or `.nvmrc`)
+3. Production branch: `main`. After a config change, deploy the **latest** `main` commit (not an older failed deployment).
 4. **Do not** attach the custom domain or change DNS until content is signed off.
-5. At cutover (separate approval):
-   - Pages → Custom domains → `www.nottinghamunlimited.com` (+ apex if desired)
-   - Update Cloudflare DNS `www` / apex to Pages only
-   - **Leave Google Workspace MX/TXT and `crm.nottinghamunlimited.com` alone**
-6. Recommended dashboard hardening (manual): WAF managed rules / Bot Fight Mode, SSL Full (strict), always-use-HTTPS (already implied by HSTS in `_headers`).
+5. At cutover (separate approval): Pages custom domain + DNS only; leave MX/TXT and `crm.nottinghamunlimited.com` alone.
+6. Dashboard hardening (manual): WAF managed rules / Bot Fight Mode, SSL Full (strict).
 
 ### Optional CLI deploy
 
