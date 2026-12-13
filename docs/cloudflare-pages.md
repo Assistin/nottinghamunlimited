@@ -8,7 +8,8 @@
    - Output: `dist`
    - Node: `22` (`NODE_VERSION=22`)
 3. Deploy from PR branch `cursor/astro-marketing-scaffold-bd32` for a `*.pages.dev` preview.
-4. Optional CLI (requires account auth):
+4. There is **no** in-repo `wrangler.toml` (avoids Pages config validation errors). Set build command/output only in the dashboard.
+5. Optional CLI (requires account auth):
 
 ```bash
 npm run build
