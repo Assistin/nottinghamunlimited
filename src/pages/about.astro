@@ -1,0 +1,155 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { advisors, partners } from '../data/team';
+---
+
+<BaseLayout
+  title="About"
+  description="Backer and Builder — investing in innovative ventures and funds and collaborating with companies for strategic growth. Cleveland-based Nottingham Unlimited Ventures."
+>
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">About</p>
+      <h1 class="section-title">Backer and builder</h1>
+      <p class="lead">
+        Nottingham Unlimited Ventures is a Cleveland-based firm investing in ventures and funds at the
+        forefront of innovation and breakthrough technology. We partner with founders and fund managers
+        to build category-defining companies that shape the future — amplifying growth through strategic
+        capital, expertise, and portfolio synergies.
+      </p>
+      <p class="lead muted">
+        Fifty-three years of innovation expertise informs how we invest, build, and scale — patient
+        capital with an operator’s instinct for product, manufacturing, and market entry.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-light">
+    <div class="container">
+      <h2 class="section-title">Our team</h2>
+      <p class="section-lead">Managing Partners guiding capital, company-building, and founder partnerships.</p>
+      <div class="people-grid partners-grid">
+        {
+          partners.map((person) => (
+            <article class="person">
+              <img src={person.image} alt={`Portrait of ${person.name}`} loading="lazy" />
+              <div>
+                <h3>{person.name}</h3>
+                <p class="role">{person.role}</p>
+                {person.bio && <p class="bio">{person.bio}</p>}
+                <a class="btn" href={person.linkedin} target="_blank" rel="noopener noreferrer" style="border-color: var(--color-ink); color: var(--color-ink)">
+                  LinkedIn
+                </a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Advisors</h2>
+      <p class="section-lead">Operators and investors who extend NUV’s network across technology, brand, and growth.</p>
+      <div class="people-grid advisors-grid">
+        {
+          advisors.map((person) => (
+            <article class="person compact">
+              <img src={person.image} alt={`Portrait of ${person.name}`} loading="lazy" />
+              <div>
+                <h3>{person.name}</h3>
+                <p class="role">{person.role}</p>
+                <a href={person.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    padding: 4.5rem 0 2rem;
+  }
+
+  .lead {
+    max-width: 46rem;
+    font-size: 1.15rem;
+    color: var(--color-warm-grey);
+  }
+
+  .muted {
+    color: var(--color-muted);
+  }
+
+  .people-grid {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .person {
+    display: grid;
+    gap: 1rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(201, 164, 92, 0.16);
+    padding: 1rem;
+  }
+
+  .section-light .person {
+    background: rgba(255, 255, 255, 0.5);
+    border-color: rgba(12, 11, 10, 0.08);
+  }
+
+  .person img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    filter: grayscale(1);
+  }
+
+  .person h3 {
+    margin: 0 0 0.25rem;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+  }
+
+  .role {
+    margin: 0 0 0.75rem;
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-gold);
+  }
+
+  .section-light .role {
+    color: var(--color-gold-dim);
+  }
+
+  .bio {
+    margin: 0 0 1rem;
+    color: #4f4a43;
+  }
+
+  .compact a {
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--color-gold-bright);
+  }
+
+  @media (min-width: 780px) {
+    .partners-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .advisors-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

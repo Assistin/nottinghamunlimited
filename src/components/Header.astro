@@ -1,0 +1,224 @@
+---
+import { nav, mailtoConnect, site } from '../data/site';
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label={`${site.name} home`}>
+      <img
+        src="/images/brand/favicon-gold.png"
+        alt=""
+        width="36"
+        height="36"
+        class="brand-mark"
+      />
+      <span class="brand-text">
+        <span class="brand-name">Nottingham Unlimited</span>
+        <span class="brand-sub">Ventures</span>
+      </span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Primary">
+      {
+        nav.map((item) => (
+          <a
+            href={item.href}
+            class:list={[{ active: path === item.href || path.startsWith(`${item.href}/`) }]}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="header-actions">
+      <div class="socials" aria-label="Social links">
+        <a href={site.social.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5C4.98 4.88 3.86 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8.5h4V23h-4V8.5zM8.5 8.5h3.8v2h.05c.53-1 1.84-2.05 3.79-2.05 4.05 0 4.8 2.67 4.8 6.14V23h-4v-6.5c0-1.55-.03-3.54-2.16-3.54-2.16 0-2.49 1.69-2.49 3.43V23h-4V8.5z"/></svg>
+        </a>
+        <a href={site.social.youtube} target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.5 31.5 0 0 0 0 12a31.5 31.5 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.5 31.5 0 0 0 24 12a31.5 31.5 0 0 0-.5-5.8zM9.75 15.5v-7l6.5 3.5-6.5 3.5z"/></svg>
+        </a>
+        <a href={site.social.pitchbook} target="_blank" rel="noopener noreferrer" aria-label="PitchBook profile">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M4 4h7.5a5.5 5.5 0 0 1 0 11H8v5H4V4zm4 7h3.5a2.5 2.5 0 0 0 0-5H8v5zm10.2 9-3.4-5.2c1.4-.7 2.4-2.1 2.4-3.8A5 5 0 0 0 16.2 6H14v2h2.2a3 3 0 0 1 .3 6l.1.1L20.4 20h1.8z"/></svg>
+        </a>
+        <a href={site.social.crunchbase} target="_blank" rel="noopener noreferrer" aria-label="Crunchbase profile">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 .001 20.001A10 10 0 0 0 12 2zm0 3.2a2.3 2.3 0 1 1 0 4.6 2.3 2.3 0 0 1 0-4.6zM12 18.5c-2.7 0-5.1-1.4-6.4-3.5.1-2.1 4.3-3.3 6.4-3.3s6.3 1.2 6.4 3.3c-1.3 2.1-3.7 3.5-6.4 3.5z"/></svg>
+        </a>
+      </div>
+      <a class="btn btn-gold connect" href={mailtoConnect()}>Connect</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-nav" class="mobile-nav" hidden>
+    <nav aria-label="Mobile">
+      {
+        nav.map((item) => (
+          <a href={item.href}>{item.label}</a>
+        ))
+      }
+      <a href="/contact">Contact</a>
+      <a class="btn btn-gold" href={mailtoConnect()}>Connect</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector('.menu-toggle');
+  const panel = document.querySelector('#mobile-nav');
+  toggle?.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!open));
+    toggle.setAttribute('aria-label', open ? 'Open menu' : 'Close menu');
+    if (panel instanceof HTMLElement) panel.hidden = open;
+  });
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: blur(14px);
+    background: rgba(12, 11, 10, 0.82);
+    border-bottom: 1px solid rgba(201, 164, 92, 0.18);
+  }
+
+  .header-inner {
+    min-height: var(--header-h);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    text-decoration: none;
+    color: var(--color-white);
+  }
+
+  .brand-mark {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.05;
+  }
+
+  .brand-name {
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .brand-sub {
+    font-family: var(--font-display);
+    font-size: 0.68rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--color-gold);
+  }
+
+  .desktop-nav {
+    display: none;
+    gap: 1.35rem;
+  }
+
+  .desktop-nav a {
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--color-warm-grey);
+  }
+
+  .desktop-nav a:hover,
+  .desktop-nav a.active {
+    color: var(--color-gold-bright);
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+  }
+
+  .socials {
+    display: none;
+    gap: 0.65rem;
+  }
+
+  .socials a {
+    color: var(--color-warm-grey);
+  }
+
+  .connect {
+    display: none;
+  }
+
+  .menu-toggle {
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: transparent;
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0.35rem;
+    cursor: pointer;
+  }
+
+  .menu-toggle span {
+    display: block;
+    width: 1.1rem;
+    height: 1px;
+    background: var(--color-white);
+  }
+
+  .mobile-nav {
+    border-top: 1px solid rgba(201, 164, 92, 0.18);
+    background: rgba(12, 11, 10, 0.96);
+    padding: 1.25rem 1rem 1.75rem;
+  }
+
+  .mobile-nav nav {
+    width: min(100% - 0rem, var(--max));
+    margin-inline: auto;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .mobile-nav a {
+    font-family: var(--font-display);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-size: 0.9rem;
+  }
+
+  @media (min-width: 920px) {
+    .desktop-nav,
+    .socials,
+    .connect {
+      display: inline-flex;
+    }
+
+    .menu-toggle,
+    .mobile-nav {
+      display: none !important;
+    }
+  }
+</style>

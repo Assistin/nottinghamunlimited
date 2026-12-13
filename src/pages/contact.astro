@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { mailtoConnect, site } from '../data/site';
+---
+
+<BaseLayout
+  title="Contact"
+  description={`Contact Nottingham Unlimited Ventures at ${site.email}. Cleveland-based venture investors and company builders.`}
+>
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">Contact</p>
+      <h1 class="section-title">Let’s connect</h1>
+      <p class="lead">
+        Reach the NUV team directly by email. We do not use a website lead form — write us and we will
+        route your note to the right partner.
+      </p>
+      <div class="contact-panel">
+        <p class="label">Email</p>
+        <a class="email" href={`mailto:${site.email}`}>{site.email}</a>
+        <p class="hint">Executive Assistant desk · {site.location}</p>
+        <div class="actions">
+          <a class="btn btn-gold" href={mailtoConnect()}>Email Connect</a>
+          <a class="btn" href={mailtoConnect('InnovateNOW inquiry')}>InnovateNOW inquiry</a>
+        </div>
+      </div>
+      <p class="privacy">
+        See how we handle site analytics and email outreach in our{' '}
+        <a href="/privacy">Privacy</a> page.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    padding: 4.5rem 0 5rem;
+  }
+
+  .lead {
+    max-width: 40rem;
+    color: var(--color-warm-grey);
+    margin: 0 0 2rem;
+  }
+
+  .contact-panel {
+    max-width: 34rem;
+    padding: 1.75rem;
+    border: 1px solid rgba(201, 164, 92, 0.28);
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  .label {
+    margin: 0 0 0.35rem;
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-gold);
+  }
+
+  .email {
+    display: inline-block;
+    font-size: clamp(1.2rem, 3vw, 1.7rem);
+    color: var(--color-gold-bright);
+    text-decoration: none;
+    word-break: break-word;
+  }
+
+  .hint {
+    margin: 0.65rem 0 1.35rem;
+    color: var(--color-muted);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .privacy {
+    margin-top: 2rem;
+    color: var(--color-muted);
+  }
+
+  .privacy a {
+    color: var(--color-gold-bright);
+  }
+</style>

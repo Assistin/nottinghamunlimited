@@ -1,0 +1,178 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { mailtoConnect } from '../data/site';
+
+const pillars = [
+  {
+    title: 'Strategic Capital',
+    body: 'Patient capital and strategic partnership for founders and fund managers building transformative businesses. We prioritize long-term value creation over quick exits.',
+  },
+  {
+    title: 'Company Builder',
+    body: 'Growth through brand partners, investor relationships, and applied innovation support — from concept validation through commercial scale.',
+  },
+  {
+    title: 'Innovation Lab',
+    body: 'For 53 years, our applied research and innovation lab has partnered on design for manufacturing, prototyping, testing, and validation before venture and corporate deployment.',
+    href: 'https://www.nottinghamspirk.com',
+    linkLabel: 'Nottingham Spirk',
+  },
+];
+
+const audiences = [
+  {
+    title: 'Corporate Brands',
+    body: 'Access world-class innovation, rapid prototyping, and connections to emerging technology partners.',
+  },
+  {
+    title: 'Investors',
+    body: 'Co-invest in vetted ventures with operational support and access to our LP and corporate network.',
+  },
+  {
+    title: 'Startup Founders',
+    body: 'Gain strategic capital, technical infrastructure, and direct connections to customers and partners.',
+  },
+];
+---
+
+<BaseLayout
+  title="InnovateNOW Venture Studio"
+  description="25+ years building companies. Strategic partnership platform combining venture capital, applied innovation expertise, and network access for startup growth."
+  ogImage="/images/og/invs-social.png"
+>
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">InnovateNOW Venture Studio</p>
+      <h1 class="section-title">Strategic innovation advisory and network access for accelerated growth</h1>
+      <p class="lead">
+        We create market-driven IP and launch companies built to scale. For 25+ years, InnovateNOW has
+        partnered with startup founders and corporate innovation leaders to ignite innovation and
+        accelerate growth.
+      </p>
+      <a class="btn btn-gold" href={mailtoConnect('InnovateNOW inquiry')}>Ready to tap in?</a>
+    </div>
+  </section>
+
+  <section class="section section-light">
+    <div class="container">
+      <h2 class="section-title">Three pillars. One powerful partnership platform.</h2>
+      <div class="pillar-grid">
+        {
+          pillars.map((pillar) => (
+            <article>
+              <h3>{pillar.title}</h3>
+              <p>{pillar.body}</p>
+              {pillar.href && (
+                <a href={pillar.href} target="_blank" rel="noopener noreferrer">
+                  {pillar.linkLabel}
+                </a>
+              )}
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Who we serve</h2>
+      <div class="audience-grid">
+        {
+          audiences.map((item) => (
+            <article>
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+            </article>
+          ))
+        }
+      </div>
+      <div class="network-note">
+        <h2>Our secret weapon? Our network.</h2>
+        <p>
+          We serve as your connector — opening doors to partnerships, customers, and growth capital that
+          would otherwise take years to access. 25+ years building companies. 53 years driving
+          innovation. Decades of relationship capital.
+        </p>
+        <p>
+          Prefer email? Reach us at{' '}
+          <a href={mailtoConnect('InnovateNOW inquiry')}>quinn@nottinghamunlimited.com</a>.
+          No web form — we keep outreach direct.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    padding: 4.5rem 0 3rem;
+  }
+
+  .lead {
+    max-width: 44rem;
+    color: var(--color-warm-grey);
+    font-size: 1.12rem;
+    margin: 0 0 1.5rem;
+  }
+
+  .pillar-grid,
+  .audience-grid {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .pillar-grid article,
+  .audience-grid article {
+    padding: 1.35rem;
+    border: 1px solid rgba(12, 11, 10, 0.08);
+    background: rgba(255, 255, 255, 0.5);
+  }
+
+  .audience-grid article {
+    background: rgba(255, 255, 255, 0.03);
+    border-color: rgba(201, 164, 92, 0.18);
+  }
+
+  h3 {
+    margin: 0 0 0.65rem;
+    text-transform: uppercase;
+    font-size: 1.05rem;
+  }
+
+  .pillar-grid p,
+  .audience-grid p {
+    margin: 0;
+  }
+
+  .pillar-grid a {
+    display: inline-block;
+    margin-top: 0.9rem;
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-gold-dim);
+  }
+
+  .network-note {
+    margin-top: 3rem;
+    max-width: 40rem;
+  }
+
+  .network-note h2 {
+    margin: 0 0 0.85rem;
+    text-transform: uppercase;
+  }
+
+  .network-note a {
+    color: var(--color-gold-bright);
+  }
+
+  @media (min-width: 860px) {
+    .pillar-grid,
+    .audience-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>
