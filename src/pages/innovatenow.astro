@@ -2,26 +2,32 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { mailtoConnect } from '../data/site';
 
+const labLinkHref = 'https://nottinghamspirk.com';
+const labLinkPhrase = 'applied research and innovation lab';
+
 const pillars = [
   {
     title: 'Strategic Capital',
     logo: '/images/innovatenow/pillar-nuv.png',
     logoAlt: 'Nottingham Unlimited Ventures',
-    body: 'We provide patient capital and strategic partnership to founders and fund managers building the next generation of transformative businesses. Our investment philosophy prioritizes long-term value creation over quick exits, providing the runway innovators need to build category-defining companies.',
+    bodyBefore: 'Patient capital and partnership for founders and fund managers building category-defining companies—long-term value over quick exits.',
   },
   {
     title: 'Company Builder',
     logo: '/images/innovatenow/pillar-invs.png',
     logoAlt: 'InnovateNOW',
-    body: 'We provide critical growth through access to our network of strategic brand partners and investor network. Our applied research and innovation lab enables design, manufacturing, prototyping, testing and validation of emerging opportunities before deployment into our venture ecosystem.',
+    bodyBefore: 'Growth through brand partners and investors, plus our ',
+    bodyLink: true,
+    bodyAfter: ' for design, prototyping, and validation before ventures launch.',
   },
   {
     title: 'Innovation Lab',
     logo: '/images/innovatenow/pillar-ns.png',
     logoAlt: 'Nottingham Spirk',
-    body: 'For 53 years, our applied research and innovation lab partners on design for manufacturing, prototyping, testing, and validating emerging opportunities before deployment into our venture and corporate client ecosystem.',
-    href: 'https://www.nottinghamspirk.com',
-    linkLabel: 'nottinghamspirk.com',
+    bodyBefore: 'For 53 years, our ',
+    bodyLink: true,
+    bodyAfter:
+      ' has partnered on design for manufacturing, prototyping, testing, and validation for ventures and corporate clients.',
   },
 ];
 
@@ -88,16 +94,24 @@ const audiences = [
         {
           pillars.map((pillar) => (
             <article class="pillar">
-              <div class="pillar-logo-box">
-                <img class="pillar-logo" src={pillar.logo} alt={pillar.logoAlt} loading="lazy" />
+              <div class="pillar-logo-slot">
+                <img
+                  class="pillar-logo"
+                  src={pillar.logo}
+                  alt={pillar.logoAlt}
+                  loading="lazy"
+                />
               </div>
               <h3>{pillar.title}</h3>
-              <p>{pillar.body}</p>
-              {pillar.href && (
-                <a href={pillar.href} target="_blank" rel="noopener noreferrer">
-                  {pillar.linkLabel}
-                </a>
-              )}
+              <p>
+                {pillar.bodyBefore}
+                {pillar.bodyLink && (
+                  <a href={labLinkHref} target="_blank" rel="noopener noreferrer">
+                    {labLinkPhrase}
+                  </a>
+                )}
+                {pillar.bodyAfter}
+              </p>
             </article>
           ))
         }
@@ -236,22 +250,20 @@ const audiences = [
     display: grid;
     gap: 0.85rem;
     align-content: start;
+    justify-items: center;
   }
 
-  .pillar-logo-box {
+  .pillar-logo-slot {
     display: grid;
     place-items: center;
+    width: min(100%, 8.5rem);
     aspect-ratio: 1 / 1;
-    width: 100%;
-    max-width: 12rem;
-    margin-inline: auto;
-    padding: 1.15rem;
-    background: #fff;
   }
 
   .pillar-logo {
-    width: min(100%, 8.5rem);
+    width: 100%;
     height: auto;
+    filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.28));
   }
 
   .serve-section .section-title {
@@ -277,19 +289,20 @@ const audiences = [
     margin: 0;
   }
 
+  .pillar p {
+    max-width: 18.5rem;
+    text-align: center;
+    text-wrap: pretty;
+  }
+
   .audience-grid p {
     text-align: center;
   }
 
   .pillar a {
-    display: inline-block;
-    margin-top: 0.15rem;
-    justify-self: center;
-    font-family: var(--font-display);
-    font-size: 0.72rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--color-gold-dim);
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
   }
 
   .network-note {
