@@ -258,11 +258,19 @@ const audiences = [
     place-items: center;
     width: min(100%, 8.5rem);
     aspect-ratio: 1 / 1;
+    /* Keep drop shadows / soft PNG edges from clipping against neighbors */
+    overflow: visible;
+    padding: 0.35rem;
+    box-sizing: border-box;
   }
 
   .pillar-logo {
+    display: block;
     width: 100%;
     height: auto;
+    max-height: 100%;
+    object-fit: contain;
+    object-position: center;
     filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.28));
   }
 
