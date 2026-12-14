@@ -48,7 +48,18 @@ const audiences = [
 >
   <section class="studio-hero">
     <div class="studio-media" aria-hidden="true">
-      <img src="/images/innovatenow/blur-train.gif" alt="" class="studio-gif" />
+      <video
+        class="studio-video"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        poster="/images/innovatenow/blur-train-poster.jpg"
+        data-playback-rate="0.85"
+      >
+        <source src="/images/innovatenow/blur-train.mp4" type="video/mp4" />
+      </video>
       <div class="studio-veil"></div>
     </div>
     <div class="container studio-hero-content">
@@ -96,7 +107,7 @@ const audiences = [
 
   <section class="section serve-section">
     <div class="container">
-      <h2 class="section-title">Who we serve</h2>
+      <h2 class="section-title">Who we partner with</h2>
       <div class="audience-grid">
         {
           audiences.map((item) => (
@@ -124,7 +135,7 @@ const audiences = [
       <p>
         No web form — email the team directly and we will route your note to the right partner.
       </p>
-      <a class="btn btn-gold" href={mailtoConnect('InnovateNOW inquiry')}>Email InnovateNOW</a>
+      <a class="btn btn-gold" href={mailtoConnect('InnovateNOW inquiry')}>Connect</a>
       <a class="email" href={mailtoConnect('InnovateNOW inquiry')}>quinn@nottinghamunlimited.com</a>
     </div>
   </section>
@@ -147,11 +158,13 @@ const audiences = [
     inset: 0;
   }
 
-  .studio-gif {
+  .studio-video {
     width: 100%;
     height: 100%;
     object-fit: cover;
     object-position: center center;
+    transform: scale(1.06);
+    filter: blur(0.4px);
   }
 
   .studio-veil {
@@ -249,6 +262,7 @@ const audiences = [
     padding: 1.35rem;
     background: rgba(255, 255, 255, 0.03);
     border: 1px solid rgba(201, 164, 92, 0.18);
+    text-align: center;
   }
 
   h3 {
@@ -261,6 +275,10 @@ const audiences = [
   .pillar p,
   .audience-grid p {
     margin: 0;
+  }
+
+  .audience-grid p {
+    text-align: center;
   }
 
   .pillar a {
@@ -277,7 +295,8 @@ const audiences = [
   .network-note {
     margin-top: 3rem;
     margin-inline: auto;
-    max-width: 40rem;
+    /* Wider measure so desktop uses fewer stacked lines */
+    max-width: min(56rem, 100%);
     text-align: center;
   }
 
@@ -288,7 +307,10 @@ const audiences = [
   }
 
   .network-note p {
-    text-align: left;
+    margin: 0 auto;
+    max-width: min(52rem, 100%);
+    text-align: center;
+    text-wrap: pretty;
   }
 
   .tap-in {
@@ -299,13 +321,20 @@ const audiences = [
   .tap-inner {
     display: grid;
     gap: 0.85rem;
-    justify-items: start;
+    justify-items: center;
+    text-align: center;
+    margin-inline: auto;
     max-width: 36rem;
+  }
+
+  .tap-inner .section-title {
+    text-align: center;
   }
 
   .tap-inner p {
     margin: 0;
     color: var(--color-warm-grey);
+    text-align: center;
   }
 
   .tap-inner .email {

@@ -9,7 +9,18 @@ import { site } from '../data/site';
 >
   <section class="hero">
     <div class="hero-media" aria-hidden="true">
-      <img src="/images/brand/gold-nodes.gif" alt="" class="hero-gif" />
+      <video
+        class="hero-video"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        poster="/images/brand/gold-nodes-poster.jpg"
+        data-playback-rate="0.85"
+      >
+        <source src="/images/brand/gold-nodes.mp4" type="video/mp4" />
+      </video>
       <div class="hero-veil"></div>
     </div>
     <div class="container hero-content">
@@ -46,11 +57,14 @@ import { site } from '../data/site';
     inset: 0;
   }
 
-  .hero-gif {
+  .hero-video {
     width: 100%;
     height: 100%;
     object-fit: cover;
     object-position: center;
+    /* Soften residual upscale artifacts without looking mushy */
+    transform: scale(1.05);
+    filter: blur(0.45px);
     opacity: 0.62;
   }
 
