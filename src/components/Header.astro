@@ -40,8 +40,10 @@ const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/'
         <a href={site.social.youtube} target="_blank" rel="noopener noreferrer" aria-label="YouTube">
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.5 31.5 0 0 0 0 12a31.5 31.5 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.5 31.5 0 0 0 24 12a31.5 31.5 0 0 0-.5-5.8zM9.75 15.5v-7l6.5 3.5-6.5 3.5z"/></svg>
         </a>
+        <a href={site.social.pitchbook} target="_blank" rel="noopener noreferrer" aria-label="PitchBook">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M0 2.4A2.4 2.4 0 0 1 2.4 0h19.2A2.4 2.4 0 0 1 24 2.4v19.2a2.4 2.4 0 0 1-2.4 2.4H2.4A2.4 2.4 0 0 1 0 21.6zm13.2 3.312c-2.712 0-4.2 1.656-4.2 4.128 0 1.992 1.176 3.288 3.168 3.72l.96.216c1.128.24 1.512.528 1.512 1.152 0 .744-.6 1.248-1.656 1.248-1.08 0-1.776-.528-2.04-1.368l-2.136.72c.504 1.8 2.04 2.928 4.248 2.928 2.616 0 4.32-1.464 4.32-3.768 0-2.088-1.2-3.288-3.216-3.744l-.96-.216c-1.032-.24-1.464-.552-1.464-1.128 0-.648.576-1.128 1.464-1.128.96 0 1.56.48 1.776 1.2l2.04-.792c-.48-1.56-1.896-2.568-3.936-2.568zM6.72 5.904v12.192H9.12V5.904z"/></svg>
+        </a>
       </div>
-      <a class="btn btn-gold connect" href={mailtoConnect()}>Connect</a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
         <span></span><span></span>
       </button>
@@ -151,15 +153,16 @@ const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/'
 
   .socials {
     display: none;
+    align-items: center;
     gap: 0.65rem;
   }
 
   .socials a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     color: var(--color-warm-grey);
-  }
-
-  .connect {
-    display: none;
+    line-height: 0;
   }
 
   .menu-toggle {
@@ -205,8 +208,7 @@ const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/'
 
   @media (min-width: 920px) {
     .desktop-nav,
-    .socials,
-    .connect {
+    .socials {
       display: inline-flex;
     }
 
