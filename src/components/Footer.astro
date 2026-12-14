@@ -1,5 +1,5 @@
 ---
-import { mailtoConnect, site } from '../data/site';
+import { site } from '../data/site';
 const year = new Date().getFullYear();
 ---
 
@@ -10,7 +10,7 @@ const year = new Date().getFullYear();
       <span>Nottingham Unlimited Ventures</span>
     </a>
 
-    <div class="footer-links">
+    <nav class="footer-links" aria-label="Footer">
       <a href="/about">About</a>
       <a href="/portfolio">Portfolio</a>
       <a href="/innovatenow">Venture Studio</a>
@@ -18,12 +18,7 @@ const year = new Date().getFullYear();
       <a href="/contact">Contact</a>
       <a href="/privacy">Privacy</a>
       <a href={site.social.pitchbook} target="_blank" rel="noopener noreferrer">PitchBook</a>
-    </div>
-
-    <div class="footer-connect">
-      <a class="btn btn-gold" href={mailtoConnect('Connection from NU Ventures Website')}>Connect</a>
-      <a class="email" href={`mailto:${site.email}`}>{site.email}</a>
-    </div>
+    </nav>
   </div>
   <div class="container legal">
     <p>© {year} {site.legalName}. All rights reserved. · {site.location}</p>
@@ -38,8 +33,11 @@ const year = new Date().getFullYear();
   }
 
   .footer-inner {
-    display: grid;
-    gap: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 1.5rem;
   }
 
   .footer-brand {
@@ -51,6 +49,7 @@ const year = new Date().getFullYear();
     letter-spacing: 0.12em;
     text-transform: uppercase;
     font-size: 0.75rem;
+    flex-shrink: 0;
   }
 
   .footer-brand img {
@@ -60,8 +59,10 @@ const year = new Date().getFullYear();
 
   .footer-links {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.85rem 1.25rem;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.65rem 1.15rem;
+    margin-left: auto;
   }
 
   .footer-links a {
@@ -71,19 +72,7 @@ const year = new Date().getFullYear();
     text-transform: uppercase;
     text-decoration: none;
     color: var(--color-warm-grey);
-  }
-
-  .footer-connect {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 1rem;
-  }
-
-  .email {
-    color: var(--color-gold-bright);
-    text-decoration: none;
-    font-size: 0.95rem;
+    white-space: nowrap;
   }
 
   .legal {
@@ -98,10 +87,17 @@ const year = new Date().getFullYear();
     color: var(--color-muted);
   }
 
-  @media (min-width: 860px) {
+  /* Very narrow: allow wrap + tighter spacing so links stay readable */
+  @media (max-width: 720px) {
     .footer-inner {
-      grid-template-columns: 1.2fr 1.4fr auto;
-      align-items: center;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .footer-links {
+      margin-left: 0;
+      flex-wrap: wrap;
+      gap: 0.7rem 1rem;
     }
   }
 </style>
