@@ -67,5 +67,17 @@ const og = new URL(ogImage, site.url).toString();
       <slot />
     </main>
     <Footer />
+    <script>
+      document.querySelectorAll<HTMLVideoElement>('video[data-playback-rate]').forEach((video) => {
+        const rate = Number(video.dataset.playbackRate);
+        if (!Number.isFinite(rate) || rate <= 0) return;
+        const apply = () => {
+          video.playbackRate = rate;
+        };
+        apply();
+        video.addEventListener('loadedmetadata', apply);
+        video.addEventListener('play', apply);
+      });
+    </script>
   </body>
 </html>

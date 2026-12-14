@@ -48,7 +48,18 @@ const audiences = [
 >
   <section class="studio-hero">
     <div class="studio-media" aria-hidden="true">
-      <img src="/images/innovatenow/blur-train.gif" alt="" class="studio-gif" />
+      <video
+        class="studio-video"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        poster="/images/innovatenow/blur-train-poster.jpg"
+        data-playback-rate="0.85"
+      >
+        <source src="/images/innovatenow/blur-train.mp4" type="video/mp4" />
+      </video>
       <div class="studio-veil"></div>
     </div>
     <div class="container studio-hero-content">
@@ -147,11 +158,13 @@ const audiences = [
     inset: 0;
   }
 
-  .studio-gif {
+  .studio-video {
     width: 100%;
     height: 100%;
     object-fit: cover;
     object-position: center center;
+    transform: scale(1.06);
+    filter: blur(0.4px);
   }
 
   .studio-veil {
