@@ -17,12 +17,36 @@ export const site = {
   },
 } as const;
 
-export const nav = [
+export type NavLink = {
+  label: string;
+  href: string;
+};
+
+export type NavItem =
+  | NavLink
+  | {
+      label: string;
+      children: readonly NavLink[];
+    };
+
+export const nav: readonly NavItem[] = [
   { label: 'About', href: '/about' },
   { label: 'Portfolio', href: '/portfolio' },
   { label: 'Venture Studio', href: '/innovatenow' },
-  { label: 'Views', href: '/views' },
-] as const;
+  {
+    label: 'Views',
+    children: [
+      { label: 'Read', href: '/views' },
+      { label: 'Listen', href: '/listen' },
+    ],
+  },
+];
+
+export function isNavGroup(
+  item: NavItem,
+): item is Extract<NavItem, { children: readonly NavLink[] }> {
+  return 'children' in item;
+}
 
 export function mailtoConnect(subject: string = site.connectSubject) {
   return `mailto:${site.email}?subject=${encodeURIComponent(subject)}`;
