@@ -20,19 +20,20 @@ Use this before treating `/listen` as the canonical show home on NUV. Domain cut
 
 ### Layout
 
-- [x] Hero + jump links (Platforms / Latest / Season 1 / Be a guest)
-- [x] Intro + show embed side-by-side on desktop
+- [x] Full-bleed sizzle reel hero (slowed + darkened for glitch flashes) + jump links
+- [x] Floating KIA logo centered over video (not baked into crop)
+- [x] Playable sizzle tile with darker semi-transparent red wash + Spotify show embed
 - [x] Featured latest episode with art + embed
 - [x] Season 1 list readable on mobile without loading 16 iframes
 - [ ] Optional: sticky season subnav if catalog grows (Season 2+)
 
 ### Branding
 
-- [x] Show name + host + tagline in hero
-- [x] NUV chrome (header/footer) consistent with rest of site
-- [x] Hosted show OG image in-repo
+- [x] Show name via floating logo + host/tagline under it
+- [x] Motion language aligned with home / InnovateNOW (full-bleed video + veil)
+- [x] Hosted show OG image + floating logo + sizzle in-repo
 - [ ] Host all episode tiles in `public/images/podcast/` (stop Squarespace CDN hotlinks)
-- [ ] Decide whether InnovateNOW mark appears on Listen (today: NUV only)
+- [ ] Decide whether InnovateNOW mark appears on Listen (today: NUV chrome + KIA logo)
 
 ### Episode UX
 

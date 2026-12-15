@@ -19,6 +19,13 @@ export const podcast = {
   spotifyShowId: '3AUG6tAS7zlx4lPhtc3ydQ',
   /** Hosted show art for OG/share; episode tiles still use Squarespace CDN until cutover. */
   ogImage: '/images/podcast/keepinnoalive-og.jpg',
+  logo: '/images/podcast/keepinnoalive-logo.png',
+  sizzle: {
+    src: '/images/podcast/sizzle.mp4',
+    poster: '/images/podcast/sizzle-poster.jpg',
+    /** Slow enough to tame ~4s RGB glitch flashes under a dark veil. */
+    playbackRate: 0.4,
+  },
   platforms: [
     { label: 'Spotify', href: 'https://open.spotify.com/show/3AUG6tAS7zlx4lPhtc3ydQ' },
     {
