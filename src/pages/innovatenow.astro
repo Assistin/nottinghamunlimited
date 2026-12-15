@@ -170,15 +170,14 @@ const audiences = [
 <style>
   .studio-hero {
     position: relative;
-    /* Shorter banner hero — logo + copy sit near the top, not mid-viewport */
-    min-height: clamp(18rem, 42svh, 26rem);
+    /* Full first-screen height so Three Pillars starts below the fold */
+    min-height: calc(100svh - var(--header-h));
     margin-top: 0;
     display: grid;
-    place-items: start center;
-    align-content: start;
+    place-items: center;
     overflow: hidden;
     text-align: center;
-    /* Match train poster so letterboxing never flashes body ink */
+    /* Fallback while video scales; letterbox is cropped via scaleY */
     background: #1a1a1a;
   }
 
@@ -195,7 +194,12 @@ const audiences = [
     height: 100%;
     object-fit: cover;
     object-position: center center;
-    transform: scale(1.06);
+    /*
+      horiz-blur-bw.mp4 is 1280×720 with ~162px black letterbox top/bottom
+      (active streak ≈ rows 162–557 / 396px). Stretch vertically so that band
+      fills the hero; overflow:hidden on .studio-hero crops the bars.
+    */
+    transform: scaleY(calc(720 / 396));
     filter: blur(0.4px);
   }
 
@@ -211,8 +215,7 @@ const audiences = [
   .studio-hero-content {
     position: relative;
     z-index: 1;
-    /* Pull logo + bars up under the sticky header */
-    padding: clamp(0.85rem, 2.2vh, 1.35rem) 0 clamp(1rem, 2.5vh, 1.6rem);
+    padding: clamp(1rem, 3.5vh, 2.5rem) 0;
     display: grid;
     justify-items: center;
     /* Logo → per-line headline bars → support bar */
