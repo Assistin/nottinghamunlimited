@@ -131,7 +131,7 @@ const jsonLd = {
             <p class="featured-copy">{featured.description}</p>
             <div class="featured-actions">
               <a
-                class="btn btn-gold"
+                class="btn btn-solid-gold"
                 href={spotifyEpisodeUrl(featured.spotifyEpisodeId)}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -254,7 +254,7 @@ const jsonLd = {
         Email Quinn — no web form.
       </p>
       <div class="guest-actions">
-        <a class="btn btn-gold" href={mailtoConnect('Podcast guest inquiry')}>
+        <a class="btn btn-solid-gold" href={mailtoConnect('Podcast guest inquiry')}>
           Be a guest
         </a>
         <a
@@ -330,13 +330,7 @@ const jsonLd = {
     padding: 0;
     display: flex;
     flex-wrap: wrap;
-    gap: 0.55rem 0.35rem;
-  }
-
-  .platforms li:not(:last-child)::after {
-    content: '·';
-    margin-left: 0.35rem;
-    color: rgba(201, 164, 92, 0.45);
+    gap: 0.65rem 1.15rem;
   }
 
   .platforms a {
@@ -384,8 +378,9 @@ const jsonLd = {
 
   .featured-art img {
     width: 100%;
-    aspect-ratio: 1;
+    aspect-ratio: 16 / 9;
     object-fit: cover;
+    object-position: center;
   }
 
   .featured .section-title.dark,
@@ -450,13 +445,13 @@ const jsonLd = {
     overflow: hidden;
     border: 1px solid rgba(201, 164, 92, 0.16);
     background: rgba(0, 0, 0, 0.25);
-    max-width: 8.5rem;
   }
 
   .episode-art img {
     width: 100%;
-    aspect-ratio: 1;
+    aspect-ratio: 16 / 9;
     object-fit: cover;
+    object-position: center;
   }
 
   .meta {
@@ -551,6 +546,18 @@ const jsonLd = {
     gap: 0.75rem 1rem;
   }
 
+  .btn-solid-gold {
+    border-color: var(--color-gold);
+    background: var(--color-gold);
+    color: var(--color-ink);
+  }
+
+  .btn-solid-gold:hover {
+    background: var(--color-gold-bright);
+    border-color: var(--color-gold-bright);
+    color: var(--color-ink);
+  }
+
   .btn-outline-dark {
     border-color: rgba(12, 11, 10, 0.35);
     color: var(--color-ink);
@@ -569,17 +576,13 @@ const jsonLd = {
     }
 
     .featured-grid {
-      grid-template-columns: minmax(12rem, 18rem) minmax(0, 1fr);
+      grid-template-columns: minmax(16rem, 22rem) minmax(0, 1fr);
       align-items: start;
     }
 
     .episode-card {
-      grid-template-columns: 7.5rem minmax(0, 1fr);
+      grid-template-columns: minmax(12rem, 16rem) minmax(0, 1fr);
       align-items: start;
-    }
-
-    .episode-art {
-      max-width: none;
     }
   }
 </style>
