@@ -18,10 +18,7 @@ const pillars = [
     logo: '/images/innovatenow/pillar-invs.png',
     logoAlt: 'InnovateNOW Venture Studio',
     bodyBefore:
-      'We provide critical growth through access to our network of strategic development partners and investor network. Our ',
-    bodyLink: true,
-    bodyAfter:
-      ' enables design, manufacturing, prototyping, testing and validation of emerging opportunities before deployment into our venture ecosystem.',
+      'We provide critical growth through access to our network of strategic development partners and investor network. Our applied research and innovation lab enables design, manufacturing, prototyping, testing and validation of emerging opportunities before deployment into our venture ecosystem.',
   },
   {
     title: 'Innovation Lab',
@@ -362,9 +359,12 @@ const audiences = [
 
   .pillar {
     display: grid;
-    gap: 0.85rem;
+    gap: 0.75rem;
     align-content: start;
-    justify-items: center;
+    justify-items: start;
+    width: 100%;
+    max-width: 18.5rem;
+    margin-inline: auto;
   }
 
   .pillar-logo-slot {
@@ -441,6 +441,11 @@ const audiences = [
     text-align: center;
   }
 
+  .pillar h3 {
+    text-align: left;
+    width: 100%;
+  }
+
   .audience-grid h3 {
     color: var(--color-white);
   }
@@ -451,10 +456,12 @@ const audiences = [
   }
 
   .pillar p {
-    /* Wider measure for fuller pillar body copy */
-    max-width: 22rem;
-    text-align: center;
+    /* Tighter measure so columns read as pillars, not a wide wrap */
+    max-width: 18.5rem;
+    width: 100%;
+    text-align: left;
     text-wrap: pretty;
+    line-height: 1.55;
   }
 
   .audience-grid p {
