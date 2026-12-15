@@ -73,12 +73,14 @@ const audiences = [
         width="720"
         height="180"
       />
-      <h1 class="hero-heading reveal reveal-delay-1">
-        Strategic innovation advisory + network access for accelerated growth
-      </h1>
-      <p class="lead reveal reveal-delay-2">
-        25+ years of innovative strategy and network access to accelerate growth for startups, agencies, and corporations.
-      </p>
+      <div class="hero-copy reveal reveal-delay-1">
+        <h1 class="hero-heading">
+          Strategic innovation advisory + network access for accelerated growth
+        </h1>
+        <p class="lead">
+          25+ years of innovative strategy and network access to accelerate growth for startups, agencies, and corporations.
+        </p>
+      </div>
     </div>
   </section>
 
@@ -218,6 +220,17 @@ const audiences = [
     filter: drop-shadow(0 10px 28px rgba(0, 0, 0, 0.35));
   }
 
+  .hero-copy {
+    display: grid;
+    gap: 0.65rem;
+    justify-items: center;
+    text-align: center;
+    width: min(100%, 62rem);
+    padding: clamp(1rem, 2.5vw, 1.45rem) clamp(1.1rem, 3.5vw, 2rem);
+    background: #000;
+    border: 1px solid rgba(201, 164, 92, 0.22);
+  }
+
   .hero-heading {
     margin: 0;
     /* Keep type size; widen measure so desktop wraps ~2 lines, phone reflows.
@@ -228,10 +241,11 @@ const audiences = [
     max-width: min(62rem, 100%);
     line-height: 1.2;
     text-wrap: pretty;
+    color: var(--color-white);
   }
 
   .lead {
-    margin: 0.15rem 0 0;
+    margin: 0;
     max-width: 40rem;
     color: var(--color-warm-grey);
     font-size: 1.08rem;
