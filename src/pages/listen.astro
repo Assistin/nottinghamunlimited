@@ -312,7 +312,8 @@ const jsonLd = {
 <style>
   .listen-hero {
     position: relative;
-    min-height: calc(100svh - var(--header-h));
+    /* Match InnovateNOW: tall, but leave room so next section peeks */
+    min-height: calc(100svh - var(--header-h) - 4.5rem);
     display: grid;
     place-items: center;
     overflow: hidden;
@@ -331,24 +332,24 @@ const jsonLd = {
     object-fit: cover;
     object-position: center;
     transform: scale(1.04);
-    filter: blur(0.35px) saturate(0.92) brightness(0.72);
-    opacity: 0.88;
+    filter: blur(0.35px) saturate(1.05) brightness(0.82);
+    opacity: 0.92;
   }
 
-  /* Darken neon flashes (~4s) so floating logo stays readable */
+  /* Soften neon flashes (~4s) so floating logo stays readable without killing red */
   .listen-veil {
     position: absolute;
     inset: 0;
     background:
-      radial-gradient(ellipse at 50% 42%, rgba(5, 7, 12, 0.28), rgba(5, 7, 12, 0.78) 72%),
-      linear-gradient(180deg, rgba(5, 7, 12, 0.45) 0%, rgba(5, 7, 12, 0.72) 100%),
-      linear-gradient(0deg, rgba(90, 8, 18, 0.18), rgba(90, 8, 18, 0.08));
+      radial-gradient(ellipse at 50% 40%, rgba(5, 7, 12, 0.18), rgba(5, 7, 12, 0.68) 74%),
+      linear-gradient(180deg, rgba(5, 7, 12, 0.38) 0%, rgba(5, 7, 12, 0.62) 100%),
+      linear-gradient(0deg, rgba(90, 8, 18, 0.16), rgba(90, 8, 18, 0.06));
   }
 
   .listen-hero-content {
     position: relative;
     z-index: 1;
-    padding: clamp(1.5rem, 5vh, 3.5rem) 0;
+    padding: clamp(1.25rem, 4vh, 2.75rem) 0;
     display: grid;
     justify-items: center;
     gap: 0.85rem;
