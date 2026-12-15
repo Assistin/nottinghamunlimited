@@ -79,8 +79,10 @@ const audiences = [
           <span class="hero-line">access for accelerated growth</span>
         </h1>
         <p class="lead">
-          <span class="lead-line">25+ years of innovative strategy and network access</span>
-          <span class="lead-line">to accelerate growth for startups, agencies, and corporations.</span>
+          <span class="lead-stack">
+            <span class="lead-line">25+ years of innovative strategy and network access to accelerate growth</span>
+            <span class="lead-line">for startups, agencies, and corporations.</span>
+          </span>
         </p>
       </div>
     </div>
@@ -265,18 +267,26 @@ const audiences = [
   .lead {
     margin: 0;
     display: grid;
-    gap: 0.22rem;
     justify-items: center;
-    max-width: min(46rem, 100%);
+    max-width: min(52rem, 100%);
     font-size: 1rem;
     color: var(--color-gold);
+  }
+
+  /* One connected stepped black shape: longer top bar, shorter bottom */
+  .lead-stack {
+    display: grid;
+    gap: 0;
+    justify-items: center;
+    width: fit-content;
+    max-width: 100%;
   }
 
   .lead-line {
     display: inline-block;
     width: fit-content;
     max-width: 100%;
-    padding: 0.35em 0.7em;
+    padding: 0.28em 0.7em;
     background: #000;
     color: var(--color-gold);
     white-space: nowrap;
@@ -284,7 +294,13 @@ const audiences = [
     -webkit-box-decoration-break: clone;
   }
 
-  @media (max-width: 520px) {
+  .lead-line + .lead-line {
+    /* Collapse residual line-box gap so bars read as one shape */
+    margin-top: -0.08em;
+    padding-top: 0.18em;
+  }
+
+  @media (max-width: 640px) {
     .lead-line {
       white-space: normal;
       text-wrap: balance;
