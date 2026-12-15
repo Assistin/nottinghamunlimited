@@ -4,7 +4,7 @@ export const site = {
   legalName: 'NOTTINGHAM UNLIMITED VENTURES, LLC',
   url: 'https://www.nottinghamunlimited.com',
   description:
-    'Building transformative businesses through patient capital, proven company-building playbooks, and 53 years of innovation expertise. Invest. Build. Scale.',
+    'Building transformative businesses through patient capital, proven company-building playbooks, and 55 years of innovation expertise. Invest. Build. Scale.',
   location: 'Cleveland, OH',
   email: 'quinn@nottinghamunlimited.com',
   connectSubject: 'Inquiry from the NUV Website',
