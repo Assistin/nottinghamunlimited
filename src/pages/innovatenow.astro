@@ -75,10 +75,15 @@ const audiences = [
       />
       <div class="hero-copy reveal reveal-delay-1">
         <h1 class="hero-heading">
-          Strategic innovation advisory + network access for accelerated growth
+          <span class="hero-line">Strategic innovation</span>
+          <span class="hero-line">advisory + network</span>
+          <span class="hero-line">access for accelerated</span>
+          <span class="hero-line">growth</span>
         </h1>
         <p class="lead">
-          25+ years of innovative strategy and network access to accelerate growth for startups, agencies, and corporations.
+          <span class="lead-bar">
+            25+ years of innovative strategy and network access to accelerate growth for startups, agencies, and corporations.
+          </span>
         </p>
       </div>
     </div>
@@ -202,11 +207,11 @@ const audiences = [
   .studio-hero-content {
     position: relative;
     z-index: 1;
-    padding: clamp(1.5rem, 5vh, 3.5rem) 0;
+    padding: clamp(1rem, 3.5vh, 2.5rem) 0;
     display: grid;
     justify-items: center;
-    /* Tighter stack: logo → headline → subcopy (eyebrow removed) */
-    gap: 0.55rem;
+    /* Logo → per-line headline bars → support bar */
+    gap: 0.75rem;
     /* Override .container measure so headline can reach ~2 desktop lines */
     width: min(100% - 2rem, 70rem);
     max-width: none;
@@ -214,41 +219,57 @@ const audiences = [
   }
 
   .studio-logo {
-    /* Match homepage Nottingham Unlimited wordmark size / placement */
-    width: min(100%, 26rem);
-    margin-bottom: 0.2rem;
+    /* Slightly tighter so stacked line-bars + support fit first viewport */
+    width: min(100%, 22rem);
+    margin-bottom: 0;
     filter: drop-shadow(0 10px 28px rgba(0, 0, 0, 0.35));
   }
 
   .hero-copy {
     display: grid;
-    gap: 0.65rem;
+    gap: 0.7rem;
     justify-items: center;
     text-align: center;
     width: min(100%, 62rem);
-    padding: clamp(1rem, 2.5vw, 1.45rem) clamp(1.1rem, 3.5vw, 2rem);
-    background: #000;
-    border: 1px solid rgba(201, 164, 92, 0.22);
   }
 
   .hero-heading {
     margin: 0;
-    /* Keep type size; widen measure so desktop wraps ~2 lines, phone reflows.
-       Avoid text-wrap:balance — it forces 3 equal lines on this copy. */
-    font-size: clamp(1.45rem, 3vw, 2.35rem);
+    display: grid;
+    gap: 0.22rem;
+    justify-items: center;
+    font-size: clamp(1.3rem, 2.7vw, 2.1rem);
     letter-spacing: 0.04em;
     text-transform: uppercase;
     max-width: min(62rem, 100%);
-    line-height: 1.2;
-    text-wrap: pretty;
+    line-height: 1.12;
     color: var(--color-white);
+  }
+
+  .hero-line {
+    display: inline-block;
+    width: fit-content;
+    max-width: 100%;
+    padding: 0.18em 0.5em;
+    background: #000;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
   }
 
   .lead {
     margin: 0;
-    max-width: 40rem;
+    max-width: min(42rem, 100%);
+    font-size: 1rem;
+  }
+
+  .lead-bar {
+    display: inline-block;
+    width: fit-content;
+    max-width: 100%;
+    padding: 0.45em 0.75em;
+    background: #000;
     color: var(--color-warm-grey);
-    font-size: 1.08rem;
+    text-wrap: pretty;
   }
 
   .pillars-heading {
