@@ -8,7 +8,7 @@ import { advisors, partners } from '../data/team';
   title="About"
   description="Backer and Builder — investing in innovative ventures and funds and collaborating with companies for strategic growth. Cleveland-based Nottingham Unlimited Ventures."
 >
-  <PageHero>
+  <PageHero panel="full">
     <p class="eyebrow">About</p>
     <h1 class="section-title">Backer and builder</h1>
     <p class="lead">
@@ -75,8 +75,9 @@ import { advisors, partners } from '../data/team';
 
 <style>
   .lead {
-    max-width: 46rem;
-    font-size: 1.15rem;
+    max-width: none;
+    font-size: clamp(1rem, 1.4vw, 1.08rem);
+    line-height: 1.55;
     color: var(--color-warm-grey);
   }
 
