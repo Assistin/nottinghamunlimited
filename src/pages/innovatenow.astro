@@ -78,12 +78,12 @@ const audiences = [
       />
       <div class="hero-copy reveal reveal-delay-1">
         <h1 class="hero-heading">
-          <span class="hero-line">Strategic innovation advisory + network</span>
-          <span class="hero-line">access for accelerated growth</span>
+          <span class="hero-line">Strategic innovation advisory + network access</span>
+          <span class="hero-line">for accelerated growth</span>
         </h1>
         <p class="lead">
           <span class="lead-stack">
-            <span class="lead-line">25+ years of innovative strategy and network access to accelerate growth</span>
+            <span class="lead-line">25+ years of innovative strategy</span>
             <span class="lead-line">for startups, agencies, and corporations.</span>
           </span>
         </p>
@@ -262,7 +262,8 @@ const audiences = [
     gap: 0.7rem;
     justify-items: center;
     text-align: center;
-    width: min(100%, 62rem);
+    /* Wider than prior 4-line treatment so the long first bar can center */
+    width: min(100%, 70rem);
   }
 
   .hero-heading {
@@ -270,11 +271,11 @@ const audiences = [
     display: grid;
     gap: 0.28rem;
     justify-items: center;
-    /* Two stacked bars — slightly larger than the 4-line treatment */
-    font-size: clamp(0.92rem, 2.7vw + 0.35rem, 2.2rem);
-    letter-spacing: 0.035em;
+    /* Scale down enough for the longer first bar to stay one centered line */
+    font-size: clamp(0.82rem, 1.65vw + 0.45rem, 1.85rem);
+    letter-spacing: 0.03em;
     text-transform: uppercase;
-    max-width: min(100%, 58rem);
+    max-width: min(100%, 68rem);
     line-height: 1.12;
     color: var(--color-white);
   }
@@ -290,7 +291,8 @@ const audiences = [
     -webkit-box-decoration-break: clone;
   }
 
-  @media (max-width: 420px) {
+  /* Wrap before the long first bar can overflow mid-width viewports */
+  @media (max-width: 900px) {
     .hero-line {
       white-space: normal;
       text-wrap: balance;
