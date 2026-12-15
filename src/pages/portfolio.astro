@@ -32,7 +32,9 @@ import { portfolio } from '../data/portfolio';
               target={external ? '_blank' : undefined}
               rel={external ? 'noopener noreferrer' : undefined}
             >
-              <img src={item.image} alt={`${item.name}`} loading="lazy" />
+              <div class="media">
+                <img src={item.image} alt={`${item.name}`} loading="lazy" />
+              </div>
               <div class="body">
                 <div class="top">
                   <h2>{item.name}</h2>
@@ -65,6 +67,8 @@ import { portfolio } from '../data/portfolio';
 
   .portfolio-card {
     display: grid;
+    grid-template-rows: auto 1fr;
+    min-width: 0;
     text-decoration: none;
     color: inherit;
     background: rgba(255, 255, 255, 0.55);
@@ -77,14 +81,28 @@ import { portfolio } from '../data/portfolio';
     box-shadow: 0 16px 36px rgba(12, 11, 10, 0.12);
   }
 
+  /* Source assets are ~16:9 with baked-in title bars; avoid cover crop that clips letters. */
+  .media {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    min-width: 0;
+    aspect-ratio: 16 / 9;
+    background: var(--color-ink);
+    overflow: hidden;
+  }
+
   .portfolio-card img {
     width: 100%;
-    aspect-ratio: 16 / 10;
-    object-fit: cover;
+    height: 100%;
+    max-width: none;
+    object-fit: contain;
+    object-position: center;
   }
 
   .body {
     padding: 1.1rem 1.15rem 1.3rem;
+    min-width: 0;
   }
 
   .top {
