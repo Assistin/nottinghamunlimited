@@ -1,6 +1,14 @@
 ---
-import { nav, mailtoConnect, site } from '../data/site';
+import { isNavGroup, nav, mailtoConnect, site } from '../data/site';
 const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+
+function linkActive(href: string) {
+  return path === href || path.startsWith(`${href}/`);
+}
+
+function groupActive(children: readonly { href: string }[]) {
+  return children.some((child) => linkActive(child.href));
+}
 ---
 
 <header class="site-header">
@@ -21,14 +29,39 @@ const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/'
 
     <nav class="desktop-nav" aria-label="Primary">
       {
-        nav.map((item) => (
-          <a
-            href={item.href}
-            class:list={[{ active: path === item.href || path.startsWith(`${item.href}/`) }]}
-          >
-            {item.label}
-          </a>
-        ))
+        nav.map((item) =>
+          isNavGroup(item) ? (
+            <div class:list={['nav-dropdown', { active: groupActive(item.children) }]}>
+              <button
+                type="button"
+                class="nav-dropdown-trigger"
+                aria-expanded="false"
+                aria-haspopup="true"
+              >
+                {item.label}
+                <span class="nav-caret" aria-hidden="true" />
+              </button>
+              <div class="nav-dropdown-panel" role="menu">
+                {item.children.map((child) => (
+                  <a
+                    href={child.href}
+                    role="menuitem"
+                    class:list={[{ active: linkActive(child.href) }]}
+                  >
+                    {child.label}
+                  </a>
+                ))}
+              </div>
+            </div>
+          ) : (
+            <a
+              href={item.href}
+              class:list={[{ active: linkActive(item.href) }]}
+            >
+              {item.label}
+            </a>
+          ),
+        )
       }
     </nav>
 
@@ -65,9 +98,18 @@ const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/'
   <div id="mobile-nav" class="mobile-nav" hidden>
     <nav aria-label="Mobile">
       {
-        nav.map((item) => (
-          <a href={item.href}>{item.label}</a>
-        ))
+        nav.map((item) =>
+          isNavGroup(item) ? (
+            <div class="mobile-group">
+              <p class="mobile-group-label">{item.label}</p>
+              {item.children.map((child) => (
+                <a href={child.href}>{child.label}</a>
+              ))}
+            </div>
+          ) : (
+            <a href={item.href}>{item.label}</a>
+          ),
+        )
       }
       <a href="/contact">Contact</a>
       <a class="btn btn-gold" href={mailtoConnect()}>Connect</a>
@@ -83,6 +125,43 @@ const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/'
     toggle.setAttribute('aria-expanded', String(!open));
     toggle.setAttribute('aria-label', open ? 'Open menu' : 'Close menu');
     if (panel instanceof HTMLElement) panel.hidden = open;
+  });
+
+  const dropdowns = document.querySelectorAll('.nav-dropdown');
+  dropdowns.forEach((dropdown) => {
+    const trigger = dropdown.querySelector('.nav-dropdown-trigger');
+    if (!(trigger instanceof HTMLButtonElement)) return;
+
+    const setOpen = (open: boolean) => {
+      trigger.setAttribute('aria-expanded', String(open));
+      dropdown.classList.toggle('is-open', open);
+    };
+
+    trigger.addEventListener('click', (event) => {
+      event.stopPropagation();
+      const open = trigger.getAttribute('aria-expanded') === 'true';
+      dropdowns.forEach((other) => {
+        if (other === dropdown) return;
+        other.classList.remove('is-open');
+        other.querySelector('.nav-dropdown-trigger')?.setAttribute('aria-expanded', 'false');
+      });
+      setOpen(!open);
+    });
+  });
+
+  document.addEventListener('click', () => {
+    dropdowns.forEach((dropdown) => {
+      dropdown.classList.remove('is-open');
+      dropdown.querySelector('.nav-dropdown-trigger')?.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    dropdowns.forEach((dropdown) => {
+      dropdown.classList.remove('is-open');
+      dropdown.querySelector('.nav-dropdown-trigger')?.setAttribute('aria-expanded', 'false');
+    });
   });
 </script>
 
@@ -140,21 +219,87 @@ const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/'
 
   .desktop-nav {
     display: none;
+    align-items: center;
     gap: 1.35rem;
   }
 
-  .desktop-nav a {
+  .desktop-nav a,
+  .nav-dropdown-trigger {
     font-family: var(--font-display);
     font-size: 0.72rem;
     letter-spacing: 0.16em;
     text-transform: uppercase;
     text-decoration: none;
     color: var(--color-warm-grey);
+    background: transparent;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
   }
 
   .desktop-nav a:hover,
-  .desktop-nav a.active {
+  .desktop-nav a.active,
+  .nav-dropdown.active .nav-dropdown-trigger,
+  .nav-dropdown-trigger:hover,
+  .nav-dropdown.is-open .nav-dropdown-trigger {
     color: var(--color-gold-bright);
+  }
+
+  .nav-dropdown {
+    position: relative;
+  }
+
+  .nav-dropdown-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .nav-caret {
+    width: 0.35rem;
+    height: 0.35rem;
+    border-right: 1px solid currentColor;
+    border-bottom: 1px solid currentColor;
+    transform: rotate(45deg) translateY(-1px);
+    opacity: 0.85;
+  }
+
+  .nav-dropdown-panel {
+    position: absolute;
+    top: calc(100% + 0.85rem);
+    left: 50%;
+    transform: translateX(-50%) translateY(-4px);
+    min-width: 8.5rem;
+    display: grid;
+    gap: 0.15rem;
+    padding: 0.55rem;
+    background: rgba(18, 16, 15, 0.96);
+    border: 1px solid rgba(201, 164, 92, 0.28);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 160ms var(--ease), transform 160ms var(--ease), visibility 160ms;
+  }
+
+  .nav-dropdown.is-open .nav-dropdown-panel,
+  .nav-dropdown:focus-within .nav-dropdown-panel {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .nav-dropdown-panel a {
+    display: block;
+    padding: 0.55rem 0.7rem;
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  .nav-dropdown-panel a:hover,
+  .nav-dropdown-panel a.active {
+    color: var(--color-gold-bright);
+    background: rgba(201, 164, 92, 0.08);
   }
 
   .header-actions {
@@ -237,6 +382,24 @@ const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/'
     text-transform: uppercase;
     text-decoration: none;
     font-size: 0.9rem;
+  }
+
+  .mobile-group {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .mobile-group-label {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-gold);
+  }
+
+  .mobile-group a {
+    padding-left: 0.35rem;
   }
 
   @media (min-width: 920px) {

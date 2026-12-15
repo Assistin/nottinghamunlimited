@@ -28,7 +28,7 @@ npx wrangler pages deploy dist --project-name=nottinghamunlimited
 `public/_headers` ships:
 
 - HSTS
-- CSP (tight; fonts from Google Fonts; no third-party scripts by default)
+- CSP (tight; fonts from Google Fonts; Spotify embeds via `frame-src https://open.spotify.com`; no third-party scripts by default)
 - `X-Frame-Options: DENY` / `frame-ancestors 'none'`
 - `nosniff`, Referrer-Policy, Permissions-Policy
 
