@@ -1,8 +1,11 @@
+import { authors } from './authors';
+
 export type Person = {
   name: string;
   role: string;
   image: string;
   linkedin: string;
+  x?: string;
   bio?: string;
 };
 
@@ -11,21 +14,22 @@ export const partners: Person[] = [
     name: 'John Nottingham',
     role: 'Managing Partner',
     image: '/images/team/john.png',
-    linkedin: 'https://www.linkedin.com/in/john-nottingham-a359a9a/',
+    linkedin: authors['John Nottingham'].linkedin,
     bio: 'Co-founder focused on company-building, product innovation, and long-horizon venture partnerships.',
   },
   {
     name: 'Bill Nottingham',
     role: 'Managing Partner',
     image: '/images/team/bill.png',
-    linkedin: 'https://www.linkedin.com/in/billnottingham-innovate007/',
+    linkedin: authors['Bill Nottingham'].linkedin,
+    x: authors['Bill Nottingham'].x,
     bio: 'Co-founder bridging design, commercialization, and strategic capital for category-defining teams.',
   },
   {
     name: 'Alison Nottingham',
     role: 'Managing Partner',
     image: '/images/team/alison.png',
-    linkedin: 'https://www.linkedin.com/in/alison-nottingham-a1081611/',
+    linkedin: authors['Alison Nottingham'].linkedin,
     bio: 'Partner advancing portfolio storytelling, applied innovation research, and founder relationships.',
   },
 ];

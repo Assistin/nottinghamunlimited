@@ -37,9 +37,16 @@ import { advisors, partners } from '../data/team';
                 <h3>{person.name}</h3>
                 <p class="role">{person.role}</p>
                 {person.bio && <p class="bio">{person.bio}</p>}
-                <a class="btn" href={person.linkedin} target="_blank" rel="noopener noreferrer" style="border-color: var(--color-ink); color: var(--color-ink)">
-                  LinkedIn
-                </a>
+                <div class="social-row">
+                  <a class="btn" href={person.linkedin} target="_blank" rel="noopener noreferrer" style="border-color: var(--color-ink); color: var(--color-ink)">
+                    LinkedIn
+                  </a>
+                  {person.x && (
+                    <a class="btn" href={person.x} target="_blank" rel="noopener noreferrer" style="border-color: var(--color-ink); color: var(--color-ink)">
+                      X
+                    </a>
+                  )}
+                </div>
               </div>
             </article>
           ))
@@ -132,6 +139,12 @@ import { advisors, partners } from '../data/team';
   .bio {
     margin: 0 0 1rem;
     color: #4f4a43;
+  }
+
+  .social-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
   }
 
   .compact a {
