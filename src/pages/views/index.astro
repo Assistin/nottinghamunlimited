@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
 import { authorLinkedIn } from '../../data/authors';
 
 const posts = (await getCollection('views')).sort(
@@ -13,15 +14,13 @@ const posts = (await getCollection('views')).sort(
   description="Original written content from the Partners at Nottingham Unlimited Ventures."
   ogImage="/images/og/views-social.png"
 >
-  <section class="page-hero">
-    <div class="container">
-      <p class="eyebrow">Thought leadership</p>
-      <h1 class="section-title">Views</h1>
-      <p class="section-lead" style="color: var(--color-warm-grey)">
-        Original written content from the partners at our firm.
-      </p>
-    </div>
-  </section>
+  <PageHero>
+    <p class="eyebrow">Thought leadership</p>
+    <h1 class="section-title">Views</h1>
+    <p class="section-lead" style="color: var(--color-warm-grey)">
+      Original written content from the partners at our firm.
+    </p>
+  </PageHero>
 
   <section class="section section-light" style="padding-top: 1.5rem">
     <div class="container">
@@ -73,10 +72,6 @@ const posts = (await getCollection('views')).sort(
 </BaseLayout>
 
 <style>
-  .page-hero {
-    padding: 4.5rem 0 1rem;
-  }
-
   .post-grid {
     list-style: none;
     margin: 0;

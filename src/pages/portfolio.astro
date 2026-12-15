@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
 import { portfolio } from '../data/portfolio';
 ---
 
@@ -7,16 +8,14 @@ import { portfolio } from '../data/portfolio';
   title="Portfolio"
   description="Backer — investing in innovative ventures and funds across breakthrough technology, med tech, e-mobility, and digital assets."
 >
-  <section class="page-hero">
-    <div class="container">
-      <p class="eyebrow">Portfolio</p>
-      <h1 class="section-title">Our portfolio</h1>
-      <p class="section-lead" style="color: var(--color-warm-grey)">
-        Breakthrough technology · Med tech · e-Mobility · Digital assets. Each company includes sector,
-        thesis, and status — with outbound links preserved.
-      </p>
-    </div>
-  </section>
+  <PageHero>
+    <p class="eyebrow">Portfolio</p>
+    <h1 class="section-title">Our portfolio</h1>
+    <p class="section-lead" style="color: var(--color-warm-grey)">
+      Breakthrough technology · Med tech · e-Mobility · Digital assets. Each company includes sector,
+      thesis, and status — with outbound links preserved.
+    </p>
+  </PageHero>
 
   <section class="section section-light" style="padding-top: 2rem">
     <div class="container">
@@ -56,10 +55,6 @@ import { portfolio } from '../data/portfolio';
 </BaseLayout>
 
 <style>
-  .page-hero {
-    padding: 4.5rem 0 1rem;
-  }
-
   .portfolio-grid {
     display: grid;
     gap: 1.25rem;
