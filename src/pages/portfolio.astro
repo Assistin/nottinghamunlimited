@@ -8,10 +8,10 @@ import { portfolio } from '../data/portfolio';
   title="Portfolio"
   description="Backer — investing in innovative ventures and funds across breakthrough technology, med tech, e-mobility, and digital assets."
 >
-  <PageHero>
+  <PageHero panel="full">
     <p class="eyebrow">Portfolio</p>
     <h1 class="section-title">Our portfolio</h1>
-    <p class="section-lead" style="color: var(--color-warm-grey)">
+    <p class="section-lead portfolio-hero-lead">
       Breakthrough technology · Med tech · e-Mobility · Digital assets. Each company includes sector,
       thesis, and status — with outbound links preserved.
     </p>
@@ -55,6 +55,11 @@ import { portfolio } from '../data/portfolio';
 </BaseLayout>
 
 <style>
+  .portfolio-hero-lead {
+    max-width: none;
+    color: var(--color-warm-grey);
+  }
+
   .portfolio-grid {
     display: grid;
     gap: 1.25rem;

@@ -2,7 +2,17 @@
 /**
  * Compact page title header with the home gold-nodes video behind copy.
  * Text sits on a semi-transparent black panel for readability.
+ *
+ * panel:
+ * - default: ~46rem reading measure
+ * - wide: wider measure (fewer stacked lines on About)
+ * - full: match .container width (align with gallery grids)
  */
+type Props = {
+  panel?: 'default' | 'wide' | 'full';
+};
+
+const { panel = 'default' } = Astro.props;
 ---
 
 <section class="page-hero">
@@ -22,7 +32,7 @@
     <div class="page-hero-veil"></div>
   </div>
   <div class="container page-hero-inner">
-    <div class="page-hero-panel">
+    <div class:list={['page-hero-panel', `panel-${panel}`]}>
       <slot />
     </div>
   </div>
@@ -66,9 +76,17 @@
 
   .page-hero-panel {
     width: min(100%, 46rem);
-    padding: clamp(1.15rem, 3vw, 1.65rem) clamp(1.1rem, 3.5vw, 1.75rem);
+    padding: clamp(1rem, 2.8vw, 1.65rem) clamp(0.85rem, 2.5vw, 1.75rem);
     background: rgba(0, 0, 0, 0.62);
     border: 1px solid rgba(201, 164, 92, 0.22);
+  }
+
+  .page-hero-panel.panel-wide {
+    width: min(100%, 58rem);
+  }
+
+  .page-hero-panel.panel-full {
+    width: 100%;
   }
 
   .page-hero-panel :global(.section-lead),
@@ -77,6 +95,6 @@
   }
 
   .page-hero-panel :global(.lead + .lead) {
-    margin-top: 0.85rem;
+    margin-top: 0.65rem;
   }
 </style>
