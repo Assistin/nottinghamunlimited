@@ -3,46 +3,86 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import { mailtoConnect, site } from '../data/site';
 import {
+  episodeHeading,
+  episodeMeta,
   episodes,
   podcast,
   spotifyEpisodeEmbed,
+  spotifyEpisodeUrl,
   spotifyShowEmbed,
 } from '../data/podcast';
 
 const featured = episodes[0];
 const rest = episodes.slice(1);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'PodcastSeries',
+  name: podcast.name,
+  description: podcast.description,
+  url: new URL('/listen', site.url).toString(),
+  image: new URL(podcast.ogImage, site.url).toString(),
+  author: {
+    '@type': 'Person',
+    name: podcast.host,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: site.name,
+    url: site.url,
+  },
+  webFeed: podcast.platforms.find((p) => p.label === 'Spotify')?.href,
+  numberOfEpisodes: episodes.length,
+  episode: episodes.map((episode) => ({
+    '@type': 'PodcastEpisode',
+    name: `${episodeMeta(episode)} · ${episode.guest}`,
+    description: episode.description,
+    url: spotifyEpisodeUrl(episode.spotifyEpisodeId),
+    episodeNumber: episode.episode,
+    image: episode.image,
+  })),
+};
 ---
 
 <BaseLayout
   title={`${podcast.name} | Listen`}
   description={podcast.description}
-  ogImage="/images/og/views-social.png"
+  ogImage={podcast.ogImage}
   canonicalPath="/listen"
 >
+  <script
+    slot="head"
+    type="application/ld+json"
+    is:inline
+    set:html={JSON.stringify(jsonLd)}
+  />
+
   <PageHero>
     <p class="eyebrow">Views · Listen</p>
     <h1 class="section-title">{podcast.name}</h1>
     <p class="section-lead" style="color: var(--color-warm-grey)">
       {podcast.tagline}. Hosted by {podcast.host}.
     </p>
+    <nav class="hero-jump" aria-label="On this page">
+      <a href="#platforms">Platforms</a>
+      <a href="#latest">Latest</a>
+      <a href="#episodes">Season 1</a>
+      <a href="#guest">Be a guest</a>
+    </nav>
   </PageHero>
 
-  <section class="section section-dark listen-intro">
+  <section class="section section-dark listen-intro" id="platforms">
     <div class="container intro-grid">
-      <div>
+      <div class="reveal">
         <h2 class="section-title">Listen in</h2>
         <p>
           Short conversations with founders, operators, and innovation leaders —
-          migrated into Nottingham Unlimited from Keeping Innovation Alive.
+          real stories on how to keep innovation alive in your organization.
         </p>
         <p class="muted">
-          Season 1 episodes embed from Spotify. Full show pages and archive polish
-          remain on a follow-up pass; the original catalog still lives at
-          {' '}
-          <a href={podcast.sourceSite} target="_blank" rel="noopener noreferrer">
-            keepinnoalive.com
-          </a>.
+          Season 1 is sixteen episodes. Play below, or open your preferred app.
         </p>
+        <p class="platforms-label">Listen on</p>
         <ul class="platforms" aria-label="Podcast platforms">
           {
             podcast.platforms.map((platform) => (
@@ -55,7 +95,7 @@ const rest = episodes.slice(1);
           }
         </ul>
       </div>
-      <div class="embed-shell">
+      <div class="embed-shell reveal reveal-delay-1">
         <iframe
           title={`${podcast.name} on Spotify`}
           src={spotifyShowEmbed()}
@@ -70,93 +110,185 @@ const rest = episodes.slice(1);
 
   {
     featured && (
-      <section class="section section-light featured">
-        <div class="container">
-          <p class="eyebrow dark">Latest episode</p>
-          <h2 class="section-title dark">
-            Episode {featured.episode} · {featured.guest}
-          </h2>
-          <p class="featured-copy">{featured.description}</p>
-          <div class="embed-shell light">
-            <iframe
-              title={`${featured.title} — ${featured.guest}`}
-              src={spotifyEpisodeEmbed(featured.spotifyEpisodeId)}
-              width="100%"
-              height="232"
-              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-              loading="lazy"
-            ></iframe>
+      <section class="section section-light featured" id="latest">
+        <div class="container featured-grid">
+          {featured.image && (
+            <div class="featured-art reveal">
+              <img
+                src={featured.image}
+                alt=""
+                width="640"
+                height="640"
+                loading="eager"
+                decoding="async"
+              />
+            </div>
+          )}
+          <div class="featured-body reveal reveal-delay-1">
+            <p class="eyebrow dark">Latest episode</p>
+            <h2 class="section-title dark">{episodeHeading(featured)}</h2>
+            <p class="featured-meta">{episodeMeta(featured)} · Season 1</p>
+            <p class="featured-copy">{featured.description}</p>
+            <div class="featured-actions">
+              <a
+                class="btn btn-gold"
+                href={spotifyEpisodeUrl(featured.spotifyEpisodeId)}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Open in Spotify
+              </a>
+              <a
+                class="notes-link"
+                href={`${podcast.sourceSite}${featured.sourcePath}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Episode notes
+              </a>
+            </div>
+            <div class="embed-shell light">
+              <iframe
+                title={`${episodeMeta(featured)} — ${featured.guest}`}
+                src={spotifyEpisodeEmbed(featured.spotifyEpisodeId)}
+                width="100%"
+                height="232"
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                loading="lazy"
+              ></iframe>
+            </div>
           </div>
         </div>
       </section>
     )
   }
 
-  <section class="section section-dark episodes">
+  <section class="section section-dark episodes" id="episodes">
     <div class="container">
       <h2 class="section-title">Season 1</h2>
       <p class="section-lead muted">
-        All sixteen episodes, newest first. Open an episode embed or jump to the
-        original write-up.
+        All sixteen episodes, newest first. Expand an episode to play the Spotify
+        embed, or jump straight to the app.
       </p>
       <ul class="episode-list">
         {
           rest.map((episode) => (
             <li>
               <article class="episode-card">
+                {episode.image && (
+                  <div class="episode-art">
+                    <img
+                      src={episode.image}
+                      alt=""
+                      width="240"
+                      height="240"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                )}
                 <div class="episode-copy">
                   <p class="meta">
-                    Episode {episode.episode}
+                    {episodeMeta(episode)}
                     <span aria-hidden="true"> · </span>
-                    {episode.guest}
+                    Season 1
                   </p>
-                  <h3>{episode.title}</h3>
+                  <h3>{episodeHeading(episode)}</h3>
                   <p>{episode.description}</p>
-                  <a
-                    class="source-link"
-                    href={`${podcast.sourceSite}${episode.sourcePath}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Original episode notes
-                  </a>
-                </div>
-                <div class="embed-shell compact">
-                  <iframe
-                    title={`${episode.title} — ${episode.guest}`}
-                    src={spotifyEpisodeEmbed(episode.spotifyEpisodeId)}
-                    width="100%"
-                    height="152"
-                    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-                    loading="lazy"
-                  ></iframe>
+                  <div class="episode-links">
+                    <a
+                      class="source-link"
+                      href={spotifyEpisodeUrl(episode.spotifyEpisodeId)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Open in Spotify
+                    </a>
+                    <a
+                      class="source-link"
+                      href={`${podcast.sourceSite}${episode.sourcePath}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Episode notes
+                    </a>
+                  </div>
+                  <details class="play-panel">
+                    <summary>Play embed</summary>
+                    <div class="embed-shell compact">
+                      <iframe
+                        title={`${episodeMeta(episode)} — ${episode.guest}`}
+                        data-src={spotifyEpisodeEmbed(episode.spotifyEpisodeId)}
+                        width="100%"
+                        height="152"
+                        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                        loading="lazy"
+                      ></iframe>
+                    </div>
+                  </details>
                 </div>
               </article>
             </li>
           ))
         }
       </ul>
+      <p class="archive-note muted">
+        Longer episode write-ups still live on
+        {' '}
+        <a href={podcast.sourceSite} target="_blank" rel="noopener noreferrer">
+          keepinnoalive.com
+        </a>
+        {' '}
+        for now. Show contact on this site:
+        {' '}
+        <a href={`mailto:${site.email}`}>{site.email}</a>.
+      </p>
     </div>
   </section>
 
-  <section class="section section-light guest">
+  <section class="section section-light guest" id="guest">
     <div class="container guest-panel">
       <h2 class="section-title dark">Guest or recommend someone</h2>
       <p>
-        Interested in being a guest, or have someone to recommend? Email
-        {' '}
-        <a href={`mailto:${site.email}`}>{site.email}</a>
-        {' '}
-        — no web form.
+        Interested in being a guest, or know someone who should be on the show?
+        Email Quinn — no web form.
       </p>
-      <a class="btn btn-gold" href={mailtoConnect('Podcast guest inquiry')}>
-        Email about the podcast
-      </a>
+      <div class="guest-actions">
+        <a class="btn btn-gold" href={mailtoConnect('Podcast guest inquiry')}>
+          Be a guest
+        </a>
+        <a
+          class="btn btn-outline-dark"
+          href={mailtoConnect('Podcast guest recommendation')}
+        >
+          Recommend someone
+        </a>
+      </div>
     </div>
   </section>
 </BaseLayout>
 
 <style>
+  .hero-jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem 1.1rem;
+    margin-top: 1.1rem;
+  }
+
+  .hero-jump a {
+    font-family: var(--font-display);
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--color-warm-grey);
+  }
+
+  .hero-jump a:hover {
+    color: var(--color-gold-bright);
+  }
+
   .listen-intro {
     padding-top: 1.5rem;
   }
@@ -177,17 +309,34 @@ const rest = episodes.slice(1);
 
   .muted a,
   .source-link,
-  .guest-panel a:not(.btn) {
+  .notes-link,
+  .guest-panel a:not(.btn),
+  .archive-note a {
     color: var(--color-gold-bright);
+  }
+
+  .platforms-label {
+    margin: 1.35rem 0 0.55rem !important;
+    font-family: var(--font-display);
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-gold) !important;
   }
 
   .platforms {
     list-style: none;
-    margin: 1.35rem 0 0;
+    margin: 0;
     padding: 0;
     display: flex;
     flex-wrap: wrap;
-    gap: 0.65rem 1rem;
+    gap: 0.55rem 0.35rem;
+  }
+
+  .platforms li:not(:last-child)::after {
+    content: '·';
+    margin-left: 0.35rem;
+    color: rgba(201, 164, 92, 0.45);
   }
 
   .platforms a {
@@ -222,6 +371,23 @@ const rest = episodes.slice(1);
     border-radius: 12px;
   }
 
+  .featured-grid {
+    display: grid;
+    gap: 1.75rem;
+  }
+
+  .featured-art {
+    overflow: hidden;
+    border: 1px solid rgba(12, 11, 10, 0.1);
+    background: rgba(12, 11, 10, 0.04);
+  }
+
+  .featured-art img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+
   .featured .section-title.dark,
   .guest .section-title.dark,
   .eyebrow.dark {
@@ -232,10 +398,36 @@ const rest = episodes.slice(1);
     color: var(--color-gold-dim);
   }
 
+  .featured-meta {
+    margin: -0.65rem 0 1rem;
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-gold-dim);
+  }
+
   .featured-copy {
-    max-width: 46rem;
+    max-width: 42rem;
     color: #4f4a43;
-    margin: 0 0 1.25rem;
+    margin: 0 0 1.15rem;
+  }
+
+  .featured-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem 1.25rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .notes-link {
+    font-family: var(--font-display);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--color-gold-dim);
   }
 
   .episode-list {
@@ -254,6 +446,19 @@ const rest = episodes.slice(1);
     background: rgba(255, 255, 255, 0.03);
   }
 
+  .episode-art {
+    overflow: hidden;
+    border: 1px solid rgba(201, 164, 92, 0.16);
+    background: rgba(0, 0, 0, 0.25);
+    max-width: 8.5rem;
+  }
+
+  .episode-art img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+
   .meta {
     margin: 0 0 0.4rem;
     font-family: var(--font-display);
@@ -265,7 +470,7 @@ const rest = episodes.slice(1);
 
   .episode-copy h3 {
     margin: 0 0 0.55rem;
-    font-size: 1.05rem;
+    font-size: 1.15rem;
     text-transform: none;
     letter-spacing: 0.02em;
   }
@@ -273,6 +478,13 @@ const rest = episodes.slice(1);
   .episode-copy p {
     margin: 0 0 0.75rem;
     color: var(--color-warm-grey);
+  }
+
+  .episode-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.15rem;
+    margin-bottom: 0.85rem;
   }
 
   .source-link {
@@ -283,13 +495,71 @@ const rest = episodes.slice(1);
     text-decoration: none;
   }
 
-  .guest-panel {
+  .play-panel {
+    margin: 0;
+  }
+
+  .play-panel summary {
+    cursor: pointer;
+    font-family: var(--font-display);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-warm-grey);
+    list-style: none;
+  }
+
+  .play-panel summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .play-panel summary::before {
+    content: '+ ';
+    color: var(--color-gold);
+  }
+
+  .play-panel[open] summary::before {
+    content: '– ';
+  }
+
+  .play-panel summary:hover {
+    color: var(--color-gold-bright);
+  }
+
+  .play-panel .embed-shell {
+    margin-top: 0.85rem;
+  }
+
+  .archive-note {
+    margin: 2rem 0 0;
     max-width: 40rem;
+    font-size: 0.92rem;
+  }
+
+  .guest-panel {
+    max-width: 42rem;
   }
 
   .guest-panel p {
     color: #4f4a43;
     margin: 0 0 1.25rem;
+  }
+
+  .guest-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+  }
+
+  .btn-outline-dark {
+    border-color: rgba(12, 11, 10, 0.35);
+    color: var(--color-ink);
+  }
+
+  .btn-outline-dark:hover {
+    background: var(--color-ink);
+    color: var(--color-white);
+    border-color: var(--color-ink);
   }
 
   @media (min-width: 900px) {
@@ -298,9 +568,30 @@ const rest = episodes.slice(1);
       align-items: start;
     }
 
-    .episode-card {
-      grid-template-columns: minmax(0, 1.15fr) minmax(16rem, 20rem);
+    .featured-grid {
+      grid-template-columns: minmax(12rem, 18rem) minmax(0, 1fr);
       align-items: start;
+    }
+
+    .episode-card {
+      grid-template-columns: 7.5rem minmax(0, 1fr);
+      align-items: start;
+    }
+
+    .episode-art {
+      max-width: none;
     }
   }
 </style>
+
+<script>
+  document.querySelectorAll<HTMLDetailsElement>('details.play-panel').forEach((panel) => {
+    panel.addEventListener('toggle', () => {
+      if (!panel.open) return;
+      const iframe = panel.querySelector<HTMLIFrameElement>('iframe[data-src]');
+      if (!iframe || iframe.getAttribute('src')) return;
+      const src = iframe.dataset.src;
+      if (src) iframe.src = src;
+    });
+  });
+</script>
