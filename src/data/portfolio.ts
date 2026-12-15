@@ -81,14 +81,6 @@ export const portfolio: PortfolioItem[] = [
     status: 'Active',
   },
   {
-    name: 'ONS SPAC',
-    href: 'https://www.marketwatch.com/investing/stock/ons.ut',
-    image: '/images/portfolio/ons-spac.png',
-    sectors: ['SPAC'],
-    thesis: 'Public-market vehicle supporting transformative company formation and growth.',
-    status: 'Active',
-  },
-  {
     name: 'Midas Healthcare Solutions',
     href: 'https://midashs.com',
     image: '/images/portfolio/midas.png',
