@@ -30,7 +30,7 @@ export const partners: Person[] = [
     role: 'Managing Partner',
     image: '/images/team/alison.png',
     linkedin: authors['Alison Nottingham'].linkedin,
-    bio: 'Partner advancing portfolio storytelling, applied innovation research, and founder relationships.',
+    bio: 'Co-founder advancing portfolio storytelling, applied innovation research, and founder relationships.',
   },
 ];
 
