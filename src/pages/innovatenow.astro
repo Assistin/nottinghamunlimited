@@ -62,6 +62,7 @@ const audiences = [
         playsinline
         preload="metadata"
         poster="/images/innovatenow/horiz-blur-bw-poster.jpg"
+        data-playback-rate="0.5"
       >
         <source src="/images/innovatenow/horiz-blur-bw.mp4" type="video/mp4" />
       </video>
@@ -170,8 +171,12 @@ const audiences = [
 <style>
   .studio-hero {
     position: relative;
-    /* Full first-screen height so Three Pillars starts below the fold */
-    min-height: calc(100svh - var(--header-h));
+    /*
+      Shorter than first-screen so “Three pillars…” peeks into a typical
+      desktop viewport (headline line only — not pillar logos). Reserve
+      ~8rem for pillars section padding + readable headline.
+    */
+    min-height: calc(100svh - var(--header-h) - 8rem);
     margin-top: 0;
     display: grid;
     place-items: center;
