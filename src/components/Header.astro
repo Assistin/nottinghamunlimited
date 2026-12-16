@@ -41,11 +41,16 @@ function groupActive(children: readonly { href: string }[]) {
                 {item.label}
                 <span class="nav-caret" aria-hidden="true" />
               </button>
-              <div class="nav-dropdown-panel" role="menu">
+              <div
+                class="nav-dropdown-panel"
+                role="menu"
+                data-nav-panel={item.label.toLowerCase()}
+              >
                 {item.children.map((child) => (
                   <a
                     href={child.href}
                     role="menuitem"
+                    data-nav-item={child.label.toLowerCase()}
                     class:list={[{ active: linkActive(child.href) }]}
                   >
                     {child.label}
@@ -100,10 +105,12 @@ function groupActive(children: readonly { href: string }[]) {
       {
         nav.map((item) =>
           isNavGroup(item) ? (
-            <div class="mobile-group">
+            <div class="mobile-group" data-nav-panel={item.label.toLowerCase()}>
               <p class="mobile-group-label">{item.label}</p>
               {item.children.map((child) => (
-                <a href={child.href}>{child.label}</a>
+                <a href={child.href} data-nav-item={child.label.toLowerCase()}>
+                  {child.label}
+                </a>
               ))}
             </div>
           ) : (
@@ -173,6 +180,8 @@ function groupActive(children: readonly { href: string }[]) {
     backdrop-filter: blur(14px);
     background: rgba(12, 11, 10, 0.82);
     border-bottom: 1px solid rgba(201, 164, 92, 0.18);
+    /* Keep Views dropdown (Read + Listen) from being clipped */
+    overflow: visible;
   }
 
   .header-inner {
@@ -181,6 +190,7 @@ function groupActive(children: readonly { href: string }[]) {
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
+    overflow: visible;
   }
 
   .brand {
@@ -221,6 +231,7 @@ function groupActive(children: readonly { href: string }[]) {
     display: none;
     align-items: center;
     gap: 1.35rem;
+    overflow: visible;
   }
 
   .desktop-nav a,
@@ -247,6 +258,7 @@ function groupActive(children: readonly { href: string }[]) {
 
   .nav-dropdown {
     position: relative;
+    overflow: visible;
   }
 
   .nav-dropdown-trigger {
@@ -268,20 +280,24 @@ function groupActive(children: readonly { href: string }[]) {
     position: absolute;
     top: calc(100% + 0.85rem);
     left: 50%;
+    z-index: 60;
     transform: translateX(-50%) translateY(-4px);
-    min-width: 8.5rem;
+    min-width: 9.5rem;
     display: grid;
-    gap: 0.15rem;
-    padding: 0.55rem;
-    background: rgba(18, 16, 15, 0.96);
+    grid-auto-rows: minmax(2.25rem, auto);
+    gap: 0.1rem;
+    padding: 0.5rem;
+    background: rgba(18, 16, 15, 0.98);
     border: 1px solid rgba(201, 164, 92, 0.28);
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
+    overflow: visible;
     transition: opacity 160ms var(--ease), transform 160ms var(--ease), visibility 160ms;
   }
 
   .nav-dropdown.is-open .nav-dropdown-panel,
+  .nav-dropdown:hover .nav-dropdown-panel,
   .nav-dropdown:focus-within .nav-dropdown-panel {
     opacity: 1;
     visibility: visible;
