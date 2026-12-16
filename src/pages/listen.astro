@@ -107,6 +107,22 @@ const jsonLd = {
         </div>
       </div>
       <div class="platforms-carousel" id="platforms" aria-label="Listen and subscribe">
+        <button
+          type="button"
+          class="platforms-arrow platforms-arrow-prev"
+          aria-label="Show previous platforms"
+        >
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+            <path
+              d="M14.5 5.5 8 12l6.5 6.5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            ></path>
+          </svg>
+        </button>
         <div class="platforms-track reveal reveal-delay-3" tabindex="0">
           {
             podcast.platforms.map((platform) => (
@@ -129,6 +145,22 @@ const jsonLd = {
             ))
           }
         </div>
+        <button
+          type="button"
+          class="platforms-arrow platforms-arrow-next"
+          aria-label="Show next platforms"
+        >
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+            <path
+              d="M9.5 5.5 16 12l-6.5 6.5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            ></path>
+          </svg>
+        </button>
       </div>
     </section>
 
@@ -369,6 +401,11 @@ const jsonLd = {
     top: calc(37% + (min(22rem, 100vw - 2rem) * 2619 / 2500 * 0.5) + 1.35rem);
     /* Clear platform rail; rail hangs slightly into Listen in over video */
     padding: 0 0 clamp(5.5rem, 13vh, 7rem);
+    /*
+      Padding extends over the platform rail — pass clicks through so
+      arrows/badges stay usable on narrow phones; re-enable on CTA only.
+    */
+    pointer-events: none;
   }
 
   .listen-tagline {
@@ -408,6 +445,16 @@ const jsonLd = {
       /* Hang further into Listen in so CTA clears badges */
       bottom: clamp(-2.75rem, -5vh, -1.75rem);
     }
+
+    .platforms-arrow {
+      width: 2.65rem;
+      height: 2.65rem;
+    }
+
+    .platforms-arrow svg {
+      width: 22px;
+      height: 22px;
+    }
   }
 
   .platforms-cta-wrap {
@@ -417,6 +464,7 @@ const jsonLd = {
     justify-content: center;
     /* Room for idle glow + hover lift under tagline */
     padding: 0.35rem 1.25rem 0.25rem;
+    pointer-events: auto;
   }
 
   /* White skinny rectangular box — square corners, filled white bar */
@@ -456,6 +504,7 @@ const jsonLd = {
   /*
     Platform rail — sits on the lower video frame (not a post-hero black
     band). Transparent so the sizzle shows through/around badges.
+    Side arrows flank the centered track (no gray card chrome).
   */
   .platforms-carousel {
     position: absolute;
@@ -466,14 +515,19 @@ const jsonLd = {
     bottom: clamp(-1.75rem, -3.5vh, -0.85rem);
     margin: 0;
     background: transparent;
-    padding: 0;
+    padding: 0 0.2rem;
     overflow: visible;
     scroll-margin-top: var(--header-h);
+    display: flex;
+    align-items: center;
+    gap: 0.1rem;
     /* Empty rail chrome mustn’t steal clicks from Listen & Subscribe */
     pointer-events: none;
   }
 
   .platforms-track {
+    flex: 1 1 auto;
+    min-width: 0;
     display: flex;
     /* Center when it fits; fall back to start when overflowing so Spotify isn’t clipped */
     justify-content: center;
@@ -482,19 +536,71 @@ const jsonLd = {
     gap: clamp(0.65rem, 1.6vw, 1.15rem);
     overflow-x: auto;
     overscroll-behavior-x: contain;
+    /* Proximity only — mandatory snap fought arrow scrollTo steps */
     scroll-snap-type: x proximity;
-    scroll-padding-inline: 1.25rem;
+    scroll-padding-inline: 0.75rem;
     /* Extra vertical pad so hover lift + glow aren’t clipped */
-    padding: 0.7rem 1.25rem 0.55rem;
+    padding: 0.7rem 0.5rem 0.55rem;
     -webkit-overflow-scrolling: touch;
-    scrollbar-width: thin;
-    scrollbar-color: rgba(255, 255, 255, 0.35) transparent;
+    scrollbar-width: none;
     pointer-events: auto;
+  }
+
+  .platforms-track::-webkit-scrollbar {
+    display: none;
   }
 
   .platforms-track:focus-visible {
     outline: 2px solid rgba(255, 255, 255, 0.45);
     outline-offset: -4px;
+  }
+
+  /* Clear chevrons — white glow / hover rise, matching CTA + badges.
+     No .reveal class: fill-mode:both would lock transform and kill hover rise. */
+  .platforms-arrow {
+    flex: 0 0 auto;
+    position: relative;
+    z-index: 4;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.85rem;
+    height: 2.85rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+    pointer-events: auto;
+    -webkit-tap-highlight-color: transparent;
+    /* Soft white presence at rest — readable on video */
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.55))
+      drop-shadow(0 0 22px rgba(255, 255, 255, 0.28));
+    transition:
+      transform 0.28s ease,
+      filter 0.28s ease,
+      opacity 0.28s ease;
+  }
+
+  .platforms-arrow:hover {
+    transform: translateY(-3px);
+    filter: drop-shadow(0 0 14px rgba(255, 255, 255, 0.78))
+      drop-shadow(0 0 30px rgba(255, 255, 255, 0.4));
+  }
+
+  .platforms-arrow:focus-visible {
+    outline: 2px solid rgba(255, 255, 255, 0.7);
+    outline-offset: 3px;
+  }
+
+  .platforms-arrow:active {
+    transform: translateY(-1px);
+  }
+
+  .platforms-arrow svg {
+    display: block;
   }
 
   /* No gray card chrome — only the white-outlined listen-on art */
@@ -899,3 +1005,44 @@ const jsonLd = {
     }
   }
 </style>
+
+<script>
+  const carousel = document.getElementById('platforms');
+  const track = carousel?.querySelector<HTMLElement>('.platforms-track');
+  const prevBtn = carousel?.querySelector<HTMLButtonElement>('.platforms-arrow-prev');
+  const nextBtn = carousel?.querySelector<HTMLButtonElement>('.platforms-arrow-next');
+
+  if (track && prevBtn && nextBtn) {
+    const links = () => Array.from(track.querySelectorAll<HTMLElement>('.platform-link'));
+
+    /*
+      Rotate the badge order in the DOM so each click advances one platform
+      even when most badges already fit (desktop scroll range is only ~2 steps).
+      Keep scroll pinned to the start so the new “first” badges stay in view.
+    */
+    const cycle = (direction: 1 | -1) => {
+      const items = links();
+      if (items.length < 2) return;
+
+      if (direction > 0) {
+        track.appendChild(items[0]);
+      } else {
+        track.insertBefore(items[items.length - 1], items[0]);
+      }
+      track.scrollLeft = 0;
+    };
+
+    prevBtn.addEventListener('click', () => cycle(-1));
+    nextBtn.addEventListener('click', () => cycle(1));
+
+    track.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        cycle(-1);
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        cycle(1);
+      }
+    });
+  }
+</script>
