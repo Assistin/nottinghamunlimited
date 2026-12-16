@@ -45,8 +45,8 @@ import { site } from '../data/site';
 <style>
   .hero {
     position: relative;
-    /* Match InnovateNOW studio hero height so logos share the same vertical band */
-    min-height: calc(100svh - var(--header-h) - 8rem);
+    /* Full viewport — home has no following content section to peek */
+    min-height: calc(100svh - var(--header-h));
     display: grid;
     place-items: center;
     overflow: hidden;
