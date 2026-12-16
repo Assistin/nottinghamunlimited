@@ -344,17 +344,21 @@ const jsonLd = {
     opacity: 0.92;
   }
 
-  /* Lighter veil — less backglow; still tames ~4s RGB flashes for logo readability */
+  /*
+    Veil: keep the logo readable, but stay lighter in the lower stage so the
+    sizzle still reads under Listen in / Spotify (no fake black band).
+  */
   .listen-veil {
     position: absolute;
     inset: 0;
     background:
-      radial-gradient(ellipse at 50% 40%, rgba(5, 7, 12, 0.08), rgba(5, 7, 12, 0.48) 76%),
+      radial-gradient(ellipse at 50% 32%, rgba(5, 7, 12, 0.06), rgba(5, 7, 12, 0.4) 62%, transparent 78%),
       linear-gradient(
         180deg,
-        rgba(5, 7, 12, 0.22) 0%,
-        rgba(5, 7, 12, 0.38) 55%,
-        rgba(5, 7, 12, 0.52) 100%
+        rgba(5, 7, 12, 0.2) 0%,
+        rgba(5, 7, 12, 0.28) 48%,
+        rgba(5, 7, 12, 0.34) 78%,
+        rgba(5, 7, 12, 0.4) 100%
       );
   }
 
@@ -407,11 +411,11 @@ const jsonLd = {
     z-index: 2;
     width: min(100% - 1rem, 78rem);
     /* Breathing room: logo → tagline → CTA (was 0.35rem) */
-    gap: clamp(0.85rem, 1.6vh, 1.15rem);
-    /* Slightly more air under the logo than shared 0.75rem — size/slot unchanged */
-    top: calc(37% + (min(22rem, 100vw - 2rem) * 2619 / 2500 * 0.5) + 1.15rem);
-    /* Clear platform rail with room between CTA and badges */
-    padding: 0 0 clamp(5.75rem, 14vh, 7.5rem);
+    gap: clamp(1rem, 2vh, 1.35rem);
+    /* More air under the logo than shared 0.75rem — size/slot unchanged */
+    top: calc(37% + (min(22rem, 100vw - 2rem) * 2619 / 2500 * 0.5) + 1.35rem);
+    /* Clear platform rail so CTA isn’t under the track’s hit box */
+    padding: 0 0 clamp(6.75rem, 16vh, 8.75rem);
   }
 
   .listen-tagline {
@@ -420,15 +424,15 @@ const jsonLd = {
     max-width: 100%;
     color: var(--color-warm-grey);
     font-size: clamp(0.88rem, 1.15vw, 1.05rem);
-    line-height: 1.35;
+    line-height: 1.4;
     letter-spacing: 0.01em;
     white-space: nowrap;
   }
 
   @media (max-width: 900px) {
     .listen-hero-content {
-      gap: clamp(0.75rem, 1.8vh, 1rem);
-      padding: 0 0 clamp(5.25rem, 16vh, 6.75rem);
+      gap: clamp(0.9rem, 2.2vh, 1.15rem);
+      padding: 0 0 clamp(6.5rem, 18vh, 8rem);
     }
 
     .listen-tagline {
@@ -443,7 +447,7 @@ const jsonLd = {
     display: flex;
     justify-content: center;
     /* Room for idle glow + hover lift under tagline */
-    padding: 0.2rem 1.25rem 0.15rem;
+    padding: 0.35rem 1.25rem 0.25rem;
   }
 
   /* White skinny rectangular box — square corners, filled white bar */
@@ -489,12 +493,14 @@ const jsonLd = {
     z-index: 3;
     left: 0;
     right: 0;
-    bottom: clamp(1.35rem, 3.4vh, 2.25rem);
+    bottom: clamp(1.15rem, 3vh, 2rem);
     margin: 0;
     background: transparent;
     padding: 0;
     overflow: visible;
     scroll-margin-top: var(--header-h);
+    /* Empty rail chrome mustn’t steal clicks from Listen & Subscribe */
+    pointer-events: none;
   }
 
   .platforms-track {
@@ -509,10 +515,11 @@ const jsonLd = {
     scroll-snap-type: x proximity;
     scroll-padding-inline: 1.25rem;
     /* Extra vertical pad so hover lift + glow aren’t clipped */
-    padding: 0.65rem 1.25rem 0.55rem;
+    padding: 0.7rem 1.25rem 0.55rem;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: thin;
     scrollbar-color: rgba(255, 255, 255, 0.35) transparent;
+    pointer-events: auto;
   }
 
   .platforms-track:focus-visible {
@@ -581,17 +588,18 @@ const jsonLd = {
     z-index: 0;
     left: 50%;
     top: 50%;
-    width: 118%;
-    height: 118%;
+    width: 128%;
+    height: 126%;
     transform: translate(-50%, -50%);
-    border-radius: 28px;
+    border-radius: 32px;
     background: radial-gradient(
       ellipse at center,
-      rgba(255, 255, 255, 0.28) 0%,
-      rgba(255, 255, 255, 0.1) 38%,
-      transparent 72%
+      rgba(255, 255, 255, 0.38) 0%,
+      rgba(255, 255, 255, 0.14) 36%,
+      rgba(160, 40, 48, 0.18) 58%,
+      transparent 74%
     );
-    filter: blur(26px);
+    filter: blur(30px);
     pointer-events: none;
   }
 
@@ -604,19 +612,19 @@ const jsonLd = {
   .listen-intro .embed-shell {
     position: relative;
     z-index: 1;
-    background: rgba(42, 6, 10, 0.48);
-    border-color: rgba(255, 180, 180, 0.16);
+    background: rgba(28, 4, 8, 0.55);
+    border-color: rgba(255, 190, 190, 0.2);
     box-shadow:
-      0 0 28px rgba(255, 255, 255, 0.16),
-      0 0 56px rgba(120, 20, 28, 0.28),
-      0 16px 40px rgba(0, 0, 0, 0.4);
-    backdrop-filter: blur(1.5px);
+      0 0 36px rgba(255, 255, 255, 0.22),
+      0 0 72px rgba(140, 24, 32, 0.34),
+      0 18px 44px rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(2px);
   }
 
   .listen-intro .embed-shell iframe {
     /* Dim the bright Spotify red so the stage video reads through partially */
-    opacity: 0.86;
-    filter: brightness(0.78) saturate(0.88);
+    opacity: 0.78;
+    filter: brightness(0.68) saturate(0.82);
   }
 
   .muted {
