@@ -4,7 +4,7 @@ Source site: [https://www.keepinnoalive.com](https://www.keepinnoalive.com) (Squ
 
 ## Shipped
 
-- Header **Views** dropdown: **Read** → `/views`, **Listen** → `/listen`
+- Header **Views** is a plain link to `/views` (Listen removed from nav dropdown). `/listen` remains via footer Listen link + direct URL.
 - NUV-styled `/listen` landing for *Keeping Innovation Alive*
 - Season 1 catalog (16 episodes) with Spotify show + featured embeds; catalog embeds open on demand
 - Episode artwork thumbnails (Squarespace CDN until hosted cutover)
