@@ -423,7 +423,8 @@ const jsonLd = {
   .platforms-cta-wrap {
     display: flex;
     justify-content: center;
-    padding: 0 1.25rem 0.25rem;
+    /* Room for idle glow + hover lift */
+    padding: 0.55rem 1.25rem 0.65rem;
   }
 
   /* White skinny rectangular box — square corners, filled white bar */
@@ -440,27 +441,39 @@ const jsonLd = {
     text-decoration: none;
     font-family: var(--font-display);
     font-size: 0.62rem;
-    letter-spacing: 0.12em;
+    font-weight: 700;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    /* Subtle white glow at rest */
+    box-shadow:
+      0 0 12px rgba(255, 255, 255, 0.42),
+      0 0 28px rgba(255, 255, 255, 0.22);
+    transition:
+      transform 0.28s ease,
+      box-shadow 0.28s ease;
   }
 
   .listen-platforms-cta:hover {
-    background: transparent;
-    color: #fff;
-    border-color: rgba(255, 255, 255, 0.95);
+    transform: translateY(-3px);
+    box-shadow:
+      0 0 18px rgba(255, 255, 255, 0.65),
+      0 0 40px rgba(255, 255, 255, 0.38),
+      0 8px 18px rgba(0, 0, 0, 0.35);
   }
 
   .platforms-track {
     display: flex;
+    /* Center when it fits; fall back to start when overflowing so Spotify isn’t clipped */
     justify-content: center;
+    justify-content: safe center;
     flex-wrap: nowrap;
     gap: clamp(0.65rem, 1.6vw, 1.15rem);
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scroll-snap-type: x proximity;
     scroll-padding-inline: 1.25rem;
-    padding: 0.15rem 1.25rem 0.35rem;
+    /* Extra vertical pad so hover lift + glow aren’t clipped */
+    padding: 0.85rem 1.25rem 1rem;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: thin;
     scrollbar-color: rgba(255, 255, 255, 0.35) transparent;
@@ -483,12 +496,16 @@ const jsonLd = {
     border: 0;
     border-radius: 0;
     box-shadow: none;
-    transition: opacity 0.15s ease, transform 0.15s ease;
+    transition:
+      transform 0.28s ease,
+      box-shadow 0.28s ease,
+      filter 0.28s ease;
   }
 
   .platform-link:hover {
-    opacity: 0.92;
-    transform: translateY(-1px);
+    transform: translateY(-3px);
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.45))
+      drop-shadow(0 0 22px rgba(255, 255, 255, 0.22));
   }
 
   .platform-link img {
