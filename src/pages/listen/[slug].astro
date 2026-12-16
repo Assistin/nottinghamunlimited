@@ -1,0 +1,290 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  episodeHeading,
+  episodeMeta,
+  episodePath,
+  episodes,
+  podcast,
+  spotifyEpisodeEmbed,
+  spotifyEpisodeUrl,
+} from '../../data/podcast';
+import { site } from '../../data/site';
+
+export async function getStaticPaths() {
+  const notes = await getCollection('episodes');
+  const notesBySlug = new Map(notes.map((entry) => [entry.id, entry]));
+
+  const ordered = [...episodes].sort((a, b) => a.episode - b.episode);
+
+  return episodes
+    .filter((episode) => notesBySlug.has(episode.slug))
+    .map((episode) => {
+      const note = notesBySlug.get(episode.slug)!;
+      const ordIndex = ordered.findIndex((item) => item.slug === episode.slug);
+      const prevEp = ordIndex > 0 ? ordered[ordIndex - 1] : undefined;
+      const nextEp = ordIndex < ordered.length - 1 ? ordered[ordIndex + 1] : undefined;
+
+      return {
+        params: { slug: episode.slug },
+        props: { episode, note, prevEp, nextEp },
+      };
+    });
+}
+
+const { episode, note, prevEp, nextEp } = Astro.props;
+const { Content } = await render(note);
+const pageTitle = `${episodeMeta(episode)} · ${episodeHeading(episode)}`;
+const description = episode.description;
+const ogImage = episode.image || podcast.ogImage;
+const canonicalPath = episodePath(episode);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'PodcastEpisode',
+  name: `${episodeMeta(episode)} · ${episode.guest}`,
+  description,
+  url: new URL(canonicalPath, site.url).toString(),
+  episodeNumber: episode.episode,
+  image: episode.image,
+  partOfSeries: {
+    '@type': 'PodcastSeries',
+    name: podcast.name,
+    url: new URL('/listen', site.url).toString(),
+  },
+  associatedMedia: {
+    '@type': 'MediaObject',
+    contentUrl: spotifyEpisodeUrl(episode.spotifyEpisodeId),
+  },
+};
+---
+
+<BaseLayout
+  title={`${pageTitle} | Listen`}
+  description={description}
+  ogImage={ogImage}
+  canonicalPath={canonicalPath}
+>
+  <script
+    slot="head"
+    type="application/ld+json"
+    is:inline
+    set:html={JSON.stringify(jsonLd)}
+  />
+
+  <article class="episode-page">
+    <div class="episode-column">
+      <header class="episode-header">
+        <p class="eyebrow">Season 1</p>
+        <p class="meta">{episodeMeta(episode)}</p>
+        <h1>{episodeHeading(episode)}</h1>
+        {
+          episode.image && (
+            <div class="hero-frame">
+              <img class="hero" src={episode.image} alt="" width="1200" height="1200" />
+            </div>
+          )
+        }
+      </header>
+
+      {
+        note.data.quote && (
+          <blockquote class="episode-quote">
+            <p>{note.data.quote}</p>
+            <footer>— {episode.guest}</footer>
+          </blockquote>
+        )
+      }
+
+      <div class="embed-shell compact">
+        <iframe
+          title={`${episodeMeta(episode)} — ${episode.guest}`}
+          src={spotifyEpisodeEmbed(episode.spotifyEpisodeId)}
+          width="100%"
+          height="152"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          loading="lazy"
+        ></iframe>
+      </div>
+
+      <div class="episode-actions">
+        <a
+          class="btn spotify-btn"
+          href={spotifyEpisodeUrl(episode.spotifyEpisodeId)}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Open in Spotify
+        </a>
+      </div>
+
+      <div class="prose notes">
+        <Content />
+      </div>
+
+      <nav class="episode-nav" aria-label="Episode navigation">
+        <a class="back" href="/listen">← All episodes</a>
+        <div class="neighbors">
+          {
+            prevEp && (
+              <a class="neighbor" href={episodePath(prevEp)}>
+                ← {episodeMeta(prevEp)}
+              </a>
+            )
+          }
+          {
+            nextEp && (
+              <a class="neighbor" href={episodePath(nextEp)}>
+                {episodeMeta(nextEp)} →
+              </a>
+            )
+          }
+        </div>
+      </nav>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .episode-page {
+    padding: 4rem 0 3.5rem;
+  }
+
+  .episode-column {
+    width: min(100% - 2rem, 42rem);
+    margin-inline: auto;
+  }
+
+  .episode-header {
+    margin-bottom: 1.75rem;
+  }
+
+  .meta {
+    margin: 0 0 0.55rem;
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-gold);
+  }
+
+  h1 {
+    margin: 0 0 1.35rem;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    text-transform: none;
+    letter-spacing: 0.02em;
+  }
+
+  .hero-frame {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(201, 164, 92, 0.2);
+    overflow: hidden;
+  }
+
+  .hero {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2 / 1;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .episode-quote {
+    margin: 0 0 1.5rem;
+    padding: 0 0 0 1.1rem;
+    border-left: 2px solid rgba(201, 164, 92, 0.55);
+  }
+
+  .episode-quote p {
+    margin: 0 0 0.65rem;
+    color: var(--color-warm-grey);
+    font-size: 1.05rem;
+    line-height: 1.55;
+    font-style: italic;
+  }
+
+  .episode-quote footer {
+    font-family: var(--font-display);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-gold);
+    font-style: normal;
+  }
+
+  .embed-shell {
+    border: 1px solid rgba(201, 164, 92, 0.22);
+    background: rgba(0, 0, 0, 0.28);
+    padding: 0.5rem;
+    overflow: hidden;
+    margin: 0 0 1rem;
+  }
+
+  .embed-shell iframe {
+    display: block;
+    width: 100%;
+    border: 0;
+    border-radius: 12px;
+  }
+
+  .episode-actions {
+    margin: 0 0 1.75rem;
+  }
+
+  .spotify-btn {
+    min-height: 1.55rem;
+    padding: 0.22em 1.05em;
+    border-color: #fff;
+    border-radius: 0;
+    background: #fff;
+    color: #111;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+  }
+
+  .spotify-btn:hover {
+    background: #f3f3f3;
+    border-color: #f3f3f3;
+    color: #111;
+    transform: translateY(-1px);
+  }
+
+  .notes :global(p) {
+    color: var(--color-warm-grey);
+  }
+
+  .episode-nav {
+    margin-top: 2.75rem;
+    padding-top: 1.35rem;
+    border-top: 1px solid rgba(201, 164, 92, 0.18);
+    display: grid;
+    gap: 1rem;
+  }
+
+  .back,
+  .neighbor {
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--color-gold-bright);
+  }
+
+  .back:hover,
+  .neighbor:hover {
+    color: var(--color-white);
+  }
+
+  .neighbors {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem 1.25rem;
+  }
+</style>

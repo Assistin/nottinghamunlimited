@@ -288,3 +288,9 @@ export function episodeHeading(episode: PodcastEpisode) {
 export function episodeMeta(episode: PodcastEpisode) {
   return `Episode ${episode.episode}`;
 }
+
+/** Canonical on-site episode page (migrated from keepinnoalive.com notes). */
+export function episodePath(episode: PodcastEpisode | string) {
+  const slug = typeof episode === 'string' ? episode : episode.slug;
+  return `/listen/${slug}`;
+}
