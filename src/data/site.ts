@@ -33,7 +33,10 @@ export const nav: readonly NavItem[] = [
   { label: 'About', href: '/about' },
   { label: 'Portfolio', href: '/portfolio' },
   { label: 'Venture Studio', href: '/innovatenow' },
-  { label: 'Views', href: '/views' },
+  {
+    label: 'Views',
+    children: [{ label: 'Read', href: '/views' }],
+  },
 ];
 
 export function isNavGroup(
