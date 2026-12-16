@@ -24,7 +24,8 @@ Use this before treating `/listen` as the canonical show home on NUV. Domain cut
 - [x] Floating KIA logo centered over video (not baked into crop)
 - [x] Playable sizzle tile with darker semi-transparent red wash + Spotify show embed
 - [x] Featured latest episode with art + embed
-- [x] Season 1 list readable on mobile without loading 16 iframes
+- [x] Season 1 grid gallery (Episode 1 → 16, ~125% tiles) without loading 16 iframes
+- [x] Per-episode NUV routes (`/listen/[slug]`) with migrated notes + Spotify embed
 - [ ] Optional: sticky season subnav if catalog grows (Season 2+)
 
 ### Branding
@@ -39,9 +40,9 @@ Use this before treating `/listen` as the canonical show home on NUV. Domain cut
 
 - [x] Guest-forward titles (not “S1: EPISODE n” as the headline)
 - [x] Clean blurbs (no scraped mid-sentence cutoffs)
-- [x] Spotify deep link + expandable embed per catalog episode
-- [x] “Episode notes” still point at keepinnoalive.com until per-episode NUV routes
-- [ ] Per-episode NUV routes (`/listen/[slug]`) with full notes / canonical SEO
+- [x] Spotify deep link + on-page embed on each `/listen/[slug]` episode
+- [x] Episode tiles + Featured “Episode notes” point at on-site `/listen/[slug]`
+- [x] Per-episode NUV routes (`/listen/[slug]`) with migrated notes / canonical SEO
 
 ### Platforms
 
@@ -66,12 +67,11 @@ Use this before treating `/listen` as the canonical show home on NUV. Domain cut
 
 ## Deferred (follow-up / ops)
 
-1. **Per-episode NUV routes** (`/listen/[slug]`) with full notes, artwork, and canonical SEO.
-2. **Hosted episode artwork** — copy tiles into `public/images/podcast/`.
-3. **RSS / Apple / directory listings** — point feeds and “website” URLs at NUV `/listen`.
-4. **Domain cutover** — `keepinnoalive.com` → redirects to `/listen` (and optional per-episode redirects); cancel Squarespace only after redirects + DNS plan.
-5. **Season 2+ / new episodes** — editorial workflow to append `src/data/podcast.ts` (or a content collection).
-6. **Transcripts / richer bios** beyond polished blurbs.
+1. **Hosted episode artwork** — copy tiles into `public/images/podcast/`.
+2. **RSS / Apple / directory listings** — point feeds and “website” URLs at NUV `/listen`.
+3. **Domain cutover** — `keepinnoalive.com` → redirects to `/listen` (and optional per-episode redirects); cancel Squarespace only after redirects + DNS plan.
+4. **Season 2+ / new episodes** — editorial workflow to append `src/data/podcast.ts` + `src/content/episodes/`.
+5. **Transcripts / richer bios** beyond migrated show notes.
 
 ## Decision for Listen polish PR
 

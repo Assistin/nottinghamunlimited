@@ -4,6 +4,7 @@ import { mailtoConnect, site } from '../data/site';
 import {
   episodeHeading,
   episodeMeta,
+  episodePath,
   episodes,
   podcast,
   spotifyEpisodeEmbed,
@@ -13,7 +14,8 @@ import {
 
 const featuredSlug = 's1-episode-14-encore';
 const featured = episodes.find((episode) => episode.slug === featuredSlug) ?? episodes[0];
-const rest = episodes.filter((episode) => episode.slug !== featured.slug);
+/** Full season gallery, Episode 1 → 16 (featured Jim McCann stays in the grid). */
+const seasonEpisodes = [...episodes].sort((a, b) => a.episode - b.episode);
 const sizzleRate = podcast.sizzle.playbackRate;
 const spotifyShowUrl =
   podcast.platforms.find((p) => p.label === 'Spotify')?.href ??
@@ -41,7 +43,7 @@ const jsonLd = {
     '@type': 'PodcastEpisode',
     name: `${episodeMeta(episode)} · ${episode.guest}`,
     description: episode.description,
-    url: spotifyEpisodeUrl(episode.spotifyEpisodeId),
+    url: new URL(episodePath(episode), site.url).toString(),
     episodeNumber: episode.episode,
     image: episode.image,
   })),
@@ -185,12 +187,7 @@ const jsonLd = {
             >
               Open in Spotify
             </a>
-            <a
-              class="notes-link"
-              href={`${podcast.sourceSite}${featured.sourcePath}`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <a class="notes-link" href={episodePath(featured)}>
               Episode notes
             </a>
           </div>
@@ -203,79 +200,45 @@ const jsonLd = {
     <div class="container">
       <h2 class="section-title">Season 1</h2>
       <p class="section-lead muted">
-        All sixteen episodes, newest first. Expand an episode to play the Spotify
-        embed, or jump straight to the app.
+        All sixteen episodes, from Episode 1 up. Open a tile for show notes and
+        the Spotify player on this site.
       </p>
-      <ul class="episode-list">
+      <ul class="episode-grid">
         {
-          rest.map((episode) => (
-            <li>
-              <article class="episode-card">
-                {episode.image && (
-                  <div class="episode-art">
+          seasonEpisodes.map((episode, index) => (
+            <li class:list={['reveal', index > 0 && index < 4 && `reveal-delay-${index}`]}>
+              <a
+                class="episode-tile"
+                href={episodePath(episode)}
+                aria-label={`${episodeMeta(episode)} — ${episodeHeading(episode)}`}
+              >
+                <div class="episode-tile-art">
+                  {episode.image && (
                     <img
                       src={episode.image}
                       alt=""
-                      width="240"
-                      height="240"
+                      width="600"
+                      height="600"
                       loading="lazy"
                       decoding="async"
                     />
-                  </div>
-                )}
-                <div class="episode-copy">
+                  )}
+                </div>
+                <div class="episode-tile-copy">
                   <p class="meta">
                     {episodeMeta(episode)}
                     <span aria-hidden="true"> · </span>
                     Season 1
                   </p>
                   <h3>{episodeHeading(episode)}</h3>
-                  <p>{episode.description}</p>
-                  <div class="episode-links">
-                    <a
-                      class="source-link"
-                      href={spotifyEpisodeUrl(episode.spotifyEpisodeId)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Open in Spotify
-                    </a>
-                    <a
-                      class="source-link"
-                      href={`${podcast.sourceSite}${episode.sourcePath}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Episode notes
-                    </a>
-                  </div>
-                  <details class="play-panel">
-                    <summary>Play embed</summary>
-                    <div class="embed-shell compact">
-                      <iframe
-                        title={`${episodeMeta(episode)} — ${episode.guest}`}
-                        data-src={spotifyEpisodeEmbed(episode.spotifyEpisodeId)}
-                        width="100%"
-                        height="152"
-                        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-                        loading="lazy"
-                      ></iframe>
-                    </div>
-                  </details>
                 </div>
-              </article>
+              </a>
             </li>
           ))
         }
       </ul>
       <p class="archive-note muted">
-        Longer episode write-ups still live on
-        {' '}
-        <a href={podcast.sourceSite} target="_blank" rel="noopener noreferrer">
-          keepinnoalive.com
-        </a>
-        {' '}
-        for now. Show contact on this site:
+        Show contact:
         {' '}
         <a href={`mailto:${site.email}`}>{site.email}</a>.
       </p>
@@ -639,7 +602,6 @@ const jsonLd = {
   }
 
   .muted a,
-  .source-link,
   .notes-link,
   .guest-panel a:not(.btn),
   .archive-note a {
@@ -772,33 +734,60 @@ const jsonLd = {
     color: var(--color-white);
   }
 
-  .episode-list {
+  /*
+    Season gallery: square show tiles at ~125% of the prior list thumb
+    (16rem → 20rem target cell). Episode 1 leads; Jim McCann stays in-grid.
+  */
+  .episode-grid {
     list-style: none;
     margin: 1.75rem 0 0;
     padding: 0;
     display: grid;
-    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr));
+    gap: clamp(1.1rem, 2.2vw, 1.65rem);
   }
 
-  .episode-card {
+  .episode-tile {
     display: grid;
-    gap: 1rem;
-    padding: 1.15rem;
+    grid-template-rows: auto 1fr;
+    height: 100%;
+    text-decoration: none;
+    color: inherit;
     border: 1px solid rgba(201, 164, 92, 0.18);
     background: rgba(255, 255, 255, 0.03);
+    transition:
+      transform 0.28s ease,
+      border-color 0.28s ease,
+      box-shadow 0.28s ease;
   }
 
-  .episode-art {
+  .episode-tile:hover {
+    transform: translateY(-4px);
+    border-color: rgba(201, 164, 92, 0.42);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+  }
+
+  .episode-tile-art {
     overflow: hidden;
-    border: 1px solid rgba(201, 164, 92, 0.16);
-    background: rgba(0, 0, 0, 0.25);
+    background: rgba(0, 0, 0, 0.28);
+    border-bottom: 1px solid rgba(201, 164, 92, 0.14);
   }
 
-  .episode-art img {
+  .episode-tile-art img {
+    display: block;
     width: 100%;
-    aspect-ratio: 2 / 1;
+    aspect-ratio: 1;
     object-fit: cover;
     object-position: center;
+    transition: transform 0.35s ease;
+  }
+
+  .episode-tile:hover .episode-tile-art img {
+    transform: scale(1.04);
+  }
+
+  .episode-tile-copy {
+    padding: 0.95rem 1rem 1.15rem;
   }
 
   .meta {
@@ -810,66 +799,11 @@ const jsonLd = {
     color: var(--color-gold);
   }
 
-  .episode-copy h3 {
-    margin: 0 0 0.55rem;
-    font-size: 1.15rem;
+  .episode-tile-copy h3 {
+    margin: 0;
+    font-size: 1.05rem;
     text-transform: none;
     letter-spacing: 0.02em;
-  }
-
-  .episode-copy p {
-    margin: 0 0 0.75rem;
-    color: var(--color-warm-grey);
-  }
-
-  .episode-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem 1.15rem;
-    margin-bottom: 0.85rem;
-  }
-
-  .source-link {
-    font-family: var(--font-display);
-    font-size: 0.7rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    text-decoration: none;
-  }
-
-  .play-panel {
-    margin: 0;
-  }
-
-  .play-panel summary {
-    cursor: pointer;
-    font-family: var(--font-display);
-    font-size: 0.7rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--color-warm-grey);
-    list-style: none;
-  }
-
-  .play-panel summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .play-panel summary::before {
-    content: '+ ';
-    color: var(--color-gold);
-  }
-
-  .play-panel[open] summary::before {
-    content: '– ';
-  }
-
-  .play-panel summary:hover {
-    color: var(--color-gold-bright);
-  }
-
-  .play-panel .embed-shell {
-    margin-top: 0.85rem;
   }
 
   .archive-note {
@@ -933,21 +867,9 @@ const jsonLd = {
       zoom: 0.75;
     }
 
-    .episode-card {
-      grid-template-columns: minmax(12rem, 16rem) minmax(0, 1fr);
-      align-items: start;
+    /* ~125% of the prior 16rem list thumb → ~20rem tile cells */
+    .episode-grid {
+      grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
     }
   }
 </style>
-
-<script>
-  document.querySelectorAll<HTMLDetailsElement>('details.play-panel').forEach((panel) => {
-    panel.addEventListener('toggle', () => {
-      if (!panel.open) return;
-      const iframe = panel.querySelector<HTMLIFrameElement>('iframe[data-src]');
-      if (!iframe || iframe.getAttribute('src')) return;
-      const src = iframe.dataset.src;
-      if (src) iframe.src = src;
-    });
-  });
-</script>

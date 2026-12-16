@@ -13,4 +13,13 @@ const views = defineCollection({
   }),
 });
 
-export const collections = { views };
+/** Show notes migrated from keepinnoalive.com; id matches podcast episode slug. */
+const episodes = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/episodes' }),
+  schema: z.object({
+    quote: z.string().optional(),
+    pubDate: z.coerce.date(),
+  }),
+});
+
+export const collections = { views, episodes };
