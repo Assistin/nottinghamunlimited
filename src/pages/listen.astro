@@ -887,9 +887,15 @@ const jsonLd = {
   }
 
   @media (min-width: 900px) {
+    /* Spotify card column at 75% of prior desktop max (26rem → 19.5rem) */
     .intro-grid {
-      grid-template-columns: minmax(0, 1fr) minmax(18rem, 26rem);
+      grid-template-columns: minmax(0, 1fr) minmax(13.5rem, 19.5rem);
       align-items: start;
+    }
+
+    .listen-intro .embed-shell iframe {
+      /* Match column scale: 352px × 0.75 */
+      height: 264px;
     }
 
     .featured-grid {
