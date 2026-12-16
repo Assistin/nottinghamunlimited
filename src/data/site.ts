@@ -29,16 +29,19 @@ export type NavItem =
       children: readonly NavLink[];
     };
 
+/** Views dropdown — keep Read + Listen together so podcast stays reachable from header. */
+export const viewsNavChildren: readonly NavLink[] = [
+  { label: 'Read', href: '/views' },
+  { label: 'Listen', href: '/listen' },
+];
+
 export const nav: readonly NavItem[] = [
   { label: 'About', href: '/about' },
   { label: 'Portfolio', href: '/portfolio' },
   { label: 'Venture Studio', href: '/innovatenow' },
   {
     label: 'Views',
-    children: [
-      { label: 'Read', href: '/views' },
-      { label: 'Listen', href: '/listen' },
-    ],
+    children: viewsNavChildren,
   },
 ];
 

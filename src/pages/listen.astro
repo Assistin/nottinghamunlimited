@@ -358,28 +358,36 @@ const jsonLd = {
   }
 
   /*
-    Soft circular backglow behind the podcast mark — matches NUV/InnovateNOW
-    feathered oval wash (no rectangular halo). PNG glow is circular; this CSS
-    layer adds a subtle round wash so edges never read as a box.
+    Clean mark PNG + CSS-only circular wash (same idea as NUV/InnovateNOW
+    soft halo — thin, feathered, no rectangular baked edge).
   */
   .listen-hero .brand-hero-logo-slot::before {
     content: '';
     position: absolute;
-    z-index: -1;
+    z-index: 0;
     left: 50%;
     top: 50%;
-    width: 88%;
-    height: 88%;
+    /* Larger than the mark so the feathered wash shows past the logo edge */
+    width: 128%;
+    height: 128%;
     transform: translate(-50%, -50%);
     border-radius: 50%;
     background: radial-gradient(
-      circle,
-      rgba(255, 255, 255, 0.16) 0%,
-      rgba(255, 255, 255, 0.06) 42%,
+      circle at center,
+      rgba(255, 255, 255, 0.5) 0%,
+      rgba(255, 255, 255, 0.3) 32%,
+      rgba(255, 255, 255, 0.12) 54%,
       transparent 72%
     );
-    filter: blur(22px);
+    filter: blur(40px);
     pointer-events: none;
+  }
+
+  .listen-hero .listen-logo {
+    position: relative;
+    z-index: 1;
+    /* Depth only — matches .brand-hero-logo; glow is the radial above */
+    filter: drop-shadow(0 10px 28px rgba(0, 0, 0, 0.35));
   }
 
   .listen-hero-content {
