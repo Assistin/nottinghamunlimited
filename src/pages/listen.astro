@@ -371,6 +371,7 @@ const jsonLd = {
     position: relative;
     z-index: 1;
     background: transparent;
+    /* Same min-height as shared .brand-hero — logo 37% Y stays matched */
     /* Let platform hover lift/glow escape the hero edge */
     overflow: visible;
   }
@@ -407,15 +408,15 @@ const jsonLd = {
   }
 
   .listen-hero-content {
-    /* Wide enough for the full tagline on one desktop line */
-    z-index: 2;
+    /* Above platforms so Listen & Subscribe stays clickable */
+    z-index: 4;
     width: min(100% - 1rem, 78rem);
     /* Breathing room: logo → tagline → CTA (was 0.35rem) */
     gap: clamp(1rem, 2vh, 1.35rem);
     /* More air under the logo than shared 0.75rem — size/slot unchanged */
     top: calc(37% + (min(22rem, 100vw - 2rem) * 2619 / 2500 * 0.5) + 1.35rem);
-    /* Clear platform rail so CTA isn’t under the track’s hit box */
-    padding: 0 0 clamp(6.75rem, 16vh, 8.75rem);
+    /* Clear platform rail; rail hangs slightly into Listen in over video */
+    padding: 0 0 clamp(5.5rem, 13vh, 7rem);
   }
 
   .listen-tagline {
@@ -431,8 +432,8 @@ const jsonLd = {
 
   @media (max-width: 900px) {
     .listen-hero-content {
-      gap: clamp(0.9rem, 2.2vh, 1.15rem);
-      padding: 0 0 clamp(6.5rem, 18vh, 8rem);
+      gap: clamp(0.95rem, 2.4vh, 1.25rem);
+      padding: 0 0 clamp(5.75rem, 15vh, 7.25rem);
     }
 
     .listen-tagline {
@@ -441,9 +442,16 @@ const jsonLd = {
       width: auto;
       max-width: 36rem;
     }
+
+    .platforms-carousel {
+      /* Hang further into Listen in so CTA clears badges */
+      bottom: clamp(-2.75rem, -5vh, -1.75rem);
+    }
   }
 
   .platforms-cta-wrap {
+    position: relative;
+    z-index: 5;
     display: flex;
     justify-content: center;
     /* Room for idle glow + hover lift under tagline */
@@ -493,7 +501,8 @@ const jsonLd = {
     z-index: 3;
     left: 0;
     right: 0;
-    bottom: clamp(1.15rem, 3vh, 2rem);
+    /* Sit on the hero/intro seam so CTA has air above the badges */
+    bottom: clamp(-1.75rem, -3.5vh, -0.85rem);
     margin: 0;
     background: transparent;
     padding: 0;
@@ -565,7 +574,8 @@ const jsonLd = {
     /* Transparent — video continues under copy + Spotify until white Latest */
     background: transparent;
     margin-top: 0;
-    padding-top: clamp(1.75rem, 4vh, 2.75rem);
+    /* Extra top pad so hanging platform rail clears Listen in copy */
+    padding-top: clamp(3.25rem, 7vh, 4.5rem);
     padding-bottom: clamp(2.75rem, 6vh, 4rem);
   }
 
