@@ -35,7 +35,10 @@ export const nav: readonly NavItem[] = [
   { label: 'Venture Studio', href: '/innovatenow' },
   {
     label: 'Views',
-    children: [{ label: 'Read', href: '/views' }],
+    children: [
+      { label: 'Read', href: '/views' },
+      { label: 'Listen', href: '/listen' },
+    ],
   },
 ];
 
