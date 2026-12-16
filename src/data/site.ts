@@ -11,6 +11,7 @@ export const site = {
   social: {
     linkedin: 'https://www.linkedin.com/company/nottinghamunlimited',
     youtube: 'https://www.youtube.com/@nottinghamunlimited',
+    spotify: 'https://open.spotify.com/show/3AUG6tAS7zlx4lPhtc3ydQ',
     pitchbook: 'https://pitchbook.com/profiles/investor/510740-11#overview',
     crunchbase:
       'https://www.crunchbase.com/organization/nottingham-unlimited-ventures-llc',
