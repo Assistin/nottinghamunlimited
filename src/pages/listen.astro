@@ -9,7 +9,6 @@ import {
   podcast,
   spotifyEpisodeEmbed,
   spotifyEpisodeUrl,
-  spotifyShowEmbed,
 } from '../data/podcast';
 
 const featuredSlug = 's1-episode-14-encore';
@@ -17,6 +16,7 @@ const featured = episodes.find((episode) => episode.slug === featuredSlug) ?? ep
 /** Full season gallery, Episode 1 → 16 (featured Jim McCann stays in the grid). */
 const seasonEpisodes = [...episodes].sort((a, b) => a.episode - b.episode);
 const sizzleRate = podcast.sizzle.playbackRate;
+const trailerEmbed = spotifyEpisodeEmbed(podcast.spotifyTrailerEpisodeId);
 const spotifyShowUrl =
   podcast.platforms.find((p) => p.label === 'Spotify')?.href ??
   `https://open.spotify.com/show/${podcast.spotifyShowId}`;
@@ -141,14 +141,14 @@ const jsonLd = {
             real stories on how to keep innovation alive in your organization.
           </p>
           <p class="muted">
-            Season 1 is sixteen episodes. Play the show below, or open your preferred app.
+            Season 1 is sixteen episodes. Play the trailer below, or open your preferred app.
           </p>
         </div>
         <div class="intro-media reveal reveal-delay-1">
           <div class="embed-shell">
             <iframe
-              title={`${podcast.name} on Spotify`}
-              src={spotifyShowEmbed()}
+              title={`Introducing “${podcast.name}” trailer on Spotify`}
+              src={trailerEmbed}
               width="100%"
               height="352"
               allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
@@ -167,15 +167,17 @@ const jsonLd = {
           <p class="eyebrow">Featured Episode</p>
           <h2 class="section-title">{episodeHeading(featured)}</h2>
           <p class="featured-meta">{episodeMeta(featured)} · Season 1</p>
-          <div class="embed-shell compact featured-embed">
-            <iframe
-              title={`${episodeMeta(featured)} — ${featured.guest}`}
-              src={spotifyEpisodeEmbed(featured.spotifyEpisodeId)}
-              width="100%"
-              height="152"
-              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-              loading="lazy"
-            ></iframe>
+          <div class="featured-embed-slot">
+            <div class="embed-shell compact featured-embed">
+              <iframe
+                title={`${episodeMeta(featured)} — ${featured.guest}`}
+                src={spotifyEpisodeEmbed(featured.spotifyEpisodeId)}
+                width="100%"
+                height="152"
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                loading="lazy"
+              ></iframe>
+            </div>
           </div>
           <p class="featured-copy">{featured.description}</p>
           <div class="featured-actions">
@@ -642,8 +644,12 @@ const jsonLd = {
 
   /* .featured-body uses shared .container (--max) — card + copy fill it */
 
+  /*
+    Soft warm cream on crimson — readable, not pure white (titles/body stay
+    white), and no black label / black panel treatment.
+  */
   .featured .eyebrow {
-    color: #111;
+    color: #e8dcc8;
   }
 
   .featured .section-title {
@@ -660,21 +666,40 @@ const jsonLd = {
     font-size: 0.72rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: #111;
+    color: #e8dcc8;
   }
 
   /*
-    Compact Spotify card: full width of the featured body so left/right
-    margins of the band match (no short zoomed card leaving a right gap).
+    Compact Spotify card: full width by default (mobile). On desktop, scale
+    ~125% via transform so album art + player get taller while the visual
+    right edge still matches the featured body (layout width 80% × 1.25).
   */
+  .featured-embed-slot {
+    width: 100%;
+    margin: 0 0 1rem;
+  }
+
   .featured-embed {
     width: 100%;
     max-width: none;
-    margin: 0 0 1rem;
+    margin: 0;
     padding: 0.4rem;
     background: rgba(0, 0, 0, 0.22);
     border-color: rgba(201, 164, 92, 0.28);
     box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
+  }
+
+  @media (min-width: 900px) {
+    .featured-embed-slot {
+      /* Reserve post-scale height: iframe 152 + shell pad 0.8rem */
+      height: calc((152px + 0.8rem) * 1.25);
+    }
+
+    .featured-embed {
+      width: 80%;
+      transform: scale(1.25);
+      transform-origin: top left;
+    }
   }
 
   .featured-copy {
@@ -722,12 +747,12 @@ const jsonLd = {
   }
 
   .featured .notes-link {
-    color: #111;
+    color: #e8dcc8;
   }
 
   .featured .notes-link:hover {
-    color: #000;
-    opacity: 0.78;
+    color: var(--color-white);
+    opacity: 1;
   }
 
   .notes-link:hover {

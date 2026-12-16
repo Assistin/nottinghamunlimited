@@ -17,6 +17,8 @@ export const podcast = {
   host: 'Bill Nottingham',
   sourceSite: 'https://www.keepinnoalive.com',
   spotifyShowId: '3AUG6tAS7zlx4lPhtc3ydQ',
+  /** Official show trailer: “Introducing Keeping Innovation Alive” (episodeType: trailer). */
+  spotifyTrailerEpisodeId: '1jhwVN7Bs0LPm73OBym1uA',
   /** Hosted show art for OG/share; episode tiles still use Squarespace CDN until cutover. */
   ogImage: '/images/podcast/keepinnoalive-og.jpg',
   logo: '/images/podcast/keepinnoalive-logo.png',
@@ -271,10 +273,6 @@ export const episodes: PodcastEpisode[] = [
 
 export function spotifyEpisodeEmbed(id: string) {
   return `https://open.spotify.com/embed/episode/${id}?utm_source=generator`;
-}
-
-export function spotifyShowEmbed(showId: string = podcast.spotifyShowId) {
-  return `https://open.spotify.com/embed/show/${showId}?utm_source=generator`;
 }
 
 export function spotifyEpisodeUrl(id: string) {
