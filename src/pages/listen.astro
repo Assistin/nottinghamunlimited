@@ -431,9 +431,18 @@ const jsonLd = {
   }
 
   @media (max-width: 900px) {
+    /* KIA mark at 75% of shared mobile brand-hero size; keep 37% Y center */
+    .listen-hero .brand-hero-logo-slot {
+      width: calc(min(22rem, 100vw - 2rem) * 0.75);
+    }
+
     .listen-hero-content {
       gap: clamp(0.95rem, 2.4vh, 1.25rem);
       padding: 0 0 clamp(5.75rem, 15vh, 7.25rem);
+      /* Re-anchor under the smaller logo so gap stays consistent */
+      top: calc(
+        37% + (min(22rem, 100vw - 2rem) * 0.75 * 2619 / 2500 * 0.5) + 1.35rem
+      );
     }
 
     .listen-tagline {
@@ -618,23 +627,24 @@ const jsonLd = {
     color: var(--color-warm-grey);
   }
 
-  /* Darker semi-transparent red shell — video peeks through around/under the embed */
+  /*
+    Transparent red shell — video shows through the chrome around the embed.
+    Embed content (art, play, moving text) stays full opacity.
+  */
   .listen-intro .embed-shell {
     position: relative;
     z-index: 1;
-    background: rgba(28, 4, 8, 0.55);
+    background: rgba(140, 24, 32, 0.22);
     border-color: rgba(255, 190, 190, 0.2);
     box-shadow:
       0 0 36px rgba(255, 255, 255, 0.22),
       0 0 72px rgba(140, 24, 32, 0.34),
       0 18px 44px rgba(0, 0, 0, 0.45);
-    backdrop-filter: blur(2px);
   }
 
   .listen-intro .embed-shell iframe {
-    /* Dim the bright Spotify red so the stage video reads through partially */
-    opacity: 0.78;
-    filter: brightness(0.68) saturate(0.82);
+    opacity: 1;
+    filter: none;
   }
 
   .muted {
@@ -877,9 +887,20 @@ const jsonLd = {
   }
 
   @media (min-width: 900px) {
+    /*
+      Desktop Spotify card at 75%. zoom scales layout + paint together so
+      the iframe keeps its prior 26rem / 352px geometry (full Spotify UI)
+      while the grid only reserves 19.5rem.
+    */
     .intro-grid {
-      grid-template-columns: minmax(0, 1fr) minmax(18rem, 26rem);
+      grid-template-columns: minmax(0, 1fr) 19.5rem;
       align-items: start;
+    }
+
+    .listen-intro .intro-media {
+      width: 26rem;
+      max-width: none;
+      zoom: 0.75;
     }
 
     .featured-grid {
