@@ -160,12 +160,12 @@ const jsonLd = {
 
   {
     featured && (
-      <section class="section section-light featured" id="featured">
+      <section class="section featured" id="featured">
         <div class="container featured-body reveal">
-          <p class="eyebrow dark">Featured Episode</p>
-          <h2 class="section-title dark">{episodeHeading(featured)}</h2>
+          <p class="eyebrow">Featured Episode</p>
+          <h2 class="section-title">{episodeHeading(featured)}</h2>
           <p class="featured-meta">{episodeMeta(featured)} · Season 1</p>
-          <div class="embed-shell light compact featured-embed">
+          <div class="embed-shell compact featured-embed">
             <iframe
               title={`${episodeMeta(featured)} — ${featured.guest}`}
               src={spotifyEpisodeEmbed(featured.spotifyEpisodeId)}
@@ -665,18 +665,31 @@ const jsonLd = {
     border-radius: 12px;
   }
 
+  /*
+    Feature band: deeper KIA brand red (matches Spotify glow reds on this
+    page — not black, not the light beige section-light paper).
+  */
+  .featured.section {
+    background:
+      radial-gradient(ellipse at 18% 0%, rgba(201, 164, 92, 0.14), transparent 48%),
+      linear-gradient(180deg, #9a1f28 0%, #7a141c 52%, #681018 100%);
+    color: var(--color-white);
+  }
+
   .featured-body {
     max-width: 42rem;
   }
 
-  .featured .section-title.dark,
-  .guest .section-title.dark,
-  .eyebrow.dark {
-    color: var(--color-ink);
+  .featured .eyebrow {
+    color: var(--color-gold-bright);
   }
 
-  .eyebrow.dark {
-    color: var(--color-gold-dim);
+  .featured .section-title {
+    color: var(--color-white);
+  }
+
+  .guest .section-title.dark {
+    color: var(--color-ink);
   }
 
   .featured-meta {
@@ -685,16 +698,19 @@ const jsonLd = {
     font-size: 0.72rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--color-gold-dim);
+    color: rgba(224, 191, 116, 0.88);
   }
 
   .featured-embed {
     margin: 0 0 1.25rem;
+    background: rgba(0, 0, 0, 0.22);
+    border-color: rgba(201, 164, 92, 0.28);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
   }
 
   .featured-copy {
     max-width: 42rem;
-    color: #4f4a43;
+    color: rgba(250, 249, 247, 0.88);
     margin: 0 0 1.15rem;
   }
 
@@ -712,11 +728,11 @@ const jsonLd = {
     letter-spacing: 0.12em;
     text-transform: uppercase;
     text-decoration: none;
-    color: #6b5a35;
+    color: var(--color-gold-bright);
   }
 
   .notes-link:hover {
-    color: var(--color-ink);
+    color: var(--color-white);
   }
 
   .episode-list {
