@@ -678,10 +678,7 @@ const jsonLd = {
     padding: clamp(2rem, 4.5vh, 2.75rem) 0;
   }
 
-  .featured-body {
-    /* Wider band so the Spotify card can outspan the copy column */
-    max-width: 54rem;
-  }
+  /* .featured-body uses shared .container (--max) — card + copy fill it */
 
   .featured .eyebrow {
     color: #111;
@@ -705,10 +702,8 @@ const jsonLd = {
   }
 
   /*
-    Bigger / wider compact Spotify card: full width of the wider band,
-    modest zoom so the compact player chrome reads larger.
-    Width is compensated so zoom doesn’t overflow the container.
-    Zoom only on desktop — mobile keeps 1:1 to avoid clipping.
+    Compact Spotify card: full width of the featured body so left/right
+    margins of the band match (no short zoomed card leaving a right gap).
   */
   .featured-embed {
     width: 100%;
@@ -720,15 +715,9 @@ const jsonLd = {
     box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
   }
 
-  @media (min-width: 700px) {
-    .featured-embed {
-      width: calc(100% / 1.18);
-      zoom: 1.18;
-    }
-  }
-
   .featured-copy {
-    max-width: 42rem;
+    /* Same width as the Spotify card / featured body */
+    max-width: none;
     color: rgba(250, 249, 247, 0.88);
     margin: 0 0 1rem;
   }
