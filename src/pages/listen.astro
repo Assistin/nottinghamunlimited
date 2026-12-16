@@ -887,15 +887,20 @@ const jsonLd = {
   }
 
   @media (min-width: 900px) {
-    /* Spotify card column at 75% of prior desktop max (26rem → 19.5rem) */
+    /*
+      Desktop Spotify card at 75%. zoom scales layout + paint together so
+      the iframe keeps its prior 26rem / 352px geometry (full Spotify UI)
+      while the grid only reserves 19.5rem.
+    */
     .intro-grid {
-      grid-template-columns: minmax(0, 1fr) minmax(13.5rem, 19.5rem);
+      grid-template-columns: minmax(0, 1fr) 19.5rem;
       align-items: start;
     }
 
-    .listen-intro .embed-shell iframe {
-      /* Match column scale: 352px × 0.75 */
-      height: 264px;
+    .listen-intro .intro-media {
+      width: 26rem;
+      max-width: none;
+      zoom: 0.75;
     }
 
     .featured-grid {
