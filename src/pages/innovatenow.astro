@@ -62,7 +62,7 @@ const audiences = [
         playsinline
         preload="metadata"
         poster="/images/innovatenow/horiz-blur-bw-poster.jpg"
-        data-playback-rate="0.35"
+        data-playback-rate="0.48"
       >
         <source src="/images/innovatenow/horiz-blur-bw.mp4" type="video/mp4" />
       </video>
@@ -224,7 +224,8 @@ const audiences = [
       fills the hero; overflow:hidden on .studio-hero crops the bars.
     */
     transform: scaleY(calc(720 / 396));
-    filter: blur(0.4px);
+    /* Lighter blur + slightly faster playback = smoother, less glitchy streak */
+    filter: blur(0.18px);
   }
 
   .studio-veil {
@@ -305,7 +306,8 @@ const audiences = [
     justify-items: center;
     max-width: min(52rem, 100%);
     font-size: 1rem;
-    color: var(--color-gold);
+    /* Match InnovateNOW logo orange streaks (#F06820) */
+    color: #f06820;
   }
 
   /* One connected stepped black shape: longer top bar, shorter bottom */
@@ -323,7 +325,7 @@ const audiences = [
     max-width: 100%;
     padding: 0.28em 0.7em;
     background: #000;
-    color: var(--color-gold);
+    color: #f06820;
     white-space: nowrap;
     box-decoration-break: clone;
     -webkit-box-decoration-break: clone;

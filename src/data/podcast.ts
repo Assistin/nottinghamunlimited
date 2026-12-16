@@ -26,24 +26,50 @@ export const podcast = {
     /** Slow enough to tame ~4s RGB glitch flashes under a dark veil. */
     playbackRate: 0.4,
   },
+  /**
+   * Floating platform carousel (keepinnoalive.com order + hosted art).
+   * Each card CTA is “LISTEN & SUBSCRIBE” → show URL on that platform.
+   */
   platforms: [
-    { label: 'Spotify', href: 'https://open.spotify.com/show/3AUG6tAS7zlx4lPhtc3ydQ' },
+    {
+      label: 'Spotify',
+      href: 'https://open.spotify.com/show/3AUG6tAS7zlx4lPhtc3ydQ',
+      image: '/images/podcast/platforms/spotify.png',
+    },
     {
       label: 'Apple Podcasts',
       href: 'https://podcasts.apple.com/us/podcast/keeping-innovation-alive-the-podcast/id1599233835',
+      image: '/images/podcast/platforms/apple.png',
     },
-    { label: 'YouTube', href: 'https://www.youtube.com/@innovate-now' },
     {
       label: 'Amazon Music',
       href: 'https://music.amazon.com/podcasts/1223e3ea-d967-4ec2-becb-5a6d05d9dce3/keeping-innovation-alive---the-podcast',
+      image: '/images/podcast/platforms/amazon.png',
     },
     {
       label: 'iHeart',
       href: 'https://www.iheart.com/podcast/269-bill-nottinghams-keeping-i-90225448/',
+      image: '/images/podcast/platforms/iheart.png',
     },
     {
       label: 'Audible',
       href: 'https://www.audible.com/pd/Keeping-Innovation-Alive-The-Podcast-Podcast/B08K55HRSY',
+      image: '/images/podcast/platforms/audible.png',
+    },
+    {
+      label: 'Deezer',
+      href: 'https://deezer.page.link/F92uDUZe1tphhuYC8',
+      image: '/images/podcast/platforms/deezer.png',
+    },
+    {
+      label: 'TuneIn',
+      href: 'https://tun.in/pk39G',
+      image: '/images/podcast/platforms/tunein.png',
+    },
+    {
+      label: 'Pandora',
+      href: 'https://pandora.app.link/BZN8eiBOnGb',
+      image: '/images/podcast/platforms/pandora.png',
     },
   ],
 } as const;
