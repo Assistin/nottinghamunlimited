@@ -776,7 +776,8 @@ const jsonLd = {
   .episode-tile-art img {
     display: block;
     width: 100%;
-    aspect-ratio: 1;
+    /* Source social tiles are ~2:1 landscape */
+    aspect-ratio: 2 / 1;
     object-fit: cover;
     object-position: center;
     transition: transform 0.35s ease;
