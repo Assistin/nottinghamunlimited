@@ -81,8 +81,8 @@ const jsonLd = {
         class="brand-hero-logo listen-logo reveal"
         src={podcast.logo}
         alt={podcast.name}
-        width="1000"
-        height="1000"
+        width="1250"
+        height="1310"
       />
     </div>
     <div class="brand-hero-below listen-hero-content">
@@ -140,28 +140,12 @@ const jsonLd = {
         </p>
       </div>
       <div class="intro-media reveal reveal-delay-1">
-        <div class="sizzle-tile">
-          <video
-            class="sizzle-tile-video"
-            autoplay
-            muted
-            loop
-            playsinline
-            controls
-            preload="metadata"
-            poster={podcast.sizzle.poster}
-            data-playback-rate={String(sizzleRate)}
-          >
-            <source src={podcast.sizzle.src} type="video/mp4" />
-          </video>
-          <div class="sizzle-tile-wash" aria-hidden="true"></div>
-        </div>
         <div class="embed-shell">
           <iframe
             title={`${podcast.name} on Spotify`}
             src={spotifyShowEmbed()}
             width="100%"
-            height="232"
+            height="352"
             allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
             loading="lazy"
           ></iframe>
@@ -332,12 +316,11 @@ const jsonLd = {
 
 <style>
   /*
-    Shorter than default .brand-hero so the platforms rail peeks at the
-    bottom of the first viewport (logo-first; carousel visible below).
+    Same min-height as shared .brand-hero so the logo slot’s 37% center
+    lands at the same viewport Y as Venture Studio (no jump). Platforms
+    still peek via .platforms-carousel negative margin.
   */
   .listen-hero.brand-hero {
-    /* Leave room for CTA + platform peek; keep logo-first without a tall empty band */
-    min-height: calc(100svh - var(--header-h) - 16.5rem);
     background: #05070c;
   }
 
@@ -397,15 +380,26 @@ const jsonLd = {
   }
 
   .listen-hero-content {
-    width: min(100% - 2rem, 42rem);
+    /* Wide enough for the full tagline on one desktop line */
+    width: min(100% - 2rem, 70rem);
     gap: 0.85rem;
   }
 
   .listen-tagline {
     margin: 0;
-    max-width: 34rem;
+    max-width: none;
     color: var(--color-warm-grey);
-    font-size: clamp(0.98rem, 1.6vw, 1.12rem);
+    font-size: clamp(0.92rem, 1.35vw, 1.12rem);
+    line-height: 1.35;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 900px) {
+    .listen-tagline {
+      white-space: normal;
+      text-wrap: balance;
+      max-width: 36rem;
+    }
   }
 
   /* Platform rail — pull up under tagline; CTA sits tight above buttons */
@@ -528,33 +522,7 @@ const jsonLd = {
   .intro-media {
     display: grid;
     gap: 1rem;
-  }
-
-  .sizzle-tile {
-    position: relative;
-    overflow: hidden;
-    border: 1px solid rgba(201, 164, 92, 0.22);
-    background: #12060a;
-    aspect-ratio: 16 / 9;
-  }
-
-  .sizzle-tile-video {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    filter: brightness(0.78) saturate(0.95);
-  }
-
-  /* Darker semi-transparent red wash over the playable tile */
-  .sizzle-tile-wash {
-    pointer-events: none;
-    position: absolute;
-    inset: 0;
-    background:
-      linear-gradient(180deg, rgba(72, 8, 16, 0.42), rgba(42, 4, 10, 0.55)),
-      radial-gradient(ellipse at 50% 40%, rgba(120, 18, 28, 0.28), transparent 70%);
-    mix-blend-mode: multiply;
+    align-content: start;
   }
 
   .intro-grid p {
