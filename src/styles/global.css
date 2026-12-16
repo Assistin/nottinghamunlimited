@@ -236,6 +236,53 @@ p {
   animation: rise-in 700ms var(--ease) both;
 }
 
+/*
+  Shared floating brand logo — locked to InnovateNOW Venture Studio geometry.
+  Measured at 1440×900: logo center sits at ~37% of hero height; width 22rem;
+  intrinsic box ratio matches innovatenow/logo-horiz.png (2500×2619).
+*/
+.brand-hero {
+  position: relative;
+  min-height: calc(100svh - var(--header-h) - 8rem);
+  overflow: hidden;
+  text-align: center;
+}
+
+.brand-hero-logo-slot {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 37%;
+  transform: translate(-50%, -50%);
+  width: min(22rem, 100vw - 2rem);
+  margin: 0;
+  padding: 0;
+}
+
+.brand-hero-logo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2500 / 2619;
+  object-fit: contain;
+  /* Soft depth only — glow lives in the PNG (circular/oval, not a square halo) */
+  filter: drop-shadow(0 10px 28px rgba(0, 0, 0, 0.35));
+}
+
+/* Copy sits just under the absolute logo (same gap as InnovateNOW stack).
+   Use top % (height-relative) — margin % would be width-relative. */
+.brand-hero-below {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: calc(37% + (min(22rem, 100vw - 2rem) * 2619 / 2500 * 0.5) + 0.75rem);
+  transform: translateX(-50%);
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  padding: 0 0 clamp(1rem, 3.5vh, 2.5rem);
+  width: min(100% - 2rem, 70rem);
+}
+
 .reveal-delay-1 {
   animation-delay: 120ms;
 }

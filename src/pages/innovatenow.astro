@@ -52,7 +52,7 @@ const audiences = [
   description="25+ years building companies. Strategic partnership platform combining venture capital, applied innovation expertise, and network access for startup growth."
   ogImage="/images/og/invs-social.png"
 >
-  <section class="studio-hero">
+  <section class="studio-hero brand-hero">
     <div class="studio-media" aria-hidden="true">
       <video
         class="studio-video"
@@ -68,14 +68,16 @@ const audiences = [
       </video>
       <div class="studio-veil"></div>
     </div>
-    <div class="container studio-hero-content">
+    <div class="brand-hero-logo-slot">
       <img
-        class="studio-logo reveal"
+        class="brand-hero-logo studio-logo reveal"
         src="/images/innovatenow/logo-horiz.png"
         alt="InnovateNOW Venture Studio"
-        width="720"
-        height="180"
+        width="2500"
+        height="2619"
       />
+    </div>
+    <div class="brand-hero-below studio-hero-content">
       <div class="hero-copy reveal reveal-delay-1">
         <h1 class="hero-heading">
           <span class="hero-line">Strategic innovation advisory + network access</span>
@@ -189,18 +191,8 @@ const audiences = [
 
 <style>
   .studio-hero {
-    position: relative;
-    /*
-      Shorter than first-screen so “Three pillars…” peeks into a typical
-      desktop viewport (headline line only — not pillar logos). Reserve
-      ~8rem for pillars section padding + readable headline.
-    */
-    min-height: calc(100svh - var(--header-h) - 8rem);
     margin-top: 0;
-    display: grid;
-    place-items: center;
-    overflow: hidden;
-    text-align: center;
+    /* min-height / overflow from .brand-hero — peeks pillars section */
     /* Fallback while video scales; letterbox is cropped via scaleY */
     background: #1a1a1a;
   }
@@ -238,24 +230,8 @@ const audiences = [
   }
 
   .studio-hero-content {
-    position: relative;
-    z-index: 1;
-    padding: clamp(1rem, 3.5vh, 2.5rem) 0;
-    display: grid;
-    justify-items: center;
-    /* Logo → per-line headline bars → support bar */
-    gap: 0.75rem;
-    /* Override .container measure so headline can reach ~2 desktop lines */
-    width: min(100% - 2rem, 70rem);
+    /* Sizing/placement from .brand-hero-below; keep wide measure for headline */
     max-width: none;
-    margin-inline: auto;
-  }
-
-  .studio-logo {
-    /* Slightly tighter so stacked line-bars + support fit first viewport */
-    width: min(100%, 22rem);
-    margin-bottom: 0;
-    filter: drop-shadow(0 10px 28px rgba(0, 0, 0, 0.35));
   }
 
   .hero-copy {

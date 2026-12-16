@@ -7,7 +7,7 @@ import { site } from '../data/site';
   description={site.description}
   ogImage="/images/og/nuv-social.png"
 >
-  <section class="hero">
+  <section class="hero brand-hero">
     <div class="hero-media" aria-hidden="true">
       <video
         class="hero-video"
@@ -23,14 +23,16 @@ import { site } from '../data/site';
       </video>
       <div class="hero-veil"></div>
     </div>
-    <div class="container hero-content">
+    <div class="brand-hero-logo-slot">
       <img
-        class="hero-wordmark reveal"
+        class="brand-hero-logo hero-wordmark reveal"
         src="/images/brand/wordmark-gold-glow.png"
         alt="Nottingham Unlimited Ventures"
-        width="720"
-        height="180"
+        width="2298"
+        height="2298"
       />
+    </div>
+    <div class="brand-hero-below hero-content">
       <h1 class="hero-title reveal reveal-delay-1">
         Partnering with founders to build category-defining companies that shape the future.
       </h1>
@@ -43,16 +45,6 @@ import { site } from '../data/site';
 </BaseLayout>
 
 <style>
-  .hero {
-    position: relative;
-    /* Full viewport — home has no following content section to peek */
-    min-height: calc(100svh - var(--header-h));
-    display: grid;
-    place-items: center;
-    overflow: hidden;
-    text-align: center;
-  }
-
   .hero-media {
     position: absolute;
     inset: 0;
@@ -78,23 +70,8 @@ import { site } from '../data/site';
   }
 
   .hero-content {
-    position: relative;
-    z-index: 1;
-    /* Match InnovateNOW .studio-hero-content spacing so logos align */
-    padding: clamp(1rem, 3.5vh, 2.5rem) 0;
-    display: grid;
-    justify-items: center;
-    gap: 0.75rem;
     /* Wide enough for ~2 headline lines at full type size on desktop */
     width: min(100% - 2rem, 64rem);
-    margin-inline: auto;
-  }
-
-  .hero-wordmark {
-    /* Same width as InnovateNOW .studio-logo */
-    width: min(100%, 22rem);
-    /* No offset outline — PNG already carries brand glow */
-    filter: drop-shadow(0 10px 28px rgba(0, 0, 0, 0.35));
   }
 
   .hero-title {
