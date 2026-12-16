@@ -426,29 +426,29 @@ const jsonLd = {
     padding: 0 1.25rem 0.25rem;
   }
 
-  /* White outlined button — matches platform listen-on art language */
+  /* White skinny rectangular box — square corners, filled white bar */
   .listen-platforms-cta {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 2.1rem;
-    padding: 0.4em 1.35em;
-    border: 1px solid rgba(255, 255, 255, 0.9);
-    border-radius: 0.55rem;
-    background: transparent;
-    color: #fff;
+    min-height: 1.85rem;
+    padding: 0.3em 1.15em;
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    border-radius: 0;
+    background: #fff;
+    color: #111;
     text-decoration: none;
     font-family: var(--font-display);
-    font-size: 0.68rem;
-    letter-spacing: 0.14em;
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
     transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
   }
 
   .listen-platforms-cta:hover {
-    background: #fff;
-    color: #111;
-    border-color: #fff;
+    background: transparent;
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.95);
   }
 
   .platforms-track {
