@@ -86,6 +86,12 @@ const jsonLd = {
       <p class="listen-tagline reveal reveal-delay-1">
         {podcast.tagline}. Hosted by {podcast.host}.
       </p>
+      <a
+        class="listen-platforms-cta reveal reveal-delay-2"
+        href="#platforms"
+      >
+        Listen &amp; Subscribe
+      </a>
     </div>
   </section>
 
@@ -328,8 +334,12 @@ const jsonLd = {
 </BaseLayout>
 
 <style>
-  .listen-hero {
-    /* min-height / overflow from .brand-hero */
+  /*
+    Shorter than default .brand-hero so the platforms rail peeks at the
+    bottom of the first viewport (logo-first; carousel visible below).
+  */
+  .listen-hero.brand-hero {
+    min-height: calc(100svh - var(--header-h) - 13.25rem);
     background: #05070c;
   }
 
@@ -358,8 +368,8 @@ const jsonLd = {
   }
 
   /*
-    Clean mark PNG + CSS-only circular wash (same idea as NUV/InnovateNOW
-    soft halo — thin, feathered, no rectangular baked edge).
+    Thin soft circular halo — matched to NUV / InnovateNOW baked glow
+    subtlety (hugs the mark; no thick outer wash).
   */
   .listen-hero .brand-hero-logo-slot::before {
     content: '';
@@ -367,31 +377,30 @@ const jsonLd = {
     z-index: 0;
     left: 50%;
     top: 50%;
-    /* Larger than the mark so the feathered wash shows past the logo edge */
-    width: 128%;
-    height: 128%;
+    width: 104%;
+    height: 104%;
     transform: translate(-50%, -50%);
     border-radius: 50%;
     background: radial-gradient(
       circle at center,
-      rgba(255, 255, 255, 0.5) 0%,
-      rgba(255, 255, 255, 0.3) 32%,
-      rgba(255, 255, 255, 0.12) 54%,
-      transparent 72%
+      rgba(255, 255, 255, 0.12) 0%,
+      rgba(255, 255, 255, 0.05) 42%,
+      transparent 70%
     );
-    filter: blur(40px);
+    filter: blur(22px);
     pointer-events: none;
   }
 
   .listen-hero .listen-logo {
     position: relative;
     z-index: 1;
-    /* Depth only — matches .brand-hero-logo; glow is the radial above */
+    /* Same depth as shared .brand-hero-logo */
     filter: drop-shadow(0 10px 28px rgba(0, 0, 0, 0.35));
   }
 
   .listen-hero-content {
     width: min(100% - 2rem, 42rem);
+    gap: 0.85rem;
   }
 
   .listen-tagline {
@@ -401,11 +410,36 @@ const jsonLd = {
     font-size: clamp(0.98rem, 1.6vw, 1.12rem);
   }
 
-  /* keepinnoalive-style floating platform rail */
+  /* Quiet hero CTA — text + hairline, not a thick pill / Spotify lockup */
+  .listen-platforms-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 0.15rem;
+    padding: 0.35rem 0;
+    border: 0;
+    border-bottom: 1px solid rgba(201, 164, 92, 0.55);
+    background: transparent;
+    color: var(--color-gold-bright);
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .listen-platforms-cta:hover {
+    color: var(--color-white);
+    border-bottom-color: rgba(255, 255, 255, 0.7);
+  }
+
+  /* keepinnoalive-style floating platform rail — peeks into first viewport */
   .platforms-carousel {
     background: #000;
-    padding: clamp(2.25rem, 5vh, 3.5rem) 0;
+    padding: 0.85rem 0 clamp(1.75rem, 4vh, 2.75rem);
     overflow: hidden;
+    scroll-margin-top: var(--header-h);
   }
 
   .platforms-track {
@@ -415,7 +449,7 @@ const jsonLd = {
     overscroll-behavior-x: contain;
     scroll-snap-type: x proximity;
     scroll-padding-inline: max(1.25rem, calc((100vw - 72rem) / 2));
-    padding: 1.75rem max(1.25rem, calc((100vw - 72rem) / 2));
+    padding: 0.85rem max(1.25rem, calc((100vw - 72rem) / 2)) 0.5rem;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: thin;
     scrollbar-color: rgba(255, 255, 255, 0.35) transparent;
@@ -430,7 +464,7 @@ const jsonLd = {
     flex: 0 0 min(17.5rem, 72vw);
     scroll-snap-align: start;
     display: grid;
-    gap: 1rem;
+    gap: 0.65rem;
     justify-items: center;
     align-content: start;
   }
@@ -465,31 +499,33 @@ const jsonLd = {
     object-fit: cover;
   }
 
+  /* Skinny rectangle — no pill radius */
   .platform-cta {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 2.55rem;
-    padding: 0.55em 1.15em;
-    border-radius: 999px;
+    width: 100%;
+    min-height: 1.85rem;
+    padding: 0.3em 0.85em;
+    border-radius: 0;
+    border: 1px solid rgba(255, 255, 255, 0.85);
     background: #fff;
     color: #111;
     text-decoration: none;
     font-family: var(--font-display);
-    font-size: 0.68rem;
+    font-size: 0.62rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    box-shadow:
-      0 0 18px rgba(255, 255, 255, 0.45),
-      0 6px 18px rgba(0, 0, 0, 0.35);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: none;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
   }
 
   .platform-cta:hover {
-    transform: translateY(-1px);
-    box-shadow:
-      0 0 26px rgba(255, 255, 255, 0.6),
-      0 8px 22px rgba(0, 0, 0, 0.4);
+    background: transparent;
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.9);
+    box-shadow: none;
+    transform: none;
   }
 
   .listen-intro {
