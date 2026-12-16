@@ -11,8 +11,9 @@ import {
   spotifyShowEmbed,
 } from '../data/podcast';
 
-const featured = episodes[0];
-const rest = episodes.slice(1);
+const featuredSlug = 's1-episode-14-encore';
+const featured = episodes.find((episode) => episode.slug === featuredSlug) ?? episodes[0];
+const rest = episodes.filter((episode) => episode.slug !== featured.slug);
 const sizzleRate = podcast.sizzle.playbackRate;
 const spotifyShowUrl =
   podcast.platforms.find((p) => p.label === 'Spotify')?.href ??
@@ -159,53 +160,39 @@ const jsonLd = {
 
   {
     featured && (
-      <section class="section section-light featured" id="latest">
-        <div class="container featured-grid">
-          {featured.image && (
-            <div class="featured-art reveal">
-              <img
-                src={featured.image}
-                alt=""
-                width="640"
-                height="640"
-                loading="eager"
-                decoding="async"
-              />
-            </div>
-          )}
-          <div class="featured-body reveal reveal-delay-1">
-            <p class="eyebrow dark">Latest episode</p>
-            <h2 class="section-title dark">{episodeHeading(featured)}</h2>
-            <p class="featured-meta">{episodeMeta(featured)} · Season 1</p>
-            <p class="featured-copy">{featured.description}</p>
-            <div class="featured-actions">
-              <a
-                class="btn btn-solid-gold"
-                href={spotifyEpisodeUrl(featured.spotifyEpisodeId)}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Open in Spotify
-              </a>
-              <a
-                class="notes-link"
-                href={`${podcast.sourceSite}${featured.sourcePath}`}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Episode notes
-              </a>
-            </div>
-            <div class="embed-shell light">
-              <iframe
-                title={`${episodeMeta(featured)} — ${featured.guest}`}
-                src={spotifyEpisodeEmbed(featured.spotifyEpisodeId)}
-                width="100%"
-                height="232"
-                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-                loading="lazy"
-              ></iframe>
-            </div>
+      <section class="section featured" id="featured">
+        <div class="container featured-body reveal">
+          <p class="eyebrow">Featured Episode</p>
+          <h2 class="section-title">{episodeHeading(featured)}</h2>
+          <p class="featured-meta">{episodeMeta(featured)} · Season 1</p>
+          <div class="embed-shell compact featured-embed">
+            <iframe
+              title={`${episodeMeta(featured)} — ${featured.guest}`}
+              src={spotifyEpisodeEmbed(featured.spotifyEpisodeId)}
+              width="100%"
+              height="152"
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+              loading="lazy"
+            ></iframe>
+          </div>
+          <p class="featured-copy">{featured.description}</p>
+          <div class="featured-actions">
+            <a
+              class="btn btn-solid-gold"
+              href={spotifyEpisodeUrl(featured.spotifyEpisodeId)}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Open in Spotify
+            </a>
+            <a
+              class="notes-link"
+              href={`${podcast.sourceSite}${featured.sourcePath}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Episode notes
+            </a>
           </div>
         </div>
       </section>
@@ -678,46 +665,52 @@ const jsonLd = {
     border-radius: 12px;
   }
 
-  .featured-grid {
-    display: grid;
-    gap: 1.75rem;
+  /*
+    Feature band: deeper KIA brand red (matches Spotify glow reds on this
+    page — not black, not the light beige section-light paper).
+  */
+  .featured.section {
+    background:
+      radial-gradient(ellipse at 18% 0%, rgba(201, 164, 92, 0.14), transparent 48%),
+      linear-gradient(180deg, #9a1f28 0%, #7a141c 52%, #681018 100%);
+    color: var(--color-white);
   }
 
-  .featured-art {
-    overflow: hidden;
-    border: 1px solid rgba(12, 11, 10, 0.1);
-    background: rgba(12, 11, 10, 0.04);
+  .featured-body {
+    max-width: 42rem;
   }
 
-  .featured-art img {
-    width: 100%;
-    aspect-ratio: 2 / 1;
-    object-fit: cover;
-    object-position: center;
+  .featured .eyebrow {
+    color: var(--color-gold-bright);
   }
 
-  .featured .section-title.dark,
-  .guest .section-title.dark,
-  .eyebrow.dark {
+  .featured .section-title {
+    color: var(--color-white);
+  }
+
+  .guest .section-title.dark {
     color: var(--color-ink);
   }
 
-  .eyebrow.dark {
-    color: var(--color-gold-dim);
-  }
-
   .featured-meta {
-    margin: -0.65rem 0 1rem;
+    margin: -0.65rem 0 1.15rem;
     font-family: var(--font-display);
     font-size: 0.72rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--color-gold-dim);
+    color: rgba(224, 191, 116, 0.88);
+  }
+
+  .featured-embed {
+    margin: 0 0 1.25rem;
+    background: rgba(0, 0, 0, 0.22);
+    border-color: rgba(201, 164, 92, 0.28);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
   }
 
   .featured-copy {
     max-width: 42rem;
-    color: #4f4a43;
+    color: rgba(250, 249, 247, 0.88);
     margin: 0 0 1.15rem;
   }
 
@@ -726,7 +719,7 @@ const jsonLd = {
     flex-wrap: wrap;
     align-items: center;
     gap: 0.85rem 1.25rem;
-    margin-bottom: 1.25rem;
+    margin-bottom: 0;
   }
 
   .notes-link {
@@ -735,11 +728,11 @@ const jsonLd = {
     letter-spacing: 0.12em;
     text-transform: uppercase;
     text-decoration: none;
-    color: #6b5a35;
+    color: var(--color-gold-bright);
   }
 
   .notes-link:hover {
-    color: var(--color-ink);
+    color: var(--color-white);
   }
 
   .episode-list {
@@ -901,11 +894,6 @@ const jsonLd = {
       width: 26rem;
       max-width: none;
       zoom: 0.75;
-    }
-
-    .featured-grid {
-      grid-template-columns: minmax(16rem, 22rem) minmax(0, 1fr);
-      align-items: start;
     }
 
     .episode-card {
