@@ -5,29 +5,54 @@ import { mailtoConnect } from '../data/site';
 const labLinkHref = 'https://nottinghamspirk.com';
 const labLinkPhrase = 'applied research and innovation lab';
 
-const pillars = [
+type PillarParagraph =
+  | { text: string }
+  | { before: string; link: true; after: string };
+
+const pillars: {
+  title: string;
+  logo: string;
+  logoAlt: string;
+  paragraphs: PillarParagraph[];
+}[] = [
   {
     title: 'Strategic Capital',
     logo: '/images/innovatenow/pillar-nuv.png',
     logoAlt: 'Nottingham Unlimited Ventures',
-    bodyBefore:
-      'We provide patient capital and strategic partnership to founders and fund managers building the next generation of transformative businesses. Our investment philosophy prioritizes long-term value creation over quick exits, providing the runway innovators need to build category-defining companies.',
+    paragraphs: [
+      {
+        text: 'We provide patient capital and strategic partnership to founders and fund managers building the next generation of transformative businesses.',
+      },
+      {
+        text: 'Our investment philosophy prioritizes long-term value creation over quick exits, providing the runway innovators need to build category-defining companies.',
+      },
+    ],
   },
   {
     title: 'Company Builder',
     logo: '/images/innovatenow/pillar-invs.png',
     logoAlt: 'InnovateNOW Venture Studio',
-    bodyBefore:
-      'We provide critical growth through access to our network of strategic development partners and investor network. Our applied research and innovation lab enables design, manufacturing, prototyping, testing and validation of emerging opportunities before deployment into our venture ecosystem.',
+    paragraphs: [
+      {
+        text: 'We provide critical growth through access to our network of strategic development partners and investor network.',
+      },
+      {
+        text: 'Our applied research and innovation lab enables design, manufacturing, prototyping, testing and validation of emerging opportunities before deployment into our venture ecosystem.',
+      },
+    ],
   },
   {
     title: 'Innovation Lab',
     logo: '/images/innovatenow/pillar-ns.png',
     logoAlt: 'Nottingham Spirk',
-    bodyBefore: 'For 55 years, our ',
-    bodyLink: true,
-    bodyAfter:
-      ' partner for design for manufacturing, prototyping, testing and validating emerging opportunities before deployment into our venture and corporate client ecosystem.',
+    paragraphs: [
+      {
+        before: 'For 55 years, our ',
+        link: true,
+        after:
+          ' partner for design for manufacturing, prototyping, testing and validating emerging opportunities before deployment into our venture and corporate client ecosystem.',
+      },
+    ],
   },
 ];
 
@@ -111,15 +136,21 @@ const audiences = [
                 />
               </div>
               <h3>{pillar.title}</h3>
-              <p>
-                {pillar.bodyBefore}
-                {pillar.bodyLink && (
-                  <a href={labLinkHref} target="_blank" rel="noopener noreferrer">
-                    {labLinkPhrase}
-                  </a>
+              <div class="pillar-body">
+                {pillar.paragraphs.map((paragraph) =>
+                  'text' in paragraph ? (
+                    <p>{paragraph.text}</p>
+                  ) : (
+                    <p>
+                      {paragraph.before}
+                      <a href={labLinkHref} target="_blank" rel="noopener noreferrer">
+                        {labLinkPhrase}
+                      </a>
+                      {paragraph.after}
+                    </p>
+                  )
                 )}
-                {pillar.bodyAfter}
-              </p>
+              </div>
             </article>
           ))
         }
@@ -434,19 +465,28 @@ const audiences = [
     color: var(--color-white);
   }
 
-  .pillar p,
+  .pillar-body,
   .audience-grid p {
     margin: 0;
   }
 
+  .pillar-body {
+    display: grid;
+    gap: 0.7rem;
+    width: 100%;
+    max-width: 18.5rem;
+  }
+
   .pillar p {
-    /* Fixed measure + justify = clean straight left/right column edges */
+    margin: 0;
+    /* Keep even column edges without justify rivers on short lines */
     max-width: 18.5rem;
     width: 100%;
-    text-align: justify;
-    text-justify: inter-word;
+    text-align: left;
+    text-wrap: pretty;
     hyphens: auto;
-    line-height: 1.55;
+    -webkit-hyphens: auto;
+    line-height: 1.5;
   }
 
   .audience-grid p {
