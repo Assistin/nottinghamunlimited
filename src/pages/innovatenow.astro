@@ -341,7 +341,7 @@ const audiences = [
     display: grid;
     gap: 0.75rem;
     align-content: start;
-    justify-items: start;
+    justify-items: center;
     width: 100%;
     max-width: 18.5rem;
     margin-inline: auto;
@@ -356,6 +356,7 @@ const audiences = [
     overflow: visible;
     padding: 0.35rem;
     box-sizing: border-box;
+    margin-inline: auto;
   }
 
   .pillar-logo {
@@ -422,8 +423,11 @@ const audiences = [
   }
 
   .pillar h3 {
-    text-align: left;
+    text-align: center;
     width: 100%;
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
   }
 
   .audience-grid h3 {
@@ -436,11 +440,12 @@ const audiences = [
   }
 
   .pillar p {
-    /* Tighter measure so columns read as pillars, not a wide wrap */
+    /* Fixed measure + justify = clean straight left/right column edges */
     max-width: 18.5rem;
     width: 100%;
-    text-align: left;
-    text-wrap: pretty;
+    text-align: justify;
+    text-justify: inter-word;
+    hyphens: auto;
     line-height: 1.55;
   }
 
