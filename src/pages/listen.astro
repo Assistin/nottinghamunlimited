@@ -123,27 +123,30 @@ const jsonLd = {
             ></path>
           </svg>
         </button>
-        <div class="platforms-track reveal reveal-delay-3" tabindex="0">
-          {
-            podcast.platforms.map((platform) => (
-              <a
-                class="platform-link"
-                href={platform.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${platform.label} — open show`}
-              >
-                <img
-                  src={platform.image}
-                  alt=""
-                  width="756"
-                  height="569"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </a>
-            ))
-          }
+        <div class="platforms-viewport">
+          {/* No .reveal: rise-in fill-mode locks transform and kills the slide. */}
+          <div class="platforms-track" tabindex="0">
+            {
+              podcast.platforms.map((platform) => (
+                <a
+                  class="platform-link"
+                  href={platform.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${platform.label} — open show`}
+                >
+                  <img
+                    src={platform.image}
+                    alt=""
+                    width="756"
+                    height="569"
+                    loading="eager"
+                    decoding="async"
+                  />
+                </a>
+              ))
+            }
+          </div>
         </div>
         <button
           type="button"
@@ -504,29 +507,50 @@ const jsonLd = {
     pointer-events: none;
   }
 
-  .platforms-track {
+  /*
+    Clip + edge fade: leftmost badge soft-fades at the left edge,
+    rightmost at the right — so slide-in/out reads as a continuous rail.
+  */
+  .platforms-viewport {
     flex: 1 1 auto;
     min-width: 0;
-    display: flex;
-    /* Center when it fits; fall back to start when overflowing so Spotify isn’t clipped */
-    justify-content: center;
-    justify-content: safe center;
-    flex-wrap: nowrap;
-    gap: clamp(0.65rem, 1.6vw, 1.15rem);
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    /* Proximity only — mandatory snap fought arrow scrollTo steps */
-    scroll-snap-type: x proximity;
-    scroll-padding-inline: 0.75rem;
+    overflow: hidden;
+    pointer-events: auto;
     /* Extra vertical pad so hover lift + glow aren’t clipped */
-    padding: 0.7rem 0.5rem 0.55rem;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
+    padding: 0.7rem 0;
+    /* Soft edge fade: leftmost badge dissolves at left, rightmost at right */
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0,
+      #000 3.25rem,
+      #000 calc(100% - 3.25rem),
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent 0,
+      #000 3.25rem,
+      #000 calc(100% - 3.25rem),
+      transparent 100%
+    );
+  }
+
+  .platforms-track {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: clamp(0.65rem, 1.6vw, 1.15rem);
+    width: max-content;
+    max-width: none;
+    /* Flush to viewport edges so edge badges sit in the mask fade */
+    padding: 0;
+    transform: translate3d(0, 0, 0);
+    will-change: transform;
     pointer-events: auto;
   }
 
-  .platforms-track::-webkit-scrollbar {
-    display: none;
+  .platforms-track.is-animating {
+    pointer-events: none;
   }
 
   .platforms-track:focus-visible {
@@ -586,7 +610,6 @@ const jsonLd = {
   .platform-link {
     flex: 0 0 auto;
     width: min(11.5rem, 42vw);
-    scroll-snap-align: center;
     display: block;
     line-height: 0;
     text-decoration: none;
@@ -944,41 +967,116 @@ const jsonLd = {
 
 <script>
   const carousel = document.getElementById('platforms');
+  const viewport = carousel?.querySelector<HTMLElement>('.platforms-viewport');
   const track = carousel?.querySelector<HTMLElement>('.platforms-track');
   const prevBtn = carousel?.querySelector<HTMLButtonElement>('.platforms-arrow-prev');
   const nextBtn = carousel?.querySelector<HTMLButtonElement>('.platforms-arrow-next');
 
-  if (track && prevBtn && nextBtn) {
+  if (viewport && track && prevBtn && nextBtn) {
+    const SLIDE_MS = 480;
+    const EASING = 'cubic-bezier(0.22, 1, 0.36, 1)';
+    let animating = false;
+
     const links = () => Array.from(track.querySelectorAll<HTMLElement>('.platform-link'));
 
+    const stepSize = () => {
+      const items = links();
+      if (!items.length) return 0;
+      const styles = getComputedStyle(track);
+      const gap = parseFloat(styles.columnGap || styles.gap || '0') || 0;
+      return items[0].getBoundingClientRect().width + gap;
+    };
+
+    const waitTransition = () =>
+      new Promise<void>((resolve) => {
+        const done = (event: TransitionEvent) => {
+          if (event.propertyName !== 'transform') return;
+          track.removeEventListener('transitionend', done);
+          resolve();
+        };
+        track.addEventListener('transitionend', done);
+        window.setTimeout(() => {
+          track.removeEventListener('transitionend', done);
+          resolve();
+        }, SLIDE_MS + 80);
+      });
+
     /*
-      Rotate the badge order in the DOM so each click advances one platform
-      even when most badges already fit (desktop scroll range is only ~2 steps).
-      Keep scroll pinned to the start so the new “first” badges stay in view.
+      Smooth one-badge slide, then rotate DOM so the rail can wrap forever.
+      Next: slide left → move first badge to end → reset transform.
+      Prev: prepend last badge off-screen → slide right into place.
     */
-    const cycle = (direction: 1 | -1) => {
+    const cycle = async (direction: 1 | -1) => {
+      if (animating) return;
       const items = links();
       if (items.length < 2) return;
 
+      const step = stepSize();
+      if (step <= 0) return;
+
+      animating = true;
+      track.classList.add('is-animating');
+
       if (direction > 0) {
+        track.style.transition = `transform ${SLIDE_MS}ms ${EASING}`;
+        track.style.transform = `translate3d(${-step}px, 0, 0)`;
+        await waitTransition();
+        track.style.transition = 'none';
         track.appendChild(items[0]);
+        track.style.transform = 'translate3d(0, 0, 0)';
+        void track.offsetWidth;
       } else {
+        track.style.transition = 'none';
         track.insertBefore(items[items.length - 1], items[0]);
+        track.style.transform = `translate3d(${-step}px, 0, 0)`;
+        void track.offsetWidth;
+        track.style.transition = `transform ${SLIDE_MS}ms ${EASING}`;
+        track.style.transform = 'translate3d(0, 0, 0)';
+        await waitTransition();
+        track.style.transition = 'none';
       }
-      track.scrollLeft = 0;
+
+      track.classList.remove('is-animating');
+      animating = false;
     };
 
-    prevBtn.addEventListener('click', () => cycle(-1));
-    nextBtn.addEventListener('click', () => cycle(1));
+    prevBtn.addEventListener('click', () => {
+      void cycle(-1);
+    });
+    nextBtn.addEventListener('click', () => {
+      void cycle(1);
+    });
 
     track.addEventListener('keydown', (event) => {
       if (event.key === 'ArrowLeft') {
         event.preventDefault();
-        cycle(-1);
+        void cycle(-1);
       } else if (event.key === 'ArrowRight') {
         event.preventDefault();
-        cycle(1);
+        void cycle(1);
       }
     });
+
+    /* Light touch swipe — same one-badge rotate as the arrows */
+    let touchStartX: number | null = null;
+    viewport.addEventListener(
+      'touchstart',
+      (event) => {
+        touchStartX = event.changedTouches[0]?.clientX ?? null;
+      },
+      { passive: true },
+    );
+    viewport.addEventListener(
+      'touchend',
+      (event) => {
+        if (touchStartX == null) return;
+        const endX = event.changedTouches[0]?.clientX ?? touchStartX;
+        const delta = endX - touchStartX;
+        touchStartX = null;
+        if (Math.abs(delta) < 40) return;
+        void cycle(delta < 0 ? 1 : -1);
+      },
+      { passive: true },
+    );
   }
 </script>
