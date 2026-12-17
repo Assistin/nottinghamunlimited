@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { mailtoConnect, site } from '../data/site';
+import { site } from '../data/site';
 import {
   episodeHeading,
   episodeMeta,
@@ -276,27 +276,6 @@ const jsonLd = {
         {' '}
         <a href={`mailto:${site.email}`}>{site.email}</a>.
       </p>
-    </div>
-  </section>
-
-  <section class="section section-light guest" id="guest">
-    <div class="container guest-panel">
-      <h2 class="section-title dark">Guest or recommend someone</h2>
-      <p>
-        Interested in being a guest, or know someone who should be on the show?
-        Email Quinn — no web form.
-      </p>
-      <div class="guest-actions">
-        <a class="btn btn-solid-gold" href={mailtoConnect('Podcast guest inquiry')}>
-          Be a guest
-        </a>
-        <a
-          class="btn btn-outline-dark"
-          href={mailtoConnect('Podcast guest recommendation')}
-        >
-          Recommend someone
-        </a>
-      </div>
     </div>
   </section>
 </BaseLayout>
@@ -711,7 +690,6 @@ const jsonLd = {
 
   .muted a,
   .notes-link,
-  .guest-panel a:not(.btn),
   .archive-note a {
     color: var(--color-gold-bright);
   }
@@ -760,10 +738,6 @@ const jsonLd = {
 
   .featured .section-title {
     color: var(--color-white);
-  }
-
-  .guest .section-title.dark {
-    color: var(--color-ink);
   }
 
   .featured-meta {
@@ -942,44 +916,6 @@ const jsonLd = {
     margin: 2rem 0 0;
     max-width: 40rem;
     font-size: 0.92rem;
-  }
-
-  .guest-panel {
-    max-width: 42rem;
-  }
-
-  .guest-panel p {
-    color: #4f4a43;
-    margin: 0 0 1.25rem;
-  }
-
-  .guest-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem 1rem;
-  }
-
-  .btn-solid-gold {
-    border-color: var(--color-gold);
-    background: var(--color-gold);
-    color: var(--color-ink);
-  }
-
-  .btn-solid-gold:hover {
-    background: var(--color-gold-bright);
-    border-color: var(--color-gold-bright);
-    color: var(--color-ink);
-  }
-
-  .btn-outline-dark {
-    border-color: rgba(12, 11, 10, 0.35);
-    color: var(--color-ink);
-  }
-
-  .btn-outline-dark:hover {
-    background: var(--color-ink);
-    color: var(--color-white);
-    border-color: var(--color-ink);
   }
 
   @media (min-width: 900px) {
