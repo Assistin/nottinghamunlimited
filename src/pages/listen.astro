@@ -170,18 +170,17 @@ const jsonLd = {
     <section class="section listen-intro">
       <div class="container intro-grid">
         <div class="reveal">
-          <h2 class="section-title">Listen in</h2>
-          <p>
+          <h2 class="section-title listen-in-title">LISTEN: SHOW INTRO</h2>
+          <p class="listen-in-support">
             Ten-minute conversations with founders, operators, and innovation leaders about keeping innovation alive.
           </p>
-          <p class="muted">
+          <p class="muted listen-in-support">
             Sixteen episodes. Play the show introduction, or choose an app.
           </p>
         </div>
         <div class="intro-media reveal reveal-delay-1">
           <div class="embed-shell">
-            <p class="intro-card-title">LISTEN: SHOW INTRO</p>
-            <p class="intro-card-support">This is the show introduction.</p>
+            <p class="intro-card-title">Show Introduction</p>
             <iframe
               title={`Introducing “${podcast.name}” trailer on Spotify`}
               src={trailerEmbed}
@@ -687,35 +686,34 @@ const jsonLd = {
     pointer-events: none;
   }
 
-  .intro-grid p:not(.intro-card-title):not(.intro-card-support) {
+  .listen-in-title {
+    font-size: clamp(2.15rem, 4.2vw, 3.15rem);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+
+  .intro-grid p:not(.intro-card-title) {
     /* Wider measure so the intro copy wraps later and the section stays shorter */
     max-width: none;
     color: var(--color-warm-grey);
   }
 
+  .listen-intro .listen-in-support {
+    font-size: clamp(1.12rem, 1.55vw, 1.28rem);
+    font-weight: 700;
+    line-height: 1.45;
+  }
+
   .intro-card-title {
     position: relative;
     z-index: 1;
-    margin: 0;
+    margin: 0 0 0.55rem;
     font-family: var(--font-display);
-    font-size: 1.15rem;
+    font-size: 0.78rem;
     font-weight: 700;
-    letter-spacing: 0.08em;
-    line-height: 1.2;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     color: #fff;
-  }
-
-  .intro-card-support {
-    position: relative;
-    z-index: 1;
-    margin: 0.28rem 0 0.6rem;
-    font-family: var(--font-body);
-    font-size: 0.82rem;
-    font-weight: 400;
-    line-height: 1.35;
-    letter-spacing: 0.01em;
-    color: var(--color-warm-grey);
   }
 
   /*
