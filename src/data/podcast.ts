@@ -269,7 +269,7 @@ export const episodes: PodcastEpisode[] = [
     description:
       'Scott Colosimo, CEO of e-mobility company LAND Energy, is a seasoned innovator and disruptor — and this is his second venture startup, built as a data innovation platform.',
     tileBio:
-      'Scott is CEO of the Cleveland e-mobility company LAND Energy. He previously founded and sold Cleveland Cyclewerks.',
+      'Scott is CEO of LAND Energy in Cleveland, building the intelligence layer for energy and mobility. LAND builds the machines and the energy layer, with a connected swappable battery system across vehicles, batteries, IoT, and data.',
     spotifyEpisodeId: '5BYGHfZPFuyvA1iujnkvdy',
     sourcePath: '/episodes/s1-episode2',
     image: '/images/podcast/episodes/s1e02.jpg?v=clean',
