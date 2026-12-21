@@ -189,7 +189,7 @@ const jsonLd = {
               title={`Introducing “${podcast.name}” trailer on Spotify`}
               src={trailerEmbed}
               width="100%"
-              height="352"
+              height="152"
               allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
               loading="lazy"
             ></iframe>
@@ -491,7 +491,7 @@ const jsonLd = {
     bottom: clamp(-1.75rem, -3.5vh, -0.85rem);
     margin: 0;
     background: transparent;
-    padding: 0 0.2rem;
+    padding: 0 clamp(0.85rem, 2.2vw, 1.5rem);
     overflow: visible;
     scroll-margin-top: var(--header-h);
     display: flex;
@@ -659,13 +659,15 @@ const jsonLd = {
   .intro-grid {
     display: grid;
     gap: 2rem;
+    align-items: stretch;
   }
 
   .intro-media {
     position: relative;
     display: grid;
     gap: 1rem;
-    align-content: start;
+    align-content: stretch;
+    height: 100%;
   }
 
   /* Soft glow behind the Spotify card */
@@ -741,6 +743,9 @@ const jsonLd = {
   .listen-intro .embed-shell {
     position: relative;
     z-index: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
     background: rgba(140, 24, 32, 0.22);
     border-color: rgba(255, 190, 190, 0.2);
     box-shadow:
@@ -750,6 +755,10 @@ const jsonLd = {
   }
 
   .listen-intro .embed-shell iframe {
+    flex: 1 1 auto;
+    width: 100%;
+    min-height: 152px;
+    height: 152px;
     opacity: 1;
     filter: none;
   }
@@ -994,19 +1003,24 @@ const jsonLd = {
 
   @media (min-width: 900px) {
     /*
-      Desktop Spotify card at 75%. zoom scales layout + paint together so
-      the iframe keeps its prior 26rem / 352px geometry (full Spotify UI)
-      while the grid only reserves 19.5rem.
+      Landscape show-intro card: album art left, title and controls right.
+      Column width keeps the player rectangular; height follows the copy block.
     */
     .intro-grid {
-      grid-template-columns: minmax(0, 1fr) 19.5rem;
-      align-items: start;
+      /* Leave enough room for the one-line LISTEN: SHOW INTRO heading */
+      grid-template-columns: minmax(0, 1fr) minmax(24rem, 28rem);
+      align-items: stretch;
     }
 
     .listen-intro .intro-media {
-      width: 26rem;
+      width: auto;
       max-width: none;
-      zoom: 0.75;
+      zoom: 1;
+    }
+
+    .listen-intro .embed-shell iframe {
+      height: 100%;
+      min-height: 152px;
     }
 
     /* ~125% of the prior 16rem list thumb → ~20rem tile cells */
