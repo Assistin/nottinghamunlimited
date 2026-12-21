@@ -285,7 +285,7 @@ export const episodes: PodcastEpisode[] = [
       'Kyle and Tyler are former Amazon executives who share how Amazon approaches innovation. They are partners at The Lab Consult, and Tyler hosts the Think like Amazon podcast.',
     spotifyEpisodeId: '1khRikC52Nfs833ek45AsT',
     sourcePath: '/episodes/s1-episode1',
-    image: '/images/podcast/episodes/s1e01.jpg?v=edge',
+    image: '/images/podcast/episodes/s1e01.jpg?v=names',
   },
 ];
 
