@@ -208,20 +208,14 @@ const jsonLd = {
           <p class="featured-meta">{episodeMeta(featured)} · The Series</p>
           <div class="featured-embed-slot">
             <div class="embed-shell compact featured-embed">
-              <div class="featured-player-clip">
-                <iframe
-                  title={`${episodeMeta(featured)} — ${featured.guest}`}
-                  src={spotifyEpisodeEmbed(featured.spotifyEpisodeId)}
-                  width="100%"
-                  height="152"
-                  allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-                  loading="lazy"
-                ></iframe>
-                <span class="player-corner player-corner-tl" aria-hidden="true"></span>
-                <span class="player-corner player-corner-tr" aria-hidden="true"></span>
-                <span class="player-corner player-corner-bl" aria-hidden="true"></span>
-                <span class="player-corner player-corner-br" aria-hidden="true"></span>
-              </div>
+              <iframe
+                title={`${episodeMeta(featured)} — ${featured.guest}`}
+                src={spotifyEpisodeEmbed(featured.spotifyEpisodeId)}
+                width="100%"
+                height="232"
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                loading="lazy"
+              ></iframe>
             </div>
           </div>
           <p class="featured-copy">{featured.description}</p>
@@ -811,7 +805,10 @@ const jsonLd = {
     padding: clamp(1rem, 2.2vh, 1.4rem) 0;
   }
 
-  /* .featured-body uses shared .container (--max) — card + copy fill it */
+  /* Wider than the shared container so the player can grow past the old card */
+  .featured-body.container {
+    width: min(100% - 0.4rem, 86rem);
+  }
 
   .featured .eyebrow {
     display: inline-block;
@@ -839,68 +836,46 @@ const jsonLd = {
   }
 
   /*
-    Compact Spotify card: full width by default (mobile). On desktop, scale
-    ~125% via transform so album art + player get taller while the visual
-    right edge still matches the featured body (layout width 80% × 1.25).
+    Full Spotify card with its own rounded corners, padded so the player
+    sits inside the shell instead of being cropped flush to the edges.
   */
   .featured-embed-slot {
     width: 100%;
-    margin: 0 0 0.7rem;
+    margin: 0 0 0.85rem;
   }
 
   .featured-embed {
     width: 100%;
     max-width: none;
     margin: 0;
-    padding: 0;
-    background: transparent;
+    padding: 0.55rem;
+    background: rgba(0, 0, 0, 0.28);
     border: 0;
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
     overflow: visible;
   }
 
-  /* Crop Spotify’s padded, rounded compact embed to a sharp blue rectangle */
-  .featured-player-clip {
-    position: relative;
-    overflow: hidden;
-    height: 139px;
-    background: transparent;
-  }
-
-  .player-corner {
-    position: absolute;
-    width: 8px;
-    height: 8px;
-    background: #00519e;
-    pointer-events: none;
-    z-index: 2;
-  }
-
-  .player-corner-tl { top: 0; left: 0; }
-  .player-corner-tr { top: 0; right: 0; }
-  .player-corner-bl { bottom: 0; left: 0; }
-  .player-corner-br { bottom: 0; right: 0; }
-
   .featured-embed iframe {
     display: block;
-    width: calc(100% + 24px);
+    width: 100%;
     max-width: none;
-    height: 176px;
-    margin: -13px -12px -24px;
-    border-radius: 0;
+    height: 168px;
+    margin: 0;
+    border-radius: 12px;
     box-shadow: none;
   }
 
   @media (min-width: 900px) {
-    .featured-embed-slot {
-      /* Reserve post-scale height of the cropped player */
-      height: calc(139px * 1.25);
+    .featured-body.container {
+      width: min(100% - 3rem, 86rem);
     }
 
     .featured-embed {
-      width: 80%;
-      transform: scale(1.25);
-      transform-origin: top left;
+      padding: 1.1rem;
+    }
+
+    .featured-embed iframe {
+      height: 232px;
     }
   }
 
@@ -971,7 +946,7 @@ const jsonLd = {
     padding: 0;
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr));
-    gap: clamp(1.1rem, 2.2vw, 1.65rem);
+    gap: clamp(2rem, 3.6vw, 2.85rem);
   }
 
   .episode-tile {
