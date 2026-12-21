@@ -1052,9 +1052,9 @@ const jsonLd = {
       min-height: 152px;
     }
 
-    /* ~125% of the prior 16rem list thumb → ~20rem tile cells */
+    /* Four columns so all sixteen episodes fill even rows. */
     .episode-grid {
-      grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
 </style>
