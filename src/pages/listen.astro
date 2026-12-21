@@ -208,14 +208,20 @@ const jsonLd = {
           <p class="featured-meta">{episodeMeta(featured)} · The Series</p>
           <div class="featured-embed-slot">
             <div class="embed-shell compact featured-embed">
-              <iframe
-                title={`${episodeMeta(featured)} — ${featured.guest}`}
-                src={spotifyEpisodeEmbed(featured.spotifyEpisodeId)}
-                width="100%"
-                height="152"
-                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-                loading="lazy"
-              ></iframe>
+              <div class="featured-player-clip">
+                <iframe
+                  title={`${episodeMeta(featured)} — ${featured.guest}`}
+                  src={spotifyEpisodeEmbed(featured.spotifyEpisodeId)}
+                  width="100%"
+                  height="152"
+                  allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                  loading="lazy"
+                ></iframe>
+                <span class="player-corner player-corner-tl" aria-hidden="true"></span>
+                <span class="player-corner player-corner-tr" aria-hidden="true"></span>
+                <span class="player-corner player-corner-bl" aria-hidden="true"></span>
+                <span class="player-corner player-corner-br" aria-hidden="true"></span>
+              </div>
             </div>
           </div>
           <p class="featured-copy">{featured.description}</p>
@@ -271,7 +277,7 @@ const jsonLd = {
                     <span aria-hidden="true"> · </span>
                     The Series
                   </p>
-                  <h3>{episodeHeading(episode)}</h3>
+                  <p class="tile-bio">{episode.tileBio}</p>
                 </div>
               </a>
             </li>
@@ -846,16 +852,49 @@ const jsonLd = {
     width: 100%;
     max-width: none;
     margin: 0;
-    padding: 0.4rem;
-    background: rgba(0, 0, 0, 0.22);
-    border-color: rgba(201, 164, 92, 0.28);
-    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
+    padding: 0;
+    background: transparent;
+    border: 0;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+    overflow: visible;
+  }
+
+  /* Crop Spotify’s padded, rounded compact embed to a sharp blue rectangle */
+  .featured-player-clip {
+    position: relative;
+    overflow: hidden;
+    height: 139px;
+    background: transparent;
+  }
+
+  .player-corner {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: #00519e;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .player-corner-tl { top: 0; left: 0; }
+  .player-corner-tr { top: 0; right: 0; }
+  .player-corner-bl { bottom: 0; left: 0; }
+  .player-corner-br { bottom: 0; right: 0; }
+
+  .featured-embed iframe {
+    display: block;
+    width: calc(100% + 24px);
+    max-width: none;
+    height: 176px;
+    margin: -13px -12px -24px;
+    border-radius: 0;
+    box-shadow: none;
   }
 
   @media (min-width: 900px) {
     .featured-embed-slot {
-      /* Reserve post-scale height: iframe 152 + shell pad 0.8rem */
-      height: calc((152px + 0.8rem) * 1.25);
+      /* Reserve post-scale height of the cropped player */
+      height: calc(139px * 1.25);
     }
 
     .featured-embed {
@@ -958,7 +997,6 @@ const jsonLd = {
   .episode-tile-art {
     overflow: hidden;
     background: rgba(0, 0, 0, 0.28);
-    border-bottom: 1px solid rgba(201, 164, 92, 0.14);
   }
 
   .episode-tile-art img {
@@ -988,11 +1026,13 @@ const jsonLd = {
     color: var(--color-gold);
   }
 
-  .episode-tile-copy h3 {
+  .tile-bio {
     margin: 0;
-    font-size: 1.05rem;
-    text-transform: none;
-    letter-spacing: 0.02em;
+    color: var(--color-warm-grey);
+    font-size: 0.92rem;
+    font-weight: 400;
+    line-height: 1.45;
+    letter-spacing: 0.01em;
   }
 
   .archive-note {
