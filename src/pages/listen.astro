@@ -170,7 +170,11 @@ const jsonLd = {
     <section class="section listen-intro">
       <div class="container intro-grid">
         <div class="reveal">
-          <h2 class="section-title listen-in-title">LISTEN: SHOW INTRO</h2>
+          <h2 class="section-title listen-in-title">
+            <span class="listen-in-kicker">LISTEN:</span>
+            {' '}
+            <span class="listen-in-rest">SHOW INTRO</span>
+          </h2>
           <p class="listen-in-support">
             Ten-minute conversations with founders, operators, and innovation leaders about keeping innovation alive.
           </p>
@@ -690,6 +694,20 @@ const jsonLd = {
     font-size: clamp(2.15rem, 4.2vw, 3.15rem);
     font-weight: 700;
     letter-spacing: 0.05em;
+    color: #fff;
+  }
+
+  .listen-in-kicker {
+    display: inline-block;
+    padding: 0.12em 0.28em;
+    background: #000;
+    color: #fff;
+    font-weight: 700;
+  }
+
+  .listen-in-rest {
+    color: #fff;
+    font-weight: 700;
   }
 
   .intro-grid p:not(.intro-card-title) {
