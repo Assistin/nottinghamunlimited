@@ -19,7 +19,7 @@ export const podcast = {
   spotifyShowId: '3AUG6tAS7zlx4lPhtc3ydQ',
   /** Official show trailer: “Introducing Keeping Innovation Alive” (episodeType: trailer). */
   spotifyTrailerEpisodeId: '1jhwVN7Bs0LPm73OBym1uA',
-  /** Hosted show art for OG/share; episode tiles still use Squarespace CDN until cutover. */
+  /** Hosted show art for OG/share; episode tiles are hosted under /images/podcast/episodes/. */
   ogImage: '/images/podcast/keepinnoalive-og.jpg',
   logo: '/images/podcast/keepinnoalive-logo.png',
   sizzle: {
@@ -86,8 +86,7 @@ export const episodes: PodcastEpisode[] = [
       '“Innovation comes from being able to shift from doing something because it\'s possible, into then doing something because it’s meaningful.” Kevin Dexter has spent much of his career as a leader in consumer-branded companies.',
     spotifyEpisodeId: '3rpye7eZsctBQE05KQq4xo',
     sourcePath: '/episodes/s1-episode-16',
-    image:
-      'https://static1.squarespace.com/static/62295f85145d31649532c3fc/t/6453ce18fbdfbd61cfc7c254/1683213855406/Podcast-EpisodeTiles-S1E16-Dexter-SOCIAL-NEW.jpg?format=1500w',
+    image: '/images/podcast/episodes/s1e16.jpg',
   },
   {
     episode: 15,
@@ -98,8 +97,7 @@ export const episodes: PodcastEpisode[] = [
       'Nick is a Director for Capgemini Invent, collaborating with international clients at the crossroads of new technology — from Design to Operations. Previously Co-Founder of InGenius, the Employee Innovation Accelerator for Nestlé.',
     spotifyEpisodeId: '6bdbWj3ONRReUQtwWKVEFS',
     sourcePath: '/episodes/s1-episode-15',
-    image:
-      'https://static1.squarespace.com/static/62295f85145d31649532c3fc/t/6418bc9f5686ff28622c7d71/1679342757002/_Podcast-EpisodeTiles-Season1-Socials-S1E15.jpg?format=1500w',
+    image: '/images/podcast/episodes/s1e15.jpg',
   },
   {
     episode: 14,
@@ -110,8 +108,7 @@ export const episodes: PodcastEpisode[] = [
       'Jim McCann is an entrepreneur, business leader, author, media personality, and philanthropist whose passion is helping people deliver smiles. His belief in social connection led to founding 1-800-FLOWERS.COM, Inc.',
     spotifyEpisodeId: '4FWJvZbB6F8UDZkP8KyGCV',
     sourcePath: '/episodes/s1-episode-14-encore',
-    image:
-      'https://static1.squarespace.com/static/62295f85145d31649532c3fc/t/63a32b360ffbe11fd42bfbe6/1671637818951/Podcast-EpisodeTiles-S1E14-McCann-Social-NEW.jpg?format=1500w',
+    image: '/images/podcast/episodes/s1e14.jpg',
   },
   {
     episode: 13,
@@ -122,8 +119,7 @@ export const episodes: PodcastEpisode[] = [
       'Hank Izzo has been an innovator in consumer-packaged goods for nearly three decades. At Mars he held roles as General Manager, CMO, and VP of R&D and Innovation for global platforms including the M&M’s brand.',
     spotifyEpisodeId: '60oCSK2HmwtcOTx5bHIbJF',
     sourcePath: '/episodes/s1-episode-13',
-    image:
-      'https://static1.squarespace.com/static/62295f85145d31649532c3fc/t/63858502ae615500013458b6/1669694728381/Podcast-EpisodeTiles-S1E13-Izzo-Social-NEW.jpg?format=1500w',
+    image: '/images/podcast/episodes/s1e13.jpg',
   },
   {
     episode: 12,
@@ -134,8 +130,7 @@ export const episodes: PodcastEpisode[] = [
       'Award-winning filmmaker and scientist Valerie Weiss blends elevated, emotional storytelling across feature films and television — work often called “daringly light” for how it embraces difficult topics.',
     spotifyEpisodeId: '5VI1hahmxHalpFGu8GciVd',
     sourcePath: '/episodes/s1-episode12',
-    image:
-      'https://static1.squarespace.com/static/62295f85145d31649532c3fc/t/6385856c8cd7a156622108cc/1669694832351/Podcast-EpisodeTiles-S1E12-Weiss-Social-NEW.jpg?format=1500w',
+    image: '/images/podcast/episodes/s1e12.jpg',
   },
   {
     episode: 11,
@@ -146,8 +141,7 @@ export const episodes: PodcastEpisode[] = [
       'Rob Meyerson brings more than 30 years in aerospace, including serving as President of Blue Origin from 2003 to 2017. Today he is founder and CEO of Delalune Space.',
     spotifyEpisodeId: '2rs3mOGNk40QpOlm4Lp4gM',
     sourcePath: '/episodes/s1-episode11',
-    image:
-      'https://static1.squarespace.com/static/62295f85145d31649532c3fc/t/638586633381284c5176aabf/1669695079525/Podcast-EpisodeTiles-S1E11-ROBMEY-Social-NEW.jpg?format=1500w',
+    image: '/images/podcast/episodes/s1e11.jpg',
   },
   {
     episode: 10,
@@ -158,8 +152,7 @@ export const episodes: PodcastEpisode[] = [
       'Jennifer Thomas is Managing Director of Plug and Play Tech Center in Cleveland and leads the Healthcare Vertical nationally for the world’s largest early-stage investor, accelerator, and corporate innovation platform.',
     spotifyEpisodeId: '4hSwQmln37SJ8fZBUfR2AS',
     sourcePath: '/episodes/s1-episode10',
-    image:
-      'https://static1.squarespace.com/static/62295f85145d31649532c3fc/t/638587fb7679a464930fb074/1669695488198/Podcast-EpisodeTiles-S1E11-JENNIFER-Social-NEW.jpg?format=1500w',
+    image: '/images/podcast/episodes/s1e10.jpg',
   },
   {
     episode: 9,
@@ -170,8 +163,7 @@ export const episodes: PodcastEpisode[] = [
       'Carey Jaros, CEO of GOJO Industries, rose to lead with purpose as the pandemic began — saving lives and making life better through well-being solutions.',
     spotifyEpisodeId: '0TLy1HGlTf4xIHxvznG6AG',
     sourcePath: '/episodes/s1-episode9',
-    image:
-      'https://static1.squarespace.com/static/62295f85145d31649532c3fc/t/6385883469c96041ea86ccd1/1669695544231/Podcast-EpisodeTiles-S1E9-JAROS-Social-NEW.jpg?format=1500w',
+    image: '/images/podcast/episodes/s1e09.jpg',
   },
   {
     episode: 8,
@@ -182,8 +174,7 @@ export const episodes: PodcastEpisode[] = [
       'Kwasi Asare is a creative visionary, entrepreneur, marketer, and business development executive — founder of The FEEDIA Agency and Co-Founder of ESAIYO.',
     spotifyEpisodeId: '4JNxc0wC9IjiFcNqUikMnr',
     sourcePath: '/episodes/s1-episode8',
-    image:
-      'https://static1.squarespace.com/static/62295f85145d31649532c3fc/t/6385887bfea9e7440663ce89/1669695615965/Podcast-EpisodeTiles-S1E8-KWASI-Social-NEW.jpg?format=1500w',
+    image: '/images/podcast/episodes/s1e08.jpg',
   },
   {
     episode: 7,
@@ -194,8 +185,7 @@ export const episodes: PodcastEpisode[] = [
       'Francisco Lorite was approached by NFT Genius to develop a Metaverse called “Rebel Rabbits” — a launch pad into a broader multimedia platform.',
     spotifyEpisodeId: '5ipillHPC9ryYhx8rjPn2o',
     sourcePath: '/episodes/s1-episode7',
-    image:
-      'https://static1.squarespace.com/static/62295f85145d31649532c3fc/t/63f4476adee0f944a692dcca/1676953455643/Podcast-EpisodeTiles-S1-E7-02-19-21.png?format=1500w',
+    image: '/images/podcast/episodes/s1e07.jpg',
   },
   {
     episode: 6,
@@ -206,8 +196,7 @@ export const episodes: PodcastEpisode[] = [
       'Brian Smith co-founded RedCrow with Jerry Harrison, building community around raising capital for medical startups — innovation through connection, not just capital.',
     spotifyEpisodeId: '1djdjCD05xbqbS4vcTNGX5',
     sourcePath: '/episodes/s1-episode-6',
-    image:
-      'https://static1.squarespace.com/static/62295f85145d31649532c3fc/t/638589543381284c5176efc7/1669695832302/Podcast-EpisodeTiles-S1E6-BRIANSMITH-Social-NEW.jpg?format=1500w',
+    image: '/images/podcast/episodes/s1e06.jpg',
   },
   {
     episode: 5,
@@ -218,8 +207,7 @@ export const episodes: PodcastEpisode[] = [
       'Mike Dunn, former President of Twentieth Century Fox Home Entertainment, was a pivotal Hollywood leader bringing movies into our homes.',
     spotifyEpisodeId: '5SFkCePvwdSXZEPpPXPPzU',
     sourcePath: '/episodes/s1-episode5',
-    image:
-      'https://static1.squarespace.com/static/62295f85145d31649532c3fc/t/63858a0a8b2f31111dd2e96e/1669696014829/Podcast-EpisodeTiles-S1E5-MIKED-Social-NEW.jpg?format=1500w',
+    image: '/images/podcast/episodes/s1e05.jpg',
   },
   {
     episode: 4,
@@ -230,8 +218,7 @@ export const episodes: PodcastEpisode[] = [
       'Former world number-one bodyboarder Kim Feast has surfed some of the craziest waves in the world and documented elite athletes for magazines and retail.',
     spotifyEpisodeId: '22JsX8Aba6XxciuDU3movy',
     sourcePath: '/episodes/s1-episode-4',
-    image:
-      'https://static1.squarespace.com/static/62295f85145d31649532c3fc/t/63858a7a40c0a045c0af217a/1669696133546/Podcast-EpisodeTiles-S1E4-KIMF-Social-NEW.jpg?format=1500w',
+    image: '/images/podcast/episodes/s1e04.jpg',
   },
   {
     episode: 3,
@@ -242,8 +229,7 @@ export const episodes: PodcastEpisode[] = [
       'Carol Roth is a content creator, “recovering” investment banker, entrepreneur, and New York Times bestselling author who advocates for small businesses, small government, and big hair.',
     spotifyEpisodeId: '0wEi47AwrZO1qsnY9rvoKb',
     sourcePath: '/episodes/s1-episode3',
-    image:
-      'https://static1.squarespace.com/static/62295f85145d31649532c3fc/t/638b527ddfd574311609246e/1670075009600/Podcast-EpisodeTiles-S1E3-CAROL-Social-NEW.jpg?format=1500w',
+    image: '/images/podcast/episodes/s1e03.jpg',
   },
   {
     episode: 2,
@@ -254,8 +240,7 @@ export const episodes: PodcastEpisode[] = [
       'Scott Colosimo, CEO of e-mobility company LAND Energy, is a seasoned innovator and disruptor — and this is his second venture startup, built as a data innovation platform.',
     spotifyEpisodeId: '5BYGHfZPFuyvA1iujnkvdy',
     sourcePath: '/episodes/s1-episode2',
-    image:
-      'https://static1.squarespace.com/static/62295f85145d31649532c3fc/t/63858b4d1c8a9f38f1e5b201/1669696337173/Podcast-EpisodeTiles-S1E2-SCOTTC-Social-NEW.jpg?format=1500w',
+    image: '/images/podcast/episodes/s1e02.jpg',
   },
   {
     episode: 1,
@@ -266,8 +251,7 @@ export const episodes: PodcastEpisode[] = [
       'Former Amazon executives Kyle Walker and Tyler Wallis share insider insights on how Amazon approaches innovation — and what others can learn from the inside.',
     spotifyEpisodeId: '1khRikC52Nfs833ek45AsT',
     sourcePath: '/episodes/s1-episode1',
-    image:
-      'https://static1.squarespace.com/static/62295f85145d31649532c3fc/t/63858b803d868e2a6346183c/1669696388143/Podcast-EpisodeTiles-S1E1-KYLETYLER-Social-NEW.jpg?format=1500w',
+    image: '/images/podcast/episodes/s1e01.jpg',
   },
 ];
 
