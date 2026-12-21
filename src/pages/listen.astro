@@ -180,7 +180,8 @@ const jsonLd = {
         </div>
         <div class="intro-media reveal reveal-delay-1">
           <div class="embed-shell">
-            <p class="intro-card-title">Show Introduction</p>
+            <p class="intro-card-title">LISTEN: SHOW INTRO</p>
+            <p class="intro-card-support">This is the show introduction.</p>
             <iframe
               title={`Introducing “${podcast.name}” trailer on Spotify`}
               src={trailerEmbed}
@@ -686,7 +687,7 @@ const jsonLd = {
     pointer-events: none;
   }
 
-  .intro-grid p:not(.intro-card-title) {
+  .intro-grid p:not(.intro-card-title):not(.intro-card-support) {
     /* Wider measure so the intro copy wraps later and the section stays shorter */
     max-width: none;
     color: var(--color-warm-grey);
@@ -695,13 +696,26 @@ const jsonLd = {
   .intro-card-title {
     position: relative;
     z-index: 1;
-    margin: 0 0 0.55rem;
+    margin: 0;
     font-family: var(--font-display);
-    font-size: 0.78rem;
+    font-size: 1.15rem;
     font-weight: 700;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.08em;
+    line-height: 1.2;
     text-transform: uppercase;
     color: #fff;
+  }
+
+  .intro-card-support {
+    position: relative;
+    z-index: 1;
+    margin: 0.28rem 0 0.6rem;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    font-weight: 400;
+    line-height: 1.35;
+    letter-spacing: 0.01em;
+    color: var(--color-warm-grey);
   }
 
   /*
