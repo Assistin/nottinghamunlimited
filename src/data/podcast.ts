@@ -90,7 +90,7 @@ export const episodes: PodcastEpisode[] = [
       'Kevin has spent much of his career leading consumer-branded companies. He is EVP and President of the Dealer Business Unit at Springs Window Fashions.',
     spotifyEpisodeId: '3rpye7eZsctBQE05KQq4xo',
     sourcePath: '/episodes/s1-episode-16',
-    image: '/images/podcast/episodes/s1e16.jpg?v=clean',
+    image: '/images/podcast/episodes/s1e16.jpg?v=edge',
   },
   {
     episode: 15,
@@ -103,7 +103,7 @@ export const episodes: PodcastEpisode[] = [
       'Nick is a Director at Capgemini Invent, working with international clients from design through operations. He previously co-founded Ingenius, Nestlé’s employee innovation program.',
     spotifyEpisodeId: '6bdbWj3ONRReUQtwWKVEFS',
     sourcePath: '/episodes/s1-episode-15',
-    image: '/images/podcast/episodes/s1e15.jpg?v=clean',
+    image: '/images/podcast/episodes/s1e15.jpg?v=edge',
   },
   {
     episode: 14,
@@ -116,7 +116,7 @@ export const episodes: PodcastEpisode[] = [
       'Jim is an entrepreneur, author, and philanthropist whose work centers on helping people deliver smiles. His belief in social connection led him to found 1-800-FLOWERS.COM, Inc.',
     spotifyEpisodeId: '4FWJvZbB6F8UDZkP8KyGCV',
     sourcePath: '/episodes/s1-episode-14-encore',
-    image: '/images/podcast/episodes/s1e14.jpg?v=clean',
+    image: '/images/podcast/episodes/s1e14.jpg?v=edge',
   },
   {
     episode: 13,
@@ -129,7 +129,7 @@ export const episodes: PodcastEpisode[] = [
       'Hank spent nearly three decades innovating in consumer-packaged goods, including senior Mars roles on the M&M’s brand. He now advises, invests, and founds startups through BriteGreens LLC.',
     spotifyEpisodeId: '60oCSK2HmwtcOTx5bHIbJF',
     sourcePath: '/episodes/s1-episode-13',
-    image: '/images/podcast/episodes/s1e13.jpg?v=clean',
+    image: '/images/podcast/episodes/s1e13.jpg?v=edge',
   },
   {
     episode: 12,
@@ -142,7 +142,7 @@ export const episodes: PodcastEpisode[] = [
       'Valerie is an award-winning filmmaker and scientist whose storytelling spans feature films and television. Her work has been called “daringly light” for the way it embraces difficult topics.',
     spotifyEpisodeId: '5VI1hahmxHalpFGu8GciVd',
     sourcePath: '/episodes/s1-episode12',
-    image: '/images/podcast/episodes/s1e12.jpg?v=clean',
+    image: '/images/podcast/episodes/s1e12.jpg?v=edge',
   },
   {
     episode: 11,
@@ -155,7 +155,7 @@ export const episodes: PodcastEpisode[] = [
       'Rob has more than 30 years in aerospace, including serving as President of Blue Origin from 2003 to 2017. He is founder and CEO of Delalune Space.',
     spotifyEpisodeId: '2rs3mOGNk40QpOlm4Lp4gM',
     sourcePath: '/episodes/s1-episode11',
-    image: '/images/podcast/episodes/s1e11.jpg?v=clean',
+    image: '/images/podcast/episodes/s1e11.jpg?v=edge',
   },
   {
     episode: 10,
@@ -168,7 +168,7 @@ export const episodes: PodcastEpisode[] = [
       'Jennifer is Managing Director of Plug and Play Tech Center in Cleveland and leads its Healthcare Vertical nationally. Plug and Play is the world’s largest early-stage investor, accelerator, and corporate innovation platform.',
     spotifyEpisodeId: '4hSwQmln37SJ8fZBUfR2AS',
     sourcePath: '/episodes/s1-episode10',
-    image: '/images/podcast/episodes/s1e10.jpg?v=clean',
+    image: '/images/podcast/episodes/s1e10.jpg?v=edge',
   },
   {
     episode: 9,
@@ -181,7 +181,7 @@ export const episodes: PodcastEpisode[] = [
       'Carey is CEO of GOJO Industries. She led the company with purpose as the pandemic began, focused on well-being solutions.',
     spotifyEpisodeId: '0TLy1HGlTf4xIHxvznG6AG',
     sourcePath: '/episodes/s1-episode9',
-    image: '/images/podcast/episodes/s1e09.jpg?v=clean',
+    image: '/images/podcast/episodes/s1e09.jpg?v=edge',
   },
   {
     episode: 8,
@@ -194,7 +194,7 @@ export const episodes: PodcastEpisode[] = [
       'Kwasi is founder of The FEEDIA Agency and co-founder of ESAIYO. His innovation career grew from earlier work at Sony Music and Bad Boy Entertainment.',
     spotifyEpisodeId: '4JNxc0wC9IjiFcNqUikMnr',
     sourcePath: '/episodes/s1-episode8',
-    image: '/images/podcast/episodes/s1e08.jpg?v=clean',
+    image: '/images/podcast/episodes/s1e08.jpg?v=edge',
   },
   {
     episode: 7,
@@ -207,7 +207,7 @@ export const episodes: PodcastEpisode[] = [
       'Francisco is a storyteller who developed the Rebel Rabbits Metaverse for NFT Genius. That project became a launch pad for a broader multimedia platform.',
     spotifyEpisodeId: '5ipillHPC9ryYhx8rjPn2o',
     sourcePath: '/episodes/s1-episode7',
-    image: '/images/podcast/episodes/s1e07.jpg?v=clean',
+    image: '/images/podcast/episodes/s1e07.jpg?v=edge',
   },
   {
     episode: 6,
@@ -220,7 +220,7 @@ export const episodes: PodcastEpisode[] = [
       'Brian co-founded RedCrow with Jerry Harrison, building a community around raising capital for medical startups. He also co-founded The Main Stage pitching tool with Aishlin Harrison.',
     spotifyEpisodeId: '1djdjCD05xbqbS4vcTNGX5',
     sourcePath: '/episodes/s1-episode-6',
-    image: '/images/podcast/episodes/s1e06.jpg?v=clean',
+    image: '/images/podcast/episodes/s1e06.jpg?v=edge',
   },
   {
     episode: 5,
@@ -233,7 +233,7 @@ export const episodes: PodcastEpisode[] = [
       'Mike is former President of Twentieth Century Fox Home Entertainment and helped bring movies into homes. At Fox he also served as an entertainment executive for James Cameron during Avatar.',
     spotifyEpisodeId: '5SFkCePvwdSXZEPpPXPPzU',
     sourcePath: '/episodes/s1-episode5',
-    image: '/images/podcast/episodes/s1e05.jpg?v=clean',
+    image: '/images/podcast/episodes/s1e05.jpg?v=edge',
   },
   {
     episode: 4,
@@ -246,7 +246,7 @@ export const episodes: PodcastEpisode[] = [
       'Kim is a former world number-one bodyboarder who has surfed some of the craziest waves in the world. He documents elite athletes for magazines and retail through photography.',
     spotifyEpisodeId: '22JsX8Aba6XxciuDU3movy',
     sourcePath: '/episodes/s1-episode-4',
-    image: '/images/podcast/episodes/s1e04.jpg?v=clean',
+    image: '/images/podcast/episodes/s1e04.jpg?v=edge',
   },
   {
     episode: 3,
@@ -259,7 +259,7 @@ export const episodes: PodcastEpisode[] = [
       'Carol is a content creator, “recovering” investment banker, entrepreneur, and New York Times bestselling author. She advocates for small businesses, small government, and big hair.',
     spotifyEpisodeId: '0wEi47AwrZO1qsnY9rvoKb',
     sourcePath: '/episodes/s1-episode3',
-    image: '/images/podcast/episodes/s1e03.jpg?v=clean',
+    image: '/images/podcast/episodes/s1e03.jpg?v=edge',
   },
   {
     episode: 2,
@@ -272,7 +272,7 @@ export const episodes: PodcastEpisode[] = [
       'Scott is CEO of LAND Energy in Cleveland, building the intelligence layer for energy and mobility. LAND builds the machines and the energy layer, with a connected swappable battery system across vehicles, batteries, IoT, and data.',
     spotifyEpisodeId: '5BYGHfZPFuyvA1iujnkvdy',
     sourcePath: '/episodes/s1-episode2',
-    image: '/images/podcast/episodes/s1e02.jpg?v=clean',
+    image: '/images/podcast/episodes/s1e02.jpg?v=edge',
   },
   {
     episode: 1,
@@ -285,7 +285,7 @@ export const episodes: PodcastEpisode[] = [
       'Kyle and Tyler are former Amazon executives who share how Amazon approaches innovation. They are partners at The Lab Consult, and Tyler hosts the Think like Amazon podcast.',
     spotifyEpisodeId: '1khRikC52Nfs833ek45AsT',
     sourcePath: '/episodes/s1-episode1',
-    image: '/images/podcast/episodes/s1e01.jpg?v=clean',
+    image: '/images/podcast/episodes/s1e01.jpg?v=edge',
   },
 ];
 
