@@ -112,7 +112,7 @@ const jsonLd = {
           class="platforms-arrow platforms-arrow-prev"
           aria-label="Show previous platforms"
         >
-          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+            <svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true" focusable="false">
             <path
               d="M14.5 5.5 8 12l6.5 6.5"
               fill="none"
@@ -153,7 +153,7 @@ const jsonLd = {
           class="platforms-arrow platforms-arrow-next"
           aria-label="Show next platforms"
         >
-          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+            <svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true" focusable="false">
             <path
               d="M9.5 5.5 16 12l-6.5 6.5"
               fill="none"
@@ -172,15 +172,15 @@ const jsonLd = {
         <div class="reveal">
           <h2 class="section-title">Listen in</h2>
           <p>
-            Short conversations with founders, operators, and innovation leaders —
-            real stories on how to keep innovation alive in your organization.
+            Ten-minute conversations with founders, operators, and innovation leaders about keeping innovation alive.
           </p>
           <p class="muted">
-            Season 1 is sixteen episodes. Play the trailer below, or open your preferred app.
+            Sixteen episodes. Play the show introduction, or choose an app.
           </p>
         </div>
         <div class="intro-media reveal reveal-delay-1">
           <div class="embed-shell">
+            <p class="intro-card-title">Show Introduction</p>
             <iframe
               title={`Introducing “${podcast.name}” trailer on Spotify`}
               src={trailerEmbed}
@@ -201,7 +201,7 @@ const jsonLd = {
         <div class="container featured-body reveal">
           <p class="eyebrow">Featured Episode</p>
           <h2 class="section-title">{episodeHeading(featured)}</h2>
-          <p class="featured-meta">{episodeMeta(featured)} · Season 1</p>
+          <p class="featured-meta">{episodeMeta(featured)} · The Series</p>
           <div class="featured-embed-slot">
             <div class="embed-shell compact featured-embed">
               <iframe
@@ -235,7 +235,7 @@ const jsonLd = {
 
   <section class="section section-dark episodes" id="episodes">
     <div class="container">
-      <h2 class="section-title">Season 1</h2>
+      <h2 class="section-title">The Series</h2>
       <p class="section-lead muted">
         All sixteen episodes, from Episode 1 up. Open a tile for show notes and
         the Spotify player on this site.
@@ -265,7 +265,7 @@ const jsonLd = {
                   <p class="meta">
                     {episodeMeta(episode)}
                     <span aria-hidden="true"> · </span>
-                    Season 1
+                    The Series
                   </p>
                   <h3>{episodeHeading(episode)}</h3>
                 </div>
@@ -427,16 +427,6 @@ const jsonLd = {
       /* Hang further into Listen in so CTA clears badges */
       bottom: clamp(-2.75rem, -5vh, -1.75rem);
     }
-
-    .platforms-arrow {
-      width: 2.65rem;
-      height: 2.65rem;
-    }
-
-    .platforms-arrow svg {
-      width: 22px;
-      height: 22px;
-    }
   }
 
   .platforms-cta-wrap {
@@ -567,13 +557,13 @@ const jsonLd = {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 2.85rem;
-    height: 2.85rem;
+    width: 3.75rem;
+    height: 3.75rem;
     margin: 0;
     padding: 0;
     border: 0;
-    border-radius: 0;
-    background: transparent;
+    border-radius: 50%;
+    background: #000;
     color: #fff;
     cursor: pointer;
     pointer-events: auto;
@@ -604,6 +594,20 @@ const jsonLd = {
 
   .platforms-arrow svg {
     display: block;
+    width: 32px;
+    height: 32px;
+  }
+
+  @media (max-width: 900px) {
+    .platforms-arrow {
+      width: 3.35rem;
+      height: 3.35rem;
+    }
+
+    .platforms-arrow svg {
+      width: 26px;
+      height: 26px;
+    }
   }
 
   /* No gray card chrome — only the white-outlined listen-on art */
@@ -682,9 +686,22 @@ const jsonLd = {
     pointer-events: none;
   }
 
-  .intro-grid p {
-    max-width: 38rem;
+  .intro-grid p:not(.intro-card-title) {
+    /* Wider measure so the intro copy wraps later and the section stays shorter */
+    max-width: none;
     color: var(--color-warm-grey);
+  }
+
+  .intro-card-title {
+    position: relative;
+    z-index: 1;
+    margin: 0 0 0.55rem;
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #fff;
   }
 
   /*
@@ -745,26 +762,30 @@ const jsonLd = {
       radial-gradient(ellipse at 18% 0%, rgba(201, 164, 92, 0.14), transparent 48%),
       linear-gradient(180deg, #9a1f28 0%, #7a141c 52%, #681018 100%);
     color: var(--color-white);
-    /* Tighter band than default .section (--space-8 / 4.5rem) */
-    padding: clamp(2rem, 4.5vh, 2.75rem) 0;
+    /* Tighter around the episode than the prior 2–2.75rem band */
+    padding: clamp(1rem, 2.2vh, 1.4rem) 0;
   }
 
   /* .featured-body uses shared .container (--max) — card + copy fill it */
 
-  /*
-    Soft warm cream on crimson — readable, not pure white (titles/body stay
-    white), and no black label / black panel treatment.
-  */
   .featured .eyebrow {
-    color: #e8dcc8;
+    display: inline-block;
+    margin: 0 0 0.7rem;
+    padding: 0.38rem 0.72rem;
+    background: #000;
+    color: #fff;
+    font-size: 0.98rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
   }
 
   .featured .section-title {
     color: var(--color-white);
+    margin-bottom: 0.45rem;
   }
 
   .featured-meta {
-    margin: -0.55rem 0 0.95rem;
+    margin: -0.2rem 0 0.7rem;
     font-family: var(--font-display);
     font-size: 0.72rem;
     letter-spacing: 0.14em;
@@ -779,7 +800,7 @@ const jsonLd = {
   */
   .featured-embed-slot {
     width: 100%;
-    margin: 0 0 1rem;
+    margin: 0 0 0.7rem;
   }
 
   .featured-embed {
@@ -809,7 +830,7 @@ const jsonLd = {
     /* Same width as the Spotify card / featured body */
     max-width: none;
     color: rgba(250, 249, 247, 0.88);
-    margin: 0 0 1rem;
+    margin: 0 0 0.7rem;
   }
 
   .featured-actions {
