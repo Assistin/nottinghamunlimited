@@ -295,8 +295,8 @@ p {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 0.35rem;
-    padding: 0.35rem 0 0.45rem;
+    gap: 0.4rem;
+    padding: 0.7rem 0 0.75rem;
     overflow: hidden;
   }
 
@@ -305,7 +305,7 @@ p {
     left: auto;
     top: auto;
     transform: none;
-    width: min(9.5rem, 24vw, 30vh);
+    width: min(10.95rem, 27.5vw, 34.5vh);
     flex: 0 0 auto;
   }
 
