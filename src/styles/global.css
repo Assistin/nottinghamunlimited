@@ -283,6 +283,66 @@ p {
   width: min(100% - 2rem, 70rem);
 }
 
+/*
+  Short landscape phones (and other short landscape viewports) cannot
+  fit the desktop logo stack inside 100svh minus an 8rem peek. Switch
+  to a compact flow so hero art, logos, and headlines stay fully visible.
+*/
+@media (orientation: landscape) and (max-height: 700px) {
+  .brand-hero {
+    min-height: calc(100svh - var(--header-h));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(0.22rem, 0.9vh, 0.42rem);
+    padding: clamp(0.38rem, 1.35vh, 0.68rem) 0 clamp(0.42rem, 1.45vh, 0.72rem);
+    overflow: hidden;
+  }
+
+  .brand-hero-logo-slot {
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none;
+    /* Size from leftover landscape height so the logo grows into open space. */
+    width: auto;
+    height: min(18.5rem, max(7.6rem, calc(100svh - var(--header-h) - 10.55rem)));
+    max-width: min(58vw, 19.5rem);
+    flex: 0 0 auto;
+  }
+
+  .brand-hero-logo {
+    width: auto;
+    height: 100%;
+    max-width: min(58vw, 19.5rem);
+  }
+
+  .brand-hero-below {
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none;
+    width: min(100% - 1.5rem, 70rem);
+    padding: 0;
+    gap: 0.4rem;
+  }
+}
+
+/* Short phone landscape: use the spare pixels so the mark is larger than the 125% pass. */
+@media (orientation: landscape) and (max-height: 400px) {
+  .brand-hero-logo-slot {
+    height: min(18.5rem, max(7.2rem, calc(100svh - var(--header-h) - 10.05rem)));
+  }
+}
+
+/* Taller landscape still under 700px: keep a clearer margin under the button. */
+@media (orientation: landscape) and (min-height: 480px) and (max-height: 700px) {
+  .brand-hero-logo-slot {
+    height: min(18.5rem, max(7.6rem, calc(100svh - var(--header-h) - 10.9rem)));
+  }
+}
+
 .reveal-delay-1 {
   animation-delay: 120ms;
 }

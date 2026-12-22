@@ -99,4 +99,25 @@ import { site } from '../data/site';
     gap: 0.85rem;
     margin-top: 0.35rem;
   }
+
+  @media (orientation: landscape) and (max-height: 700px) {
+    .hero-title {
+      font-size: clamp(1.12rem, 2.4vw + 1.1vh, 1.72rem);
+      max-width: min(54rem, 100%);
+    }
+
+    .hero-support {
+      font-size: clamp(1.05rem, 1.7vw + 0.7vh, 1.32rem);
+    }
+
+    .hero-ctas {
+      margin-top: 0.1rem;
+    }
+
+    .hero-ctas .btn {
+      min-height: 1.9rem;
+      padding: 0.32rem 0.85rem;
+      font-size: 0.64rem;
+    }
+  }
 </style>

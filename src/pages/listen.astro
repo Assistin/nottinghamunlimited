@@ -1042,6 +1042,80 @@ const jsonLd = {
     }
   }
 
+  @media (orientation: landscape) and (max-height: 700px) {
+    .listen-hero.brand-hero {
+      justify-content: flex-start;
+      padding: clamp(0.7rem, 2vh, 0.9rem) 0 0.32rem;
+      gap: clamp(0.28rem, 1.1vh, 0.5rem);
+      overflow: visible;
+      min-height: calc(100svh - var(--header-h));
+    }
+
+    .listen-hero .brand-hero-logo-slot {
+      width: auto;
+      height: min(17.5rem, max(5.4rem, calc(100svh - var(--header-h) - 12.7rem)));
+      max-width: min(40vw, 17.5rem);
+    }
+
+    .listen-hero-content {
+      top: auto;
+      gap: 0.32rem;
+      padding: 0;
+      pointer-events: auto;
+      width: min(100% - 1rem, 78rem);
+    }
+
+    .listen-tagline {
+      white-space: normal;
+      text-wrap: balance;
+      width: auto;
+      max-width: 40rem;
+      font-size: clamp(1rem, 1.6vw + 0.7vh, 1.28rem);
+      line-height: 1.2;
+    }
+
+    .platforms-cta-wrap {
+      padding: 0 0.75rem;
+    }
+
+    .platforms-carousel {
+      position: relative;
+      bottom: auto;
+      left: auto;
+      right: auto;
+      width: 100%;
+      box-sizing: border-box;
+      padding: 0 0.45rem;
+      margin-top: 0.05rem;
+    }
+
+    .platforms-arrow {
+      flex: 0 0 auto;
+    }
+
+    .platforms-viewport {
+      padding: 0.2rem 0;
+    }
+
+    .platforms-arrow {
+      width: 1.9rem;
+      height: 1.9rem;
+    }
+
+    .platforms-arrow svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .platform-link {
+      width: min(6.6rem, 16vw);
+    }
+
+    .listen-intro.section {
+      padding-top: clamp(1.35rem, 4vh, 2rem);
+    }
+  }
+
   @media (min-width: 900px) {
     /*
       Landscape show-intro card: album art left, title and controls right.
