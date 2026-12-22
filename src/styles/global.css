@@ -283,6 +283,43 @@ p {
   width: min(100% - 2rem, 70rem);
 }
 
+/*
+  Short landscape phones (and other short landscape viewports) cannot
+  fit the desktop logo stack inside 100svh minus an 8rem peek. Switch
+  to a compact flow so hero art, logos, and headlines stay fully visible.
+*/
+@media (orientation: landscape) and (max-height: 700px) {
+  .brand-hero {
+    min-height: calc(100svh - var(--header-h));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    padding: 0.35rem 0 0.45rem;
+    overflow: hidden;
+  }
+
+  .brand-hero-logo-slot {
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none;
+    width: min(9.5rem, 24vw, 30vh);
+    flex: 0 0 auto;
+  }
+
+  .brand-hero-below {
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none;
+    width: min(100% - 1.5rem, 70rem);
+    padding: 0;
+    gap: 0.4rem;
+  }
+}
+
 .reveal-delay-1 {
   animation-delay: 120ms;
 }

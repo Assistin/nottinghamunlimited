@@ -87,6 +87,8 @@ const audiences = [
         playsinline
         preload="metadata"
         poster="/images/innovatenow/horiz-blur-bw-poster.jpg"
+        width="1280"
+        height="396"
         data-playback-rate="0.48"
       >
         <source src="/images/innovatenow/horiz-blur-bw.mp4" type="video/mp4" />
@@ -224,8 +226,8 @@ const audiences = [
   .studio-hero {
     margin-top: 0;
     /* min-height / overflow from .brand-hero — peeks pillars section */
-    /* Fallback while video scales; letterbox is cropped via scaleY */
-    background: #1a1a1a;
+    /* Poster paints immediately; cropped video covers the hero without letterbox */
+    background: #1a1a1a url('/images/innovatenow/horiz-blur-bw-poster.jpg') center / cover no-repeat;
   }
 
   .studio-media {
@@ -241,12 +243,6 @@ const audiences = [
     height: 100%;
     object-fit: cover;
     object-position: center center;
-    /*
-      horiz-blur-bw.mp4 is 1280×720 with ~162px black letterbox top/bottom
-      (active streak ≈ rows 162–557 / 396px). Stretch vertically so that band
-      fills the hero; overflow:hidden on .studio-hero crops the bars.
-    */
-    transform: scaleY(calc(720 / 396));
     /* Lighter blur + slightly faster playback = smoother, less glitchy streak */
     filter: blur(0.18px);
   }
@@ -577,6 +573,23 @@ const audiences = [
     text-transform: uppercase;
     text-align: center;
     color: var(--color-white);
+  }
+
+  @media (orientation: landscape) and (max-height: 700px) {
+    .hero-heading {
+      font-size: clamp(0.68rem, 1.55vw, 0.92rem);
+      max-width: min(100%, 52rem);
+    }
+
+    .hero-line,
+    .lead-line {
+      white-space: normal;
+      text-wrap: balance;
+    }
+
+    .lead {
+      font-size: 0.78rem;
+    }
   }
 
   @media (max-width: 820px) {

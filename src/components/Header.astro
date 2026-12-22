@@ -233,14 +233,17 @@ function groupActive(children: readonly { href: string }[]) {
   .desktop-nav {
     display: none;
     align-items: center;
-    gap: 1.35rem;
+    gap: 1.1rem;
     overflow: visible;
   }
 
   .desktop-nav a,
   .nav-dropdown-trigger {
+    display: inline-flex;
+    align-items: center;
     font-family: var(--font-display);
     font-size: 0.72rem;
+    line-height: 1;
     letter-spacing: 0.16em;
     text-transform: uppercase;
     text-decoration: none;
@@ -261,6 +264,8 @@ function groupActive(children: readonly { href: string }[]) {
 
   .nav-dropdown {
     position: relative;
+    display: inline-flex;
+    align-items: center;
     overflow: visible;
   }
 
@@ -268,6 +273,8 @@ function groupActive(children: readonly { href: string }[]) {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
+    margin: 0;
+    line-height: 1;
   }
 
   .nav-caret {
@@ -275,7 +282,7 @@ function groupActive(children: readonly { href: string }[]) {
     height: 0.35rem;
     border-right: 1px solid currentColor;
     border-bottom: 1px solid currentColor;
-    transform: rotate(45deg) translateY(-1px);
+    transform: rotate(45deg);
     opacity: 0.85;
   }
 
