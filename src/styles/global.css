@@ -305,7 +305,7 @@ p {
     left: auto;
     top: auto;
     transform: none;
-    width: min(10.95rem, 27.5vw, 34.5vh);
+    width: min(11.875rem, 30vw, 37.5vh);
     flex: 0 0 auto;
   }
 
