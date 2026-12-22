@@ -1045,14 +1045,16 @@ const jsonLd = {
   @media (orientation: landscape) and (max-height: 700px) {
     .listen-hero.brand-hero {
       justify-content: flex-start;
-      padding: 0.95rem 0 0.4rem;
-      gap: 0.5rem;
+      padding: clamp(0.7rem, 2vh, 0.9rem) 0 0.32rem;
+      gap: clamp(0.28rem, 1.1vh, 0.5rem);
       overflow: visible;
       min-height: calc(100svh - var(--header-h));
     }
 
     .listen-hero .brand-hero-logo-slot {
-      width: min(7rem, 17.5vw, 25vh);
+      width: auto;
+      height: min(17.5rem, max(5.4rem, calc(100svh - var(--header-h) - 12.7rem)));
+      max-width: min(40vw, 17.5rem);
     }
 
     .listen-hero-content {
@@ -1068,7 +1070,7 @@ const jsonLd = {
       text-wrap: balance;
       width: auto;
       max-width: 40rem;
-      font-size: 0.85rem;
+      font-size: clamp(1rem, 1.6vw + 0.7vh, 1.28rem);
       line-height: 1.2;
     }
 

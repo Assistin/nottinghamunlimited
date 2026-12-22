@@ -576,9 +576,17 @@ const audiences = [
   }
 
   @media (orientation: landscape) and (max-height: 700px) {
+    .studio-hero .brand-hero-logo-slot {
+      height: min(17.75rem, max(7.4rem, calc(100svh - var(--header-h) - 11.05rem)));
+    }
+
+    .hero-copy {
+      gap: 0.38rem;
+    }
+
     .hero-heading {
-      font-size: clamp(0.85rem, 1.9375vw, 1.15rem);
-      max-width: min(100%, 58rem);
+      font-size: clamp(0.98rem, 1.7vw + 0.85vh, 1.42rem);
+      max-width: min(100%, 60rem);
     }
 
     .hero-line,
@@ -588,7 +596,19 @@ const audiences = [
     }
 
     .lead {
-      font-size: 0.975rem;
+      font-size: clamp(0.98rem, 1.45vw + 0.7vh, 1.22rem);
+    }
+  }
+
+  @media (orientation: landscape) and (max-height: 400px) {
+    .studio-hero .brand-hero-logo-slot {
+      height: min(17.75rem, max(7.2rem, calc(100svh - var(--header-h) - 10.15rem)));
+    }
+  }
+
+  @media (orientation: landscape) and (min-height: 480px) and (max-height: 700px) {
+    .studio-hero .brand-hero-logo-slot {
+      height: min(17.75rem, max(7.4rem, calc(100svh - var(--header-h) - 11.25rem)));
     }
   }
 
