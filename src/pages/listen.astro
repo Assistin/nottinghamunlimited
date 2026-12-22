@@ -112,7 +112,7 @@ const jsonLd = {
           class="platforms-arrow platforms-arrow-prev"
           aria-label="Show previous platforms"
         >
-          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+            <svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true" focusable="false">
             <path
               d="M14.5 5.5 8 12l6.5 6.5"
               fill="none"
@@ -153,7 +153,7 @@ const jsonLd = {
           class="platforms-arrow platforms-arrow-next"
           aria-label="Show next platforms"
         >
-          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+            <svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true" focusable="false">
             <path
               d="M9.5 5.5 16 12l-6.5 6.5"
               fill="none"
@@ -170,22 +170,26 @@ const jsonLd = {
     <section class="section listen-intro">
       <div class="container intro-grid">
         <div class="reveal">
-          <h2 class="section-title">Listen in</h2>
-          <p>
-            Short conversations with founders, operators, and innovation leaders —
-            real stories on how to keep innovation alive in your organization.
+          <h2 class="section-title listen-in-title">
+            <span class="listen-in-kicker">LISTEN:</span>
+            {' '}
+            <span class="listen-in-rest">SHOW INTRO</span>
+          </h2>
+          <p class="listen-in-support">
+            Ten-minute conversations with founders, operators, and innovation leaders about keeping innovation alive.
           </p>
-          <p class="muted">
-            Season 1 is sixteen episodes. Play the trailer below, or open your preferred app.
+          <p class="muted listen-in-support">
+            Sixteen episodes. Play the show introduction, or choose an app.
           </p>
         </div>
         <div class="intro-media reveal reveal-delay-1">
           <div class="embed-shell">
+            <p class="intro-card-title">Show Introduction</p>
             <iframe
               title={`Introducing “${podcast.name}” trailer on Spotify`}
               src={trailerEmbed}
               width="100%"
-              height="352"
+              height="152"
               allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
               loading="lazy"
             ></iframe>
@@ -201,14 +205,14 @@ const jsonLd = {
         <div class="container featured-body reveal">
           <p class="eyebrow">Featured Episode</p>
           <h2 class="section-title">{episodeHeading(featured)}</h2>
-          <p class="featured-meta">{episodeMeta(featured)} · Season 1</p>
+          <p class="featured-meta">{episodeMeta(featured)} · The Series</p>
           <div class="featured-embed-slot">
             <div class="embed-shell compact featured-embed">
               <iframe
                 title={`${episodeMeta(featured)} — ${featured.guest}`}
                 src={spotifyEpisodeEmbed(featured.spotifyEpisodeId)}
                 width="100%"
-                height="152"
+                height="232"
                 allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
                 loading="lazy"
               ></iframe>
@@ -235,7 +239,7 @@ const jsonLd = {
 
   <section class="section section-dark episodes" id="episodes">
     <div class="container">
-      <h2 class="section-title">Season 1</h2>
+      <h2 class="section-title">The Series</h2>
       <p class="section-lead muted">
         All sixteen episodes, from Episode 1 up. Open a tile for show notes and
         the Spotify player on this site.
@@ -254,8 +258,8 @@ const jsonLd = {
                     <img
                       src={episode.image}
                       alt=""
-                      width="600"
-                      height="600"
+                      width="1550"
+                      height="757"
                       loading="lazy"
                       decoding="async"
                     />
@@ -265,20 +269,15 @@ const jsonLd = {
                   <p class="meta">
                     {episodeMeta(episode)}
                     <span aria-hidden="true"> · </span>
-                    Season 1
+                    The Series
                   </p>
-                  <h3>{episodeHeading(episode)}</h3>
+                  <p class="tile-bio">{episode.tileBio}</p>
                 </div>
               </a>
             </li>
           ))
         }
       </ul>
-      <p class="archive-note muted">
-        Show contact:
-        {' '}
-        <a href={`mailto:${site.email}`}>{site.email}</a>.
-      </p>
     </div>
   </section>
 </BaseLayout>
@@ -427,16 +426,6 @@ const jsonLd = {
       /* Hang further into Listen in so CTA clears badges */
       bottom: clamp(-2.75rem, -5vh, -1.75rem);
     }
-
-    .platforms-arrow {
-      width: 2.65rem;
-      height: 2.65rem;
-    }
-
-    .platforms-arrow svg {
-      width: 22px;
-      height: 22px;
-    }
   }
 
   .platforms-cta-wrap {
@@ -497,7 +486,7 @@ const jsonLd = {
     bottom: clamp(-1.75rem, -3.5vh, -0.85rem);
     margin: 0;
     background: transparent;
-    padding: 0 0.2rem;
+    padding: 0 clamp(0.85rem, 2.2vw, 1.5rem);
     overflow: visible;
     scroll-margin-top: var(--header-h);
     display: flex;
@@ -567,13 +556,13 @@ const jsonLd = {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 2.85rem;
-    height: 2.85rem;
+    width: 3.75rem;
+    height: 3.75rem;
     margin: 0;
     padding: 0;
     border: 0;
-    border-radius: 0;
-    background: transparent;
+    border-radius: 50%;
+    background: #000;
     color: #fff;
     cursor: pointer;
     pointer-events: auto;
@@ -604,6 +593,20 @@ const jsonLd = {
 
   .platforms-arrow svg {
     display: block;
+    width: 32px;
+    height: 32px;
+  }
+
+  @media (max-width: 900px) {
+    .platforms-arrow {
+      width: 3.35rem;
+      height: 3.35rem;
+    }
+
+    .platforms-arrow svg {
+      width: 26px;
+      height: 26px;
+    }
   }
 
   /* No gray card chrome — only the white-outlined listen-on art */
@@ -651,13 +654,15 @@ const jsonLd = {
   .intro-grid {
     display: grid;
     gap: 2rem;
+    align-items: stretch;
   }
 
   .intro-media {
     position: relative;
     display: grid;
     gap: 1rem;
-    align-content: start;
+    align-content: stretch;
+    height: 100%;
   }
 
   /* Soft glow behind the Spotify card */
@@ -682,9 +687,48 @@ const jsonLd = {
     pointer-events: none;
   }
 
-  .intro-grid p {
-    max-width: 38rem;
+  .listen-in-title {
+    font-size: clamp(2.15rem, 4.2vw, 3.15rem);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: #fff;
+  }
+
+  .listen-in-kicker {
+    display: inline-block;
+    padding: 0.12em 0.28em;
+    background: #000;
+    color: #fff;
+    font-weight: 700;
+  }
+
+  .listen-in-rest {
+    color: #fff;
+    font-weight: 700;
+  }
+
+  .intro-grid p:not(.intro-card-title) {
+    /* Wider measure so the intro copy wraps later and the section stays shorter */
+    max-width: none;
     color: var(--color-warm-grey);
+  }
+
+  .listen-intro .listen-in-support {
+    font-size: clamp(1.12rem, 1.55vw, 1.28rem);
+    font-weight: 700;
+    line-height: 1.45;
+  }
+
+  .intro-card-title {
+    position: relative;
+    z-index: 1;
+    margin: 0 0 0.55rem;
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #fff;
   }
 
   /*
@@ -694,6 +738,9 @@ const jsonLd = {
   .listen-intro .embed-shell {
     position: relative;
     z-index: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
     background: rgba(140, 24, 32, 0.22);
     border-color: rgba(255, 190, 190, 0.2);
     box-shadow:
@@ -703,6 +750,10 @@ const jsonLd = {
   }
 
   .listen-intro .embed-shell iframe {
+    flex: 1 1 auto;
+    width: 100%;
+    min-height: 152px;
+    height: 152px;
     opacity: 1;
     filter: none;
   }
@@ -712,8 +763,7 @@ const jsonLd = {
   }
 
   .muted a,
-  .notes-link,
-  .archive-note a {
+  .notes-link {
     color: var(--color-gold-bright);
   }
 
@@ -745,26 +795,33 @@ const jsonLd = {
       radial-gradient(ellipse at 18% 0%, rgba(201, 164, 92, 0.14), transparent 48%),
       linear-gradient(180deg, #9a1f28 0%, #7a141c 52%, #681018 100%);
     color: var(--color-white);
-    /* Tighter band than default .section (--space-8 / 4.5rem) */
-    padding: clamp(2rem, 4.5vh, 2.75rem) 0;
+    /* Tighter around the episode than the prior 2–2.75rem band */
+    padding: clamp(1rem, 2.2vh, 1.4rem) 0;
   }
 
-  /* .featured-body uses shared .container (--max) — card + copy fill it */
+  /* Wider than the shared container so the player can grow past the old card */
+  .featured-body.container {
+    width: min(100% - 0.4rem, 86rem);
+  }
 
-  /*
-    Soft warm cream on crimson — readable, not pure white (titles/body stay
-    white), and no black label / black panel treatment.
-  */
   .featured .eyebrow {
-    color: #e8dcc8;
+    display: inline-block;
+    margin: 0 0 0.7rem;
+    padding: 0.38rem 0.72rem;
+    background: #000;
+    color: #fff;
+    font-size: 0.98rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
   }
 
   .featured .section-title {
     color: var(--color-white);
+    margin-bottom: 0.45rem;
   }
 
   .featured-meta {
-    margin: -0.55rem 0 0.95rem;
+    margin: -0.2rem 0 0.7rem;
     font-family: var(--font-display);
     font-size: 0.72rem;
     letter-spacing: 0.14em;
@@ -773,35 +830,46 @@ const jsonLd = {
   }
 
   /*
-    Compact Spotify card: full width by default (mobile). On desktop, scale
-    ~125% via transform so album art + player get taller while the visual
-    right edge still matches the featured body (layout width 80% × 1.25).
+    Full Spotify card with its own rounded corners, padded so the player
+    sits inside the shell instead of being cropped flush to the edges.
   */
   .featured-embed-slot {
     width: 100%;
-    margin: 0 0 1rem;
+    margin: 0 0 0.85rem;
   }
 
   .featured-embed {
     width: 100%;
     max-width: none;
     margin: 0;
-    padding: 0.4rem;
-    background: rgba(0, 0, 0, 0.22);
-    border-color: rgba(201, 164, 92, 0.28);
-    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
+    padding: 0.55rem;
+    background: rgba(0, 0, 0, 0.28);
+    border: 0;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    overflow: visible;
+  }
+
+  .featured-embed iframe {
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: 168px;
+    margin: 0;
+    border-radius: 12px;
+    box-shadow: none;
   }
 
   @media (min-width: 900px) {
-    .featured-embed-slot {
-      /* Reserve post-scale height: iframe 152 + shell pad 0.8rem */
-      height: calc((152px + 0.8rem) * 1.25);
+    .featured-body.container {
+      width: min(100% - 3rem, 86rem);
     }
 
     .featured-embed {
-      width: 80%;
-      transform: scale(1.25);
-      transform-origin: top left;
+      padding: 1.1rem;
+    }
+
+    .featured-embed iframe {
+      height: 232px;
     }
   }
 
@@ -809,7 +877,7 @@ const jsonLd = {
     /* Same width as the Spotify card / featured body */
     max-width: none;
     color: rgba(250, 249, 247, 0.88);
-    margin: 0 0 1rem;
+    margin: 0 0 0.7rem;
   }
 
   .featured-actions {
@@ -872,7 +940,17 @@ const jsonLd = {
     padding: 0;
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr));
-    gap: clamp(1.1rem, 2.2vw, 1.65rem);
+    gap: clamp(2rem, 3.6vw, 2.85rem);
+  }
+
+  .episode-grid > li {
+    position: relative;
+    z-index: 0;
+  }
+
+  .episode-grid > li:hover,
+  .episode-grid > li:focus-within {
+    z-index: 2;
   }
 
   .episode-tile {
@@ -882,37 +960,43 @@ const jsonLd = {
     text-decoration: none;
     color: inherit;
     border: 1px solid rgba(201, 164, 92, 0.18);
-    background: rgba(255, 255, 255, 0.03);
+    background: #12100f;
+    overflow: hidden;
+    transform: translateY(0) scale(1);
+    transform-origin: center center;
     transition:
       transform 0.28s ease,
       border-color 0.28s ease,
       box-shadow 0.28s ease;
   }
 
-  .episode-tile:hover {
-    transform: translateY(-4px);
-    border-color: rgba(201, 164, 92, 0.42);
-    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+  .episode-tile:hover,
+  .episode-tile:focus-visible {
+    /* Larger than the resting tile so the bio is easier to read, with the same lift.
+       Scale steps down on narrower layouts so the card stays inside the viewport
+       and clear of its neighbors. */
+    transform: translateY(-10px) scale(1.08);
+    border-color: rgba(201, 164, 92, 0.55);
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55);
   }
 
   .episode-tile-art {
+    position: relative;
     overflow: hidden;
-    background: rgba(0, 0, 0, 0.28);
-    border-bottom: 1px solid rgba(201, 164, 92, 0.14);
+    background: #12100f;
+    line-height: 0;
+    aspect-ratio: 1550 / 757;
   }
 
   .episode-tile-art img {
     display: block;
-    width: 100%;
-    /* Source social tiles are ~2:1 landscape */
-    aspect-ratio: 2 / 1;
-    object-fit: cover;
-    object-position: center;
-    transition: transform 0.35s ease;
-  }
-
-  .episode-tile:hover .episode-tile-art img {
-    transform: scale(1.04);
+    position: absolute;
+    left: -2.2%;
+    top: 50%;
+    width: 104.4%;
+    max-width: none;
+    height: auto;
+    transform: translateY(-50%);
   }
 
   .episode-tile-copy {
@@ -928,39 +1012,61 @@ const jsonLd = {
     color: var(--color-gold);
   }
 
-  .episode-tile-copy h3 {
+  .tile-bio {
     margin: 0;
-    font-size: 1.05rem;
-    text-transform: none;
-    letter-spacing: 0.02em;
+    color: var(--color-warm-grey);
+    font-size: 0.92rem;
+    font-weight: 400;
+    line-height: 1.45;
+    letter-spacing: 0.01em;
   }
 
-  .archive-note {
-    margin: 2rem 0 0;
-    max-width: 40rem;
-    font-size: 0.92rem;
+  @media (min-width: 1024px) {
+    .episode-tile:hover,
+    .episode-tile:focus-visible {
+      transform: translateY(-10px) scale(1.1);
+    }
+  }
+
+  @media (min-width: 1100px) {
+    .episode-tile:hover,
+    .episode-tile:focus-visible {
+      transform: translateY(-10px) scale(1.12);
+    }
+  }
+
+  @media (min-width: 1200px) {
+    .episode-tile:hover,
+    .episode-tile:focus-visible {
+      transform: translateY(-10px) scale(1.16);
+    }
   }
 
   @media (min-width: 900px) {
     /*
-      Desktop Spotify card at 75%. zoom scales layout + paint together so
-      the iframe keeps its prior 26rem / 352px geometry (full Spotify UI)
-      while the grid only reserves 19.5rem.
+      Landscape show-intro card: album art left, title and controls right.
+      Column width keeps the player rectangular; height follows the copy block.
     */
     .intro-grid {
-      grid-template-columns: minmax(0, 1fr) 19.5rem;
-      align-items: start;
+      /* Leave enough room for the one-line LISTEN: SHOW INTRO heading */
+      grid-template-columns: minmax(0, 1fr) minmax(24rem, 28rem);
+      align-items: stretch;
     }
 
     .listen-intro .intro-media {
-      width: 26rem;
+      width: auto;
       max-width: none;
-      zoom: 0.75;
+      zoom: 1;
     }
 
-    /* ~125% of the prior 16rem list thumb → ~20rem tile cells */
+    .listen-intro .embed-shell iframe {
+      height: 100%;
+      min-height: 152px;
+    }
+
+    /* Four columns so all sixteen episodes fill even rows. */
     .episode-grid {
-      grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
 </style>
