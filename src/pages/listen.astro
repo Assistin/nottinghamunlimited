@@ -458,7 +458,7 @@ const jsonLd = {
     display: flex;
     justify-content: center;
     /* Room for idle glow + hover lift under tagline */
-    padding: 0.45rem 1.25rem 0.4rem;
+    padding: 0.35rem 1.25rem 0.25rem;
     pointer-events: auto;
   }
 
@@ -467,15 +467,15 @@ const jsonLd = {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 2.85rem;
-    padding: 0.5em 1.85em;
+    min-height: 1.6675rem;
+    padding: 0.207em 1.12em;
     border: 1px solid rgba(255, 255, 255, 0.95);
     border-radius: 0;
     background: #fff;
     color: #111;
     text-decoration: none;
     font-family: var(--font-display);
-    font-size: 1.05rem;
+    font-size: 0.713rem;
     font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -518,13 +518,6 @@ const jsonLd = {
     gap: 0.1rem;
     /* Empty rail chrome mustn’t steal clicks from Listen & Subscribe */
     pointer-events: none;
-  }
-
-  @media (max-width: 900px) {
-    /* Later than the base rail rule so the larger CTA still clears the badges */
-    .platforms-carousel {
-      bottom: clamp(-3.7rem, -6.8vh, -3.05rem);
-    }
   }
 
   /*
