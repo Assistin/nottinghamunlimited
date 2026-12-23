@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { authors } from '../data/authors';
 import { site } from '../data/site';
 import {
   episodeHeading,
@@ -93,7 +94,15 @@ const jsonLd = {
       </div>
       <div class="brand-hero-below listen-hero-content">
         <p class="listen-tagline reveal reveal-delay-1">
-          {podcast.tagline}. Hosted by {podcast.host}.
+          {podcast.tagline}. Hosted by{' '}
+          <a
+            class="listen-host-link"
+            href={authors['Bill Nottingham'].linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {podcast.host}
+          </a>.
         </p>
         <div class="platforms-cta-wrap reveal reveal-delay-2">
           <a
@@ -394,10 +403,24 @@ const jsonLd = {
     width: max-content;
     max-width: 100%;
     color: var(--color-warm-grey);
-    font-size: clamp(0.88rem, 1.15vw, 1.05rem);
+    font-size: clamp(1.12rem, 1.55vw, 1.38rem);
     line-height: 1.4;
     letter-spacing: 0.01em;
     white-space: nowrap;
+  }
+
+  /* Name only — same warm-grey tone as the tagline, including hover */
+  .listen-host-link {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+    pointer-events: auto;
+  }
+
+  .listen-host-link:hover,
+  .listen-host-link:focus-visible {
+    color: inherit;
   }
 
   @media (max-width: 900px) {
@@ -420,6 +443,7 @@ const jsonLd = {
       text-wrap: balance;
       width: auto;
       max-width: 36rem;
+      font-size: clamp(1.05rem, 3.4vw, 1.22rem);
     }
 
     .platforms-carousel {
@@ -443,15 +467,15 @@ const jsonLd = {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 1.45rem;
-    padding: 0.18em 1.1em;
+    min-height: 1.6675rem;
+    padding: 0.207em 1.12em;
     border: 1px solid rgba(255, 255, 255, 0.95);
     border-radius: 0;
     background: #fff;
     color: #111;
     text-decoration: none;
     font-family: var(--font-display);
-    font-size: 0.62rem;
+    font-size: 0.713rem;
     font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -1070,7 +1094,7 @@ const jsonLd = {
       text-wrap: balance;
       width: auto;
       max-width: 40rem;
-      font-size: clamp(1rem, 1.6vw + 0.7vh, 1.28rem);
+      font-size: clamp(1.08rem, 1.7vw + 0.7vh, 1.38rem);
       line-height: 1.2;
     }
 
