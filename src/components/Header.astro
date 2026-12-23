@@ -380,8 +380,12 @@ function groupActive(children: readonly { href: string }[]) {
   }
 
   .nav-dropdown-panel a {
-    display: block;
-    padding: 0.55rem 0.7rem;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 2.25rem;
+    padding: 0 0.7rem;
+    line-height: 1;
     text-align: left;
     white-space: nowrap;
   }

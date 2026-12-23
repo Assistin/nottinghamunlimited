@@ -30,7 +30,7 @@ export type NavItem =
       children: readonly NavLink[];
     };
 
-/** Views dropdown — Read stays here; Listen is also a top-level header title. */
+/** Views dropdown — Read and Listen live here, not as a standalone header title. */
 export const viewsNavChildren: readonly NavLink[] = [
   { label: 'Read', href: '/views' },
   { label: 'Listen', href: '/listen' },
@@ -40,7 +40,6 @@ export const nav: readonly NavItem[] = [
   { label: 'About', href: '/about' },
   { label: 'Portfolio', href: '/portfolio' },
   { label: 'Venture Studio', href: '/innovatenow' },
-  { label: 'Listen', href: '/listen' },
   {
     label: 'Views',
     children: viewsNavChildren,
