@@ -98,7 +98,7 @@ export const portfolio: PortfolioItem[] = [
   },
   {
     name: 'Polar Delight',
-    href: '#polar-delight',
+    href: 'https://polardelight.com',
     image: '/images/portfolio/polar-delight.png',
     sectors: ['Consumer'],
     thesis: 'Consumer brand opportunity aligned with NUV’s product and commercialization expertise.',
