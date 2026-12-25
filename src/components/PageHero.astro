@@ -97,4 +97,14 @@ const { panel = 'default' } = Astro.props;
   .page-hero-panel :global(.lead + .lead) {
     margin-top: 0.65rem;
   }
+
+  @media (orientation: portrait) and (max-width: 500px) {
+    .page-hero {
+      padding: 2.15rem 0 1.45rem;
+    }
+
+    .page-hero-panel {
+      padding: 1rem 0.95rem 1.1rem;
+    }
+  }
 </style>

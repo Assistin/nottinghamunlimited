@@ -343,6 +343,58 @@ p {
   }
 }
 
+/*
+  Vertical phones: the desktop absolute logo stack is sized for a wide
+  viewport. On a narrow portrait screen the mark fills the width, the
+  copy sits under it, and overflow:hidden crops the headline. Switch to
+  the same compact flow used in landscape — smaller mark, padding, and
+  every line fully visible. Landscape and desktop stay on their rules.
+*/
+@media (orientation: portrait) and (max-width: 500px) {
+  .brand-hero {
+    min-height: calc(100svh - var(--header-h));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(0.75rem, 2.2vh, 1.15rem);
+    padding: clamp(0.9rem, 2.6vh, 1.4rem) 0 clamp(1.05rem, 3vh, 1.6rem);
+    /* Clip the scaled background video so the page cannot scroll sideways.
+       Stacked flow keeps the logo and copy inside the hero, so this no
+       longer crops the mark or the headline. */
+    overflow: hidden;
+  }
+
+  .brand-hero-logo-slot {
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none;
+    width: min(14.25rem, calc(100vw - 4.75rem));
+    max-width: calc(100vw - 4.75rem);
+    height: auto;
+    flex: 0 0 auto;
+    padding: 0.35rem;
+  }
+
+  .brand-hero-logo {
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    object-fit: contain;
+  }
+
+  .brand-hero-below {
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none;
+    width: min(100% - 2rem, 70rem);
+    padding: 0 0.35rem 0.15rem;
+    gap: 0.7rem;
+  }
+}
+
 .reveal-delay-1 {
   animation-delay: 120ms;
 }
