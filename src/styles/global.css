@@ -356,9 +356,12 @@ p {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
+    /* Start-align so Home, Listen, and InnovateNOW share one logo Y,
+       matching the desktop lock. Centering moved the mark when the
+       copy block under it changed height. */
+    justify-content: flex-start;
     gap: clamp(0.75rem, 2.2vh, 1.15rem);
-    padding: clamp(0.9rem, 2.6vh, 1.4rem) 0 clamp(1.05rem, 3vh, 1.6rem);
+    padding: clamp(0.95rem, 2.6vh, 1.25rem) 0 clamp(1.05rem, 3vh, 1.6rem);
     /* Clip the scaled background video so the page cannot scroll sideways.
        Stacked flow keeps the logo and copy inside the hero, so this no
        longer crops the mark or the headline. */
