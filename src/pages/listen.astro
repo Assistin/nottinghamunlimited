@@ -1139,12 +1139,31 @@ const jsonLd = {
       height: 20px;
     }
 
+    /*
+      Two badges plus the track gap must sit fully inside the viewport.
+      The desktop 3.25rem edge fade is wider than a portrait badge label,
+      so the second badge read as cropped. Keep a short fade for the slide.
+    */
     .platform-link {
-      width: min(9.4rem, 38vw);
+      width: min(8.55rem, calc((100vw - 6.9rem) / 2));
     }
 
     .platforms-viewport {
       padding: 0.35rem 0;
+      -webkit-mask-image: linear-gradient(
+        to right,
+        transparent 0,
+        #000 0.45rem,
+        #000 calc(100% - 0.45rem),
+        transparent 100%
+      );
+      mask-image: linear-gradient(
+        to right,
+        transparent 0,
+        #000 0.45rem,
+        #000 calc(100% - 0.45rem),
+        transparent 100%
+      );
     }
 
     .listen-intro.section {
