@@ -1066,6 +1066,111 @@ const jsonLd = {
     }
   }
 
+  /*
+    Vertical phones: absolute copy + hanging platform rail collide when
+    Safari shortens the visual viewport. Use the landscape flow so the
+    KIA mark, tagline, CTA, and carousel stack with padding and no overlap.
+  */
+  @media (orientation: portrait) and (max-width: 500px) {
+    .listen-hero.brand-hero {
+      /* Inherit the shared portrait start alignment and padding so the
+         KIA mark lands on the same Y as the Home and InnovateNOW logos. */
+      justify-content: flex-start;
+      overflow: hidden;
+      /* Size to the stacked hero so the intro follows the carousel
+         instead of leaving a tall empty band under the badges. */
+      min-height: 0;
+    }
+
+    /* Intro glow is 128% wide and was widening the page on portrait phones. */
+    .listen-stage {
+      overflow-x: clip;
+    }
+
+    .listen-intro {
+      overflow-x: clip;
+    }
+
+    .listen-hero .brand-hero-logo-slot {
+      width: min(14.25rem, calc(100vw - 4.75rem));
+      max-width: calc(100vw - 4.75rem);
+      height: auto;
+    }
+
+    .listen-hero-content {
+      top: auto;
+      gap: 0.85rem;
+      padding: 0 0.25rem;
+      pointer-events: auto;
+      width: min(100% - 1.25rem, 78rem);
+    }
+
+    .listen-tagline {
+      white-space: normal;
+      text-wrap: balance;
+      width: auto;
+      max-width: 22.5rem;
+      font-size: clamp(1.02rem, 4.1vw, 1.18rem);
+      line-height: 1.35;
+    }
+
+    .platforms-cta-wrap {
+      padding: 0.2rem 0.75rem 0.15rem;
+    }
+
+    .platforms-carousel {
+      position: relative;
+      bottom: auto;
+      left: auto;
+      right: auto;
+      width: 100%;
+      box-sizing: border-box;
+      padding: 0.15rem 0.4rem 0.35rem;
+      margin-top: 0.15rem;
+    }
+
+    .platforms-arrow {
+      width: 2.45rem;
+      height: 2.45rem;
+    }
+
+    .platforms-arrow svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    /*
+      Two badges plus the track gap must sit fully inside the viewport.
+      The desktop 3.25rem edge fade is wider than a portrait badge label,
+      so the second badge read as cropped. Keep a short fade for the slide.
+    */
+    .platform-link {
+      width: min(8.55rem, calc((100vw - 6.9rem) / 2));
+    }
+
+    .platforms-viewport {
+      padding: 0.35rem 0;
+      -webkit-mask-image: linear-gradient(
+        to right,
+        transparent 0,
+        #000 0.45rem,
+        #000 calc(100% - 0.45rem),
+        transparent 100%
+      );
+      mask-image: linear-gradient(
+        to right,
+        transparent 0,
+        #000 0.45rem,
+        #000 calc(100% - 0.45rem),
+        transparent 100%
+      );
+    }
+
+    .listen-intro.section {
+      padding-top: clamp(1.5rem, 4.5vh, 2.25rem);
+    }
+  }
+
   @media (orientation: landscape) and (max-height: 700px) {
     .listen-hero.brand-hero {
       justify-content: flex-start;
