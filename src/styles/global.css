@@ -387,6 +387,39 @@ p {
     object-fit: contain;
   }
 
+  /*
+    The three hero files pad their framed squares differently, and the
+    Home file is square inside the shared 2500×2619 box. Scale and shift
+    each mark so the visible square — not the image box — shares one
+    size and one position. Keep the slot height so the copy below stays put.
+  */
+  .brand-hero-logo-slot {
+    min-height: calc(0.7rem + (min(14.25rem, calc(100vw - 4.75rem)) - 0.7rem) * 2619 / 2500);
+  }
+
+  .brand-hero .brand-hero-logo.hero-wordmark {
+    display: block;
+    width: 98.37%;
+    max-width: none;
+    margin-left: 0.5%;
+    margin-top: 1.45%;
+  }
+
+  .brand-hero .brand-hero-logo.listen-logo {
+    display: block;
+    width: 87.22%;
+    height: calc((min(14.25rem, calc(100vw - 4.75rem)) - 0.7rem) * 2619 / 2500 * 0.8618);
+    max-width: none;
+    aspect-ratio: auto;
+    object-fit: fill;
+    margin-left: 6.05%;
+    margin-top: 8.05%;
+  }
+
+  .brand-hero .brand-hero-logo.studio-logo {
+    display: block;
+  }
+
   .brand-hero-below {
     position: relative;
     left: auto;
