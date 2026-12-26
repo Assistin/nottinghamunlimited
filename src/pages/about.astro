@@ -86,8 +86,14 @@ import { advisors, partners } from '../data/team';
 
   /* Portrait phones: the default panel inset leaves unused room on the
      right of wrapped lines. A slightly tighter inset lets the next words
-     move up, which drops a line and shortens the intro card. */
+     move up. The About lead is long enough that 16px type still needs
+     five lines at this width, so the phone size steps down just enough
+     for the first paragraph to fit in four lines and shorten the card. */
   @media (orientation: portrait) and (max-width: 500px) {
+    .lead {
+      font-size: 0.76rem;
+    }
+
     :global(.page-hero-panel.panel-full) {
       padding-left: 0.5rem;
       padding-right: 0.5rem;
