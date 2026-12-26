@@ -1,6 +1,8 @@
 ---
 import { site } from '../data/site';
 const year = new Date().getFullYear();
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+const showLocation = path !== '/contact';
 ---
 
 <footer class="site-footer">
@@ -21,7 +23,9 @@ const year = new Date().getFullYear();
     </nav>
   </div>
   <div class="container legal">
-    <p>© {year} {site.legalName}. All rights reserved. · {site.location}</p>
+    <p>
+      © {year} {site.legalName}. All rights reserved.{showLocation ? ` · ${site.location}` : ''}
+    </p>
   </div>
 </footer>
 

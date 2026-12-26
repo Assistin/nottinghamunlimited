@@ -12,16 +12,13 @@ import { mailtoConnect, site } from '../data/site';
       <p class="eyebrow">Contact</p>
       <h1 class="section-title">Let’s connect</h1>
       <p class="lead">
-        Reach the NUV team directly by email. We do not use a website lead form — write us and we will
-        route your note to the right partner.
+        Reach the NUV or INVS teams directly and specify your interest.
       </p>
       <div class="contact-panel">
         <p class="label">Email</p>
         <a class="email" href={`mailto:${site.email}`}>{site.email}</a>
-        <p class="hint">Executive Assistant desk · {site.location}</p>
         <div class="actions">
           <a class="btn btn-gold" href={mailtoConnect()}>Email Connect</a>
-          <a class="btn" href={mailtoConnect('InnovateNOW inquiry')}>InnovateNOW inquiry</a>
         </div>
       </div>
       <p class="privacy">
@@ -92,15 +89,11 @@ import { mailtoConnect, site } from '../data/site';
     }
   }
 
-  .hint {
-    margin: 0.65rem 0 1.35rem;
-    color: var(--color-muted);
-  }
-
   .actions {
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem;
+    margin-top: 1.35rem;
   }
 
   .privacy {
