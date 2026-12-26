@@ -12,7 +12,7 @@ import { portfolio } from '../data/portfolio';
     <p class="eyebrow">Portfolio</p>
     <h1 class="section-title">Our portfolio</h1>
     <p class="section-lead portfolio-hero-lead">
-      Breakthrough technology · Med tech · e-Mobility · Digital assets. Each company includes sector,
+      Breakthrough technology · Med tech · e&#8209;Mobility · Digital assets. Each company includes sector,
       thesis, and status — with outbound links preserved.
     </p>
   </PageHero>
@@ -57,7 +57,21 @@ import { portfolio } from '../data/portfolio';
 <style>
   .portfolio-hero-lead {
     max-width: none;
+    width: 100%;
     color: var(--color-warm-grey);
+    /* Fill each line before wrapping so the intro uses the card width. */
+    text-wrap: wrap;
+    hyphens: manual;
+  }
+
+  /* Portrait phones: the default panel inset leaves unused room on the
+     right of wrapped lines. A slightly tighter inset lets the next words
+     move up, which drops a line and shortens the intro card. */
+  @media (orientation: portrait) and (max-width: 500px) {
+    :global(.page-hero-panel.panel-full) {
+      padding-left: 0.5rem;
+      padding-right: 0.5rem;
+    }
   }
 
   .portfolio-grid {
