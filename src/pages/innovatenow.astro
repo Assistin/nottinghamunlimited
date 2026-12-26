@@ -253,7 +253,9 @@ const audiences = [
   }
 
   .studio-hero-content {
-    /* Sizing/placement from .brand-hero-below; keep wide measure for headline */
+    /* Shared .brand-hero-below caps at 70rem, which wraps the desktop headline.
+       Use the viewport so the heading can stay on one row when it fits. */
+    width: min(100% - 2rem, 86rem);
     max-width: none;
   }
 
@@ -264,7 +266,7 @@ const audiences = [
     text-align: center;
     /* Full copy measure so wrapping uses the viewport and needs the fewest rows.
        The black paint lives on each line of text, not on this wrapper. */
-    width: min(100%, 70rem);
+    width: min(100%, 86rem);
   }
 
   .hero-heading {
@@ -549,6 +551,10 @@ const audiences = [
   @media (orientation: landscape) and (max-height: 700px) {
     .studio-hero .brand-hero-logo-slot {
       height: min(17.75rem, max(7.4rem, calc(100svh - var(--header-h) - 11.05rem)));
+    }
+
+    .studio-hero-content {
+      width: min(100% - 1.5rem, 86rem);
     }
 
     .hero-copy {
