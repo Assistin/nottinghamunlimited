@@ -79,6 +79,19 @@ import { advisors, partners } from '../data/team';
     font-size: clamp(1rem, 1.4vw, 1.08rem);
     line-height: 1.55;
     color: var(--color-warm-grey);
+    /* Fill each line before wrapping so the intro uses the card width. */
+    text-wrap: wrap;
+    hyphens: manual;
+  }
+
+  /* Portrait phones: the default panel inset leaves unused room on the
+     right of wrapped lines. A slightly tighter inset lets the next words
+     move up, which drops a line and shortens the intro card. */
+  @media (orientation: portrait) and (max-width: 500px) {
+    :global(.page-hero-panel.panel-full) {
+      padding-left: 0.5rem;
+      padding-right: 0.5rem;
+    }
   }
 
   .muted {
